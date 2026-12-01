@@ -1,6 +1,7 @@
 // Botão de modo claro/escuro das telas do Mestre.
 // Começa seguindo o aparelho (preferência do sistema); a escolha fica guardada neste navegador.
 import { useState } from "react";
+import Icone from "./Icone.jsx";
 
 function temaAtual() {
   return document.documentElement.dataset.tema === "escuro" ? "escuro" : "claro";
@@ -21,7 +22,7 @@ export default function BotaoTema() {
   return (
     <button type="button" className="botao-tema" onClick={trocar}
       aria-label={tema === "escuro" ? "Usar modo claro" : "Usar modo escuro"} title={tema === "escuro" ? "Modo claro" : "Modo escuro"}>
-      {tema === "escuro" ? "☀️" : "🌙"}
+      <Icone nome={tema === "escuro" ? "sol" : "lua"} />
     </button>
   );
 }

@@ -72,7 +72,39 @@ select v.* from (values
   ('Tecnologia e Computação', '8º ano', 'Lógica e algoritmos'),
   ('Tecnologia e Computação', '8º ano', 'Dados e informação'),
   ('Tecnologia e Computação', '9º ano', 'Segurança da informação'),
-  ('Tecnologia e Computação', '9º ano', 'Programação básica')
+  ('Tecnologia e Computação', '9º ano', 'Programação básica'),
+  ('Ciências', '6º ano', 'Células'),
+  ('Ciências', '6º ano', 'A Terra e suas camadas'),
+  ('Ciências', '7º ano', 'Saúde e vacinas'),
+  ('Ciências', '7º ano', 'Calor e temperatura'),
+  ('Ciências', '8º ano', 'Energia e eletricidade'),
+  ('Ciências', '8º ano', 'Sol, Terra e Lua'),
+  ('Ciências', '9º ano', 'Átomos e matéria'),
+  ('Ciências', '9º ano', 'Genética e evolução'),
+  ('História', '6º ano', 'Pré-história'),
+  ('História', '6º ano', 'Egito, Grécia e Roma'),
+  ('História', '7º ano', 'Grandes Navegações'),
+  ('História', '7º ano', 'Brasil colonial'),
+  ('História', '8º ano', 'Independência do Brasil'),
+  ('História', '8º ano', 'Revoluções do século XVIII'),
+  ('História', '9º ano', 'Brasil República'),
+  ('História', '9º ano', 'Guerras Mundiais'),
+  ('Geografia', '6º ano', 'Orientação e mapas'),
+  ('Geografia', '6º ano', 'Tempo e clima'),
+  ('Geografia', '7º ano', 'Regiões e população do Brasil'),
+  ('Geografia', '7º ano', 'Biomas brasileiros'),
+  ('Geografia', '8º ano', 'Continente americano'),
+  ('Geografia', '8º ano', 'População e migrações'),
+  ('Geografia', '9º ano', 'Globalização e economia'),
+  ('Geografia', '9º ano', 'Meio ambiente e sustentabilidade'),
+  ('Língua Inglesa', '6º ano', 'Greetings and numbers'),
+  ('Língua Inglesa', '6º ano', 'Colors and school objects'),
+  ('Língua Inglesa', '7º ano', 'Verb to be'),
+  ('Língua Inglesa', '7º ano', 'Daily routine'),
+  ('Língua Inglesa', '8º ano', 'Simple past'),
+  ('Língua Inglesa', '8º ano', 'Comparatives'),
+  ('Língua Inglesa', '9º ano', 'Future'),
+  ('Língua Inglesa', '9º ano', 'Modal verbs')
 ) as v(disciplina, serie, nome)
 where not exists (select 1 from habilidade h
   where h.disciplina = v.disciplina and h.serie = v.serie and h.nome = v.nome and h.professor_id is null);
@@ -1056,6 +1088,678 @@ with v(enunciado, a, b, c, d, correta, explicacao) as (values
   ('Um texto entre aspas, como "Olá", no código é um valor do tipo:', 'Texto (string)', 'Número', 'Imagem', 'Pasta', 'A', 'Valores entre aspas são textos, chamados de strings.')
 ),
 h as (select id from habilidade where disciplina = 'Tecnologia e Computação' and serie = '9º ano' and nome = 'Programação básica' and professor_id is null),
+novas as (
+  insert into questao (habilidade_id, enunciado, alt_a, alt_b, alt_c, alt_d, correta, explicacao)
+  select h.id, v.enunciado, v.a, v.b, v.c, v.d, v.correta, v.explicacao from v, h
+  where not exists (select 1 from questao q
+    where q.habilidade_id = h.id and q.enunciado = v.enunciado and q.alt_a = v.a and q.professor_id is null)
+  returning id
+)
+update questao q set explicacao = v.explicacao
+from v, h
+where q.habilidade_id = h.id and q.enunciado = v.enunciado and q.alt_a = v.a
+  and q.professor_id is null and q.explicacao is null;
+
+-- Ciências · 6º ano · Células
+with v(enunciado, a, b, c, d, correta, explicacao) as (values
+  ('Qual é a menor unidade viva que forma os seres vivos?', 'Célula', 'Órgão', 'Tecido', 'Sistema', 'A', 'A célula é a menor unidade viva. Células formam tecidos, tecidos formam órgãos e órgãos formam sistemas.'),
+  ('Qual estrutura comanda a célula e guarda o material genético (DNA)?', 'Núcleo', 'Membrana', 'Citoplasma', 'Parede celular', 'A', 'O núcleo guarda o DNA e controla o funcionamento da célula.'),
+  ('Qual estrutura existe na célula vegetal, mas não na célula animal?', 'Parede celular', 'Núcleo', 'Membrana plasmática', 'Citoplasma', 'A', 'A parede celular (e também os cloroplastos) aparece nas células das plantas, não nas dos animais.'),
+  ('Para que servem os cloroplastos das plantas?', 'Guardar os ossos', 'Digerir alimentos', 'Fazer fotossíntese', 'Produzir sangue', 'C', 'Nos cloroplastos fica a clorofila, que capta a luz do Sol para a fotossíntese.'),
+  ('Para enxergar células, que são muito pequenas, usamos o:', 'Telescópio', 'Periscópio', 'Microscópio', 'Estetoscópio', 'C', 'O microscópio aumenta muito a imagem. O telescópio serve para ver objetos distantes, como as estrelas.')
+),
+h as (select id from habilidade where disciplina = 'Ciências' and serie = '6º ano' and nome = 'Células' and professor_id is null),
+novas as (
+  insert into questao (habilidade_id, enunciado, alt_a, alt_b, alt_c, alt_d, correta, explicacao)
+  select h.id, v.enunciado, v.a, v.b, v.c, v.d, v.correta, v.explicacao from v, h
+  where not exists (select 1 from questao q
+    where q.habilidade_id = h.id and q.enunciado = v.enunciado and q.alt_a = v.a and q.professor_id is null)
+  returning id
+)
+update questao q set explicacao = v.explicacao
+from v, h
+where q.habilidade_id = h.id and q.enunciado = v.enunciado and q.alt_a = v.a
+  and q.professor_id is null and q.explicacao is null;
+
+-- Ciências · 6º ano · A Terra e suas camadas
+with v(enunciado, a, b, c, d, correta, explicacao) as (values
+  ('Qual é a camada sólida mais externa da Terra, onde ficam os continentes?', 'Manto', 'Crosta', 'Núcleo', 'Magma', 'B', 'A crosta é a camada sólida mais fina e externa: nela estão os continentes e o fundo dos oceanos.'),
+  ('A camada que fica entre a crosta e o núcleo da Terra é o:', 'Litoral', 'Manto', 'Relevo', 'Horizonte', 'B', 'O manto fica abaixo da crosta e tem rochas muito quentes; parte delas está derretida (magma).'),
+  ('A camada de gases que envolve a Terra se chama:', 'Hidrosfera', 'Atmosfera', 'Litosfera', 'Biosfera', 'B', 'Atmosfera é a camada de gases. Hidrosfera é a água, litosfera são as rochas e biosfera são os seres vivos.'),
+  ('A lava que sai dos vulcões vem:', 'Do magma do interior da Terra', 'Do fundo dos rios', 'Do gelo dos polos', 'Das nuvens', 'A', 'O magma é rocha derretida do interior da Terra. Quando sai pelo vulcão, passa a se chamar lava.'),
+  ('Qual gás do ar nós usamos na respiração?', 'Gás carbônico', 'Oxigênio', 'Hélio', 'Nitrogênio', 'B', 'Respiramos oxigênio e soltamos gás carbônico. O nitrogênio é o gás mais abundante do ar, mas não é usado na nossa respiração.')
+),
+h as (select id from habilidade where disciplina = 'Ciências' and serie = '6º ano' and nome = 'A Terra e suas camadas' and professor_id is null),
+novas as (
+  insert into questao (habilidade_id, enunciado, alt_a, alt_b, alt_c, alt_d, correta, explicacao)
+  select h.id, v.enunciado, v.a, v.b, v.c, v.d, v.correta, v.explicacao from v, h
+  where not exists (select 1 from questao q
+    where q.habilidade_id = h.id and q.enunciado = v.enunciado and q.alt_a = v.a and q.professor_id is null)
+  returning id
+)
+update questao q set explicacao = v.explicacao
+from v, h
+where q.habilidade_id = h.id and q.enunciado = v.enunciado and q.alt_a = v.a
+  and q.professor_id is null and q.explicacao is null;
+
+-- Ciências · 7º ano · Saúde e vacinas
+with v(enunciado, a, b, c, d, correta, explicacao) as (values
+  ('As vacinas protegem o corpo porque:', 'Ensinam o sistema de defesa a reconhecer o micróbio', 'Matam todas as bactérias do corpo', 'Substituem a alimentação', 'Curam qualquer doença na hora', 'A', 'A vacina apresenta ao corpo o micróbio enfraquecido ou uma parte dele. Assim o corpo aprende a se defender antes de pegar a doença.'),
+  ('Qual destas doenças é causada por um vírus?', 'Tuberculose', 'Tétano', 'Gripe', 'Cárie', 'C', 'A gripe é causada pelo vírus influenza. Tuberculose, tétano e cárie são causados por bactérias.'),
+  ('Os antibióticos servem para combater:', 'Vírus', 'Qualquer dor', 'Resfriados comuns', 'Bactérias', 'D', 'Antibióticos agem contra bactérias. Eles não funcionam contra vírus, como os da gripe e do resfriado.'),
+  ('O mosquito Aedes aegypti transmite:', 'Catapora', 'Sarampo', 'Dengue', 'Gripe', 'C', 'O Aedes aegypti transmite dengue, zika e chikungunya. Evitar água parada ajuda a combatê-lo.'),
+  ('Qual atitude ajuda a evitar doenças?', 'Lavar as mãos com água e sabão', 'Dividir a escova de dentes', 'Deixar água parada em vasos', 'Comer frutas sem lavar', 'A', 'Lavar as mãos remove micróbios e é uma das formas mais simples de evitar doenças.')
+),
+h as (select id from habilidade where disciplina = 'Ciências' and serie = '7º ano' and nome = 'Saúde e vacinas' and professor_id is null),
+novas as (
+  insert into questao (habilidade_id, enunciado, alt_a, alt_b, alt_c, alt_d, correta, explicacao)
+  select h.id, v.enunciado, v.a, v.b, v.c, v.d, v.correta, v.explicacao from v, h
+  where not exists (select 1 from questao q
+    where q.habilidade_id = h.id and q.enunciado = v.enunciado and q.alt_a = v.a and q.professor_id is null)
+  returning id
+)
+update questao q set explicacao = v.explicacao
+from v, h
+where q.habilidade_id = h.id and q.enunciado = v.enunciado and q.alt_a = v.a
+  and q.professor_id is null and q.explicacao is null;
+
+-- Ciências · 7º ano · Calor e temperatura
+with v(enunciado, a, b, c, d, correta, explicacao) as (values
+  ('O termômetro serve para medir:', 'O peso', 'A distância', 'A temperatura', 'O tempo', 'C', 'O termômetro mede a temperatura, que indica quão quente ou frio algo está.'),
+  ('Qual material é um bom condutor de calor?', 'Madeira', 'Isopor', 'Metal', 'Lã', 'C', 'Metais conduzem bem o calor: por isso a panela esquenta rápido. Madeira, isopor e lã são isolantes.'),
+  ('Por que muitas panelas têm cabo de plástico ou de madeira?', 'Porque esquentam mais rápido', 'Porque são mais pesados', 'Porque são isolantes térmicos e não queimam a mão', 'Porque conduzem eletricidade', 'C', 'Plástico e madeira conduzem mal o calor (são isolantes), então o cabo continua frio.'),
+  ('O calor do Sol chega até a Terra por:', 'Condução', 'Radiação', 'Convecção', 'Atrito', 'B', 'Entre o Sol e a Terra há o vácuo do espaço. O calor chega por radiação, que não precisa de matéria para se propagar.'),
+  ('Ao nível do mar, a água ferve a:', '0 °C', '37 °C', '200 °C', '100 °C', 'D', 'Ao nível do mar a água ferve a 100 °C e congela a 0 °C. 37 °C é a temperatura normal do corpo.')
+),
+h as (select id from habilidade where disciplina = 'Ciências' and serie = '7º ano' and nome = 'Calor e temperatura' and professor_id is null),
+novas as (
+  insert into questao (habilidade_id, enunciado, alt_a, alt_b, alt_c, alt_d, correta, explicacao)
+  select h.id, v.enunciado, v.a, v.b, v.c, v.d, v.correta, v.explicacao from v, h
+  where not exists (select 1 from questao q
+    where q.habilidade_id = h.id and q.enunciado = v.enunciado and q.alt_a = v.a and q.professor_id is null)
+  returning id
+)
+update questao q set explicacao = v.explicacao
+from v, h
+where q.habilidade_id = h.id and q.enunciado = v.enunciado and q.alt_a = v.a
+  and q.professor_id is null and q.explicacao is null;
+
+-- Ciências · 8º ano · Energia e eletricidade
+with v(enunciado, a, b, c, d, correta, explicacao) as (values
+  ('Qual é a principal fonte de energia elétrica do Brasil?', 'Usinas nucleares', 'Carvão mineral', 'Óleo diesel', 'Usinas hidrelétricas', 'D', 'As hidrelétricas, que usam a força da água dos rios, produzem a maior parte da eletricidade do Brasil.'),
+  ('Qual destas fontes de energia é renovável?', 'Solar', 'Petróleo', 'Carvão mineral', 'Gás natural', 'A', 'A energia solar não se esgota. Petróleo, carvão e gás natural levam milhões de anos para se formar.'),
+  ('Um material que deixa a corrente elétrica passar com facilidade é um:', 'Isolante', 'Ímã', 'Espelho', 'Condutor', 'D', 'Metais como o cobre são condutores. Borracha, plástico e vidro são isolantes.'),
+  ('Por que os fios elétricos são cobertos de plástico?', 'Para conduzir mais energia', 'Para esquentar os fios', 'Porque o plástico é isolante e evita choques', 'Só para ficarem coloridos', 'C', 'O plástico não deixa a corrente passar para quem encosta no fio, evitando choques.'),
+  ('Na conta de luz, o consumo de energia é medido em:', 'Litros', 'Quilogramas', 'Quilowatt-hora (kWh)', 'Metros', 'C', 'O kWh mede a energia usada: um aparelho de 1.000 watts ligado por 1 hora gasta 1 kWh.')
+),
+h as (select id from habilidade where disciplina = 'Ciências' and serie = '8º ano' and nome = 'Energia e eletricidade' and professor_id is null),
+novas as (
+  insert into questao (habilidade_id, enunciado, alt_a, alt_b, alt_c, alt_d, correta, explicacao)
+  select h.id, v.enunciado, v.a, v.b, v.c, v.d, v.correta, v.explicacao from v, h
+  where not exists (select 1 from questao q
+    where q.habilidade_id = h.id and q.enunciado = v.enunciado and q.alt_a = v.a and q.professor_id is null)
+  returning id
+)
+update questao q set explicacao = v.explicacao
+from v, h
+where q.habilidade_id = h.id and q.enunciado = v.enunciado and q.alt_a = v.a
+  and q.professor_id is null and q.explicacao is null;
+
+-- Ciências · 8º ano · Sol, Terra e Lua
+with v(enunciado, a, b, c, d, correta, explicacao) as (values
+  ('O movimento de rotação da Terra causa:', 'As estações do ano', 'As fases da Lua', 'Os terremotos', 'Os dias e as noites', 'D', 'Na rotação a Terra gira em torno de si mesma em cerca de 24 horas: o lado virado para o Sol tem dia, o outro tem noite.'),
+  ('Quanto tempo a Terra leva para dar uma volta completa ao redor do Sol?', 'Cerca de 1 dia', 'Cerca de 365 dias', 'Cerca de 1 mês', 'Cerca de 10 anos', 'B', 'Esse movimento é a translação e dura cerca de 365 dias e 6 horas. Por isso existem os anos bissextos.'),
+  ('As estações do ano acontecem principalmente por causa:', 'Da inclinação do eixo da Terra', 'Da Terra ficar muito mais perto ou longe do Sol', 'Das nuvens', 'Da rotação da Lua', 'A', 'Com o eixo inclinado, cada hemisfério recebe mais ou menos luz do Sol ao longo do ano. Não é por causa da distância: a órbita da Terra é quase um círculo.'),
+  ('A Lua brilha no céu porque:', 'Tem luz própria', 'Reflete a luz do Sol', 'É feita de fogo', 'Tem lâmpadas naturais', 'B', 'A Lua não tem luz própria: ela reflete a luz do Sol.'),
+  ('Quando a Lua aparece totalmente iluminada, a fase é a:', 'Lua nova', 'Lua cheia', 'Quarto crescente', 'Quarto minguante', 'B', 'Na Lua cheia vemos toda a face iluminada. Na Lua nova, a face voltada para nós fica escura.')
+),
+h as (select id from habilidade where disciplina = 'Ciências' and serie = '8º ano' and nome = 'Sol, Terra e Lua' and professor_id is null),
+novas as (
+  insert into questao (habilidade_id, enunciado, alt_a, alt_b, alt_c, alt_d, correta, explicacao)
+  select h.id, v.enunciado, v.a, v.b, v.c, v.d, v.correta, v.explicacao from v, h
+  where not exists (select 1 from questao q
+    where q.habilidade_id = h.id and q.enunciado = v.enunciado and q.alt_a = v.a and q.professor_id is null)
+  returning id
+)
+update questao q set explicacao = v.explicacao
+from v, h
+where q.habilidade_id = h.id and q.enunciado = v.enunciado and q.alt_a = v.a
+  and q.professor_id is null and q.explicacao is null;
+
+-- Ciências · 9º ano · Átomos e matéria
+with v(enunciado, a, b, c, d, correta, explicacao) as (values
+  ('Toda a matéria é formada por partículas muito pequenas chamadas:', 'Átomos', 'Células', 'Pixels', 'Grãos de areia', 'A', 'Átomos formam toda a matéria: o ar, a água, as rochas e os seres vivos.'),
+  ('A partícula do átomo que tem carga elétrica negativa é o:', 'Próton', 'Nêutron', 'Elétron', 'Núcleo', 'C', 'O elétron é negativo e fica na eletrosfera. O próton é positivo e o nêutron não tem carga.'),
+  ('A fórmula H₂O representa:', 'O sal de cozinha', 'O gás oxigênio', 'O açúcar', 'A água', 'D', 'H₂O: dois átomos de hidrogênio e um de oxigênio formam uma molécula de água.'),
+  ('A passagem da água do estado líquido para o gasoso se chama:', 'Fusão', 'Solidificação', 'Vaporização', 'Condensação', 'C', 'Vaporização: líquido para gás. Fusão: sólido para líquido. Condensação: gás para líquido.'),
+  ('Na tabela periódica, os elementos são organizados pelo:', 'Tamanho do nome', 'Ano em que foram descobertos', 'Número atômico (quantidade de prótons)', 'Preço', 'C', 'Cada elemento tem um número atômico, que é a quantidade de prótons no núcleo; a tabela segue essa ordem.')
+),
+h as (select id from habilidade where disciplina = 'Ciências' and serie = '9º ano' and nome = 'Átomos e matéria' and professor_id is null),
+novas as (
+  insert into questao (habilidade_id, enunciado, alt_a, alt_b, alt_c, alt_d, correta, explicacao)
+  select h.id, v.enunciado, v.a, v.b, v.c, v.d, v.correta, v.explicacao from v, h
+  where not exists (select 1 from questao q
+    where q.habilidade_id = h.id and q.enunciado = v.enunciado and q.alt_a = v.a and q.professor_id is null)
+  returning id
+)
+update questao q set explicacao = v.explicacao
+from v, h
+where q.habilidade_id = h.id and q.enunciado = v.enunciado and q.alt_a = v.a
+  and q.professor_id is null and q.explicacao is null;
+
+-- Ciências · 9º ano · Genética e evolução
+with v(enunciado, a, b, c, d, correta, explicacao) as (values
+  ('As características passadas dos pais para os filhos estão guardadas no:', 'DNA', 'Suor', 'Estômago', 'Cabelo cortado', 'A', 'O DNA, dentro do núcleo das células, guarda as informações hereditárias, organizadas em genes.'),
+  ('Um trecho do DNA que guarda a informação de uma característica se chama:', 'Gene', 'Órgão', 'Tecido', 'Vírus', 'A', 'Genes são pedaços do DNA. Eles ficam nos cromossomos.'),
+  ('Quantos cromossomos há na maioria das células do corpo humano?', '23', '12', '100', '46', 'D', 'São 46 cromossomos, em 23 pares. Óvulos e espermatozoides têm só 23.'),
+  ('Quem é conhecido como o pai da Genética por estudar ervilhas?', 'Charles Darwin', 'Isaac Newton', 'Albert Einstein', 'Gregor Mendel', 'D', 'Mendel cruzou ervilhas e descobriu como as características passam de uma geração para outra.'),
+  ('A teoria da evolução por seleção natural foi proposta por:', 'Galileu Galilei', 'Charles Darwin', 'Gregor Mendel', 'Louis Pasteur', 'B', 'Darwin (e também Alfred Wallace) explicou que os seres mais adaptados ao ambiente deixam mais descendentes.')
+),
+h as (select id from habilidade where disciplina = 'Ciências' and serie = '9º ano' and nome = 'Genética e evolução' and professor_id is null),
+novas as (
+  insert into questao (habilidade_id, enunciado, alt_a, alt_b, alt_c, alt_d, correta, explicacao)
+  select h.id, v.enunciado, v.a, v.b, v.c, v.d, v.correta, v.explicacao from v, h
+  where not exists (select 1 from questao q
+    where q.habilidade_id = h.id and q.enunciado = v.enunciado and q.alt_a = v.a and q.professor_id is null)
+  returning id
+)
+update questao q set explicacao = v.explicacao
+from v, h
+where q.habilidade_id = h.id and q.enunciado = v.enunciado and q.alt_a = v.a
+  and q.professor_id is null and q.explicacao is null;
+
+-- História · 6º ano · Pré-história
+with v(enunciado, a, b, c, d, correta, explicacao) as (values
+  ('O período anterior à invenção da escrita é chamado de:', 'Idade Média', 'Idade Moderna', 'Renascimento', 'Pré-história', 'D', 'Pré-história é o período antes da escrita, que surgiu há cerca de 5 mil anos.'),
+  ('Pinturas feitas pelos primeiros humanos nas paredes das cavernas são chamadas de:', 'Mosaicos', 'Pinturas rupestres', 'Afrescos renascentistas', 'Grafites modernos', 'B', 'No Brasil, o Parque Nacional da Serra da Capivara (PI) tem milhares de pinturas rupestres.'),
+  ('Uma grande mudança do período Neolítico foi:', 'O início da agricultura e da criação de animais', 'A invenção da internet', 'A construção de fábricas', 'As Grandes Navegações', 'A', 'Ao plantar e criar animais, muitos grupos deixaram de se mudar o tempo todo e formaram aldeias.'),
+  ('Grupos humanos que se mudavam de lugar em busca de alimento eram:', 'Sedentários', 'Industriais', 'Nômades', 'Feudais', 'C', 'Nômades mudam de lugar. Quando começaram a plantar, muitos grupos se fixaram e se tornaram sedentários.'),
+  ('Os historiadores estudam o passado principalmente por meio de:', 'Fontes históricas, como objetos, documentos e construções', 'Adivinhações', 'Filmes de ficção', 'Previsões do tempo', 'A', 'Fontes históricas são vestígios do passado: ferramentas, cartas, fotos, construções, relatos...')
+),
+h as (select id from habilidade where disciplina = 'História' and serie = '6º ano' and nome = 'Pré-história' and professor_id is null),
+novas as (
+  insert into questao (habilidade_id, enunciado, alt_a, alt_b, alt_c, alt_d, correta, explicacao)
+  select h.id, v.enunciado, v.a, v.b, v.c, v.d, v.correta, v.explicacao from v, h
+  where not exists (select 1 from questao q
+    where q.habilidade_id = h.id and q.enunciado = v.enunciado and q.alt_a = v.a and q.professor_id is null)
+  returning id
+)
+update questao q set explicacao = v.explicacao
+from v, h
+where q.habilidade_id = h.id and q.enunciado = v.enunciado and q.alt_a = v.a
+  and q.professor_id is null and q.explicacao is null;
+
+-- História · 6º ano · Egito, Grécia e Roma
+with v(enunciado, a, b, c, d, correta, explicacao) as (values
+  ('Qual rio foi essencial para a vida no Egito Antigo?', 'Amazonas', 'Nilo', 'Tâmisa', 'Mississippi', 'B', 'As cheias do Nilo deixavam a terra fértil e permitiam plantar no meio do deserto.'),
+  ('No Egito Antigo, o governante era chamado de:', 'Presidente', 'Rei feudal', 'Primeiro-ministro', 'Faraó', 'D', 'O faraó era visto como um deus vivo e governava todo o Egito.'),
+  ('A democracia surgiu na cidade grega de:', 'Esparta', 'Roma', 'Atenas', 'Cairo', 'C', 'Em Atenas os cidadãos votavam nas decisões. Mas mulheres, estrangeiros e escravizados não eram considerados cidadãos.'),
+  ('Os Jogos Olímpicos surgiram na:', 'China Antiga', 'Roma medieval', 'Grécia Antiga', 'Inglaterra industrial', 'C', 'Os primeiros Jogos Olímpicos aconteceram em Olímpia, na Grécia, há mais de 2.700 anos.'),
+  ('A língua dos romanos, que deu origem ao português, é o:', 'Grego', 'Árabe', 'Inglês', 'Latim', 'D', 'Português, espanhol, francês e italiano vieram do latim; por isso são parecidos.')
+),
+h as (select id from habilidade where disciplina = 'História' and serie = '6º ano' and nome = 'Egito, Grécia e Roma' and professor_id is null),
+novas as (
+  insert into questao (habilidade_id, enunciado, alt_a, alt_b, alt_c, alt_d, correta, explicacao)
+  select h.id, v.enunciado, v.a, v.b, v.c, v.d, v.correta, v.explicacao from v, h
+  where not exists (select 1 from questao q
+    where q.habilidade_id = h.id and q.enunciado = v.enunciado and q.alt_a = v.a and q.professor_id is null)
+  returning id
+)
+update questao q set explicacao = v.explicacao
+from v, h
+where q.habilidade_id = h.id and q.enunciado = v.enunciado and q.alt_a = v.a
+  and q.professor_id is null and q.explicacao is null;
+
+-- História · 7º ano · Grandes Navegações
+with v(enunciado, a, b, c, d, correta, explicacao) as (values
+  ('Qual país iniciou as Grandes Navegações no século XV?', 'Alemanha', 'Rússia', 'Japão', 'Portugal', 'D', 'Portugal tinha saída para o oceano, técnicas de navegação e interesse no comércio com o Oriente.'),
+  ('Em 1500, a esquadra portuguesa que chegou ao território que hoje é o Brasil era comandada por:', 'Pedro Álvares Cabral', 'Cristóvão Colombo', 'Vasco da Gama', 'Dom Pedro I', 'A', 'A esquadra de Cabral chegou em abril de 1500 ao litoral da atual Bahia.'),
+  ('Cristóvão Colombo chegou à América em:', '1492', '1500', '1822', '1888', 'A', 'Colombo navegava pela Espanha e chegou à América em 1492, achando que estava nas Índias.'),
+  ('Um dos objetivos das navegações europeias era:', 'Levar a internet a outros povos', 'Construir fábricas', 'Encontrar novas rotas para comprar especiarias do Oriente', 'Fugir dos dinossauros', 'C', 'Pimenta, cravo e canela valiam muito na Europa, e os portugueses queriam chegar às Índias pelo mar.'),
+  ('Um instrumento que ajudava os navegadores a saber a direção era a:', 'Televisão', 'Bússola', 'Locomotiva', 'Calculadora', 'B', 'A bússola aponta para o Norte magnético e ajudava a orientar os navios em alto-mar.')
+),
+h as (select id from habilidade where disciplina = 'História' and serie = '7º ano' and nome = 'Grandes Navegações' and professor_id is null),
+novas as (
+  insert into questao (habilidade_id, enunciado, alt_a, alt_b, alt_c, alt_d, correta, explicacao)
+  select h.id, v.enunciado, v.a, v.b, v.c, v.d, v.correta, v.explicacao from v, h
+  where not exists (select 1 from questao q
+    where q.habilidade_id = h.id and q.enunciado = v.enunciado and q.alt_a = v.a and q.professor_id is null)
+  returning id
+)
+update questao q set explicacao = v.explicacao
+from v, h
+where q.habilidade_id = h.id and q.enunciado = v.enunciado and q.alt_a = v.a
+  and q.professor_id is null and q.explicacao is null;
+
+-- História · 7º ano · Brasil colonial
+with v(enunciado, a, b, c, d, correta, explicacao) as (values
+  ('Quem já vivia no território do Brasil antes da chegada dos portugueses?', 'Romanos', 'Vikings', 'Povos indígenas', 'Gregos', 'C', 'Milhões de indígenas, de muitos povos e línguas diferentes, já viviam aqui.'),
+  ('O primeiro produto explorado pelos portugueses no Brasil foi o:', 'Café', 'Petróleo', 'Soja', 'Pau-brasil', 'D', 'A madeira do pau-brasil dava uma tinta vermelha valiosa na Europa e deu nome ao país.'),
+  ('No período colonial, a produção de açúcar se concentrou principalmente no:', 'Sul', 'Centro-Oeste', 'Norte', 'Nordeste', 'D', 'Pernambuco e Bahia tinham muitos engenhos de açúcar, com o trabalho de africanos escravizados.'),
+  ('Os quilombos eram:', 'Comunidades formadas por pessoas escravizadas que fugiam', 'Fazendas de café', 'Igrejas portuguesas', 'Navios de guerra', 'A', 'O mais famoso foi o Quilombo dos Palmares, que teve Zumbi como um de seus líderes.'),
+  ('No século XVIII, a descoberta de ouro levou muitas pessoas para a região de:', 'Rio Grande do Sul', 'Minas Gerais', 'Amazonas', 'Santa Catarina', 'B', 'A mineração fez crescer cidades como Ouro Preto e mudou o centro da colônia para o Sudeste.')
+),
+h as (select id from habilidade where disciplina = 'História' and serie = '7º ano' and nome = 'Brasil colonial' and professor_id is null),
+novas as (
+  insert into questao (habilidade_id, enunciado, alt_a, alt_b, alt_c, alt_d, correta, explicacao)
+  select h.id, v.enunciado, v.a, v.b, v.c, v.d, v.correta, v.explicacao from v, h
+  where not exists (select 1 from questao q
+    where q.habilidade_id = h.id and q.enunciado = v.enunciado and q.alt_a = v.a and q.professor_id is null)
+  returning id
+)
+update questao q set explicacao = v.explicacao
+from v, h
+where q.habilidade_id = h.id and q.enunciado = v.enunciado and q.alt_a = v.a
+  and q.professor_id is null and q.explicacao is null;
+
+-- História · 8º ano · Independência do Brasil
+with v(enunciado, a, b, c, d, correta, explicacao) as (values
+  ('A Independência do Brasil foi proclamada em:', '15 de novembro de 1889', '22 de abril de 1500', '13 de maio de 1888', '7 de setembro de 1822', 'D', 'Em 7 de setembro de 1822, às margens do riacho Ipiranga (SP), Dom Pedro declarou a independência.'),
+  ('Quem proclamou a Independência do Brasil?', 'Dom Pedro II', 'Tiradentes', 'Dom Pedro I', 'Getúlio Vargas', 'C', 'Dom Pedro, filho do rei de Portugal, proclamou a independência e se tornou o primeiro imperador do Brasil.'),
+  ('Em 1808, a família real portuguesa veio para o Brasil fugindo:', 'De um terremoto', 'Da Primeira Guerra Mundial', 'Dos holandeses', 'Das tropas de Napoleão', 'D', 'Napoleão invadiu Portugal, e a corte se mudou para o Rio de Janeiro.'),
+  ('Tiradentes foi um dos líderes da:', 'Inconfidência Mineira', 'Revolução Industrial', 'Proclamação da República', 'Guerra Fria', 'A', 'A Inconfidência Mineira (1789) queria a independência de Minas Gerais. Tiradentes foi executado em 1792.'),
+  ('Depois da Independência, o Brasil passou a ser:', 'Uma república', 'Um império', 'Uma colônia da Espanha', 'Parte da França', 'B', 'O Brasil foi um império, governado por Dom Pedro I e depois por Dom Pedro II, até 1889.')
+),
+h as (select id from habilidade where disciplina = 'História' and serie = '8º ano' and nome = 'Independência do Brasil' and professor_id is null),
+novas as (
+  insert into questao (habilidade_id, enunciado, alt_a, alt_b, alt_c, alt_d, correta, explicacao)
+  select h.id, v.enunciado, v.a, v.b, v.c, v.d, v.correta, v.explicacao from v, h
+  where not exists (select 1 from questao q
+    where q.habilidade_id = h.id and q.enunciado = v.enunciado and q.alt_a = v.a and q.professor_id is null)
+  returning id
+)
+update questao q set explicacao = v.explicacao
+from v, h
+where q.habilidade_id = h.id and q.enunciado = v.enunciado and q.alt_a = v.a
+  and q.professor_id is null and q.explicacao is null;
+
+-- História · 8º ano · Revoluções do século XVIII
+with v(enunciado, a, b, c, d, correta, explicacao) as (values
+  ('A Revolução Industrial começou na:', 'China', 'Brasil', 'Inglaterra', 'Egito', 'C', 'Na Inglaterra do século XVIII surgiram as primeiras fábricas com máquinas.'),
+  ('Uma máquina muito importante da Revolução Industrial foi a:', 'Impressora 3D', 'Computador', 'Celular', 'Máquina a vapor', 'D', 'A máquina a vapor movia fábricas, trens e navios.'),
+  ('O lema da Revolução Francesa era:', 'Ordem e Progresso', 'Paz e Amor', 'Liberdade, Igualdade e Fraternidade', 'Trabalho e Lucro', 'C', '"Ordem e Progresso" é o lema da bandeira do Brasil, não da Revolução Francesa.'),
+  ('A Revolução Francesa começou em 1789 com a tomada da:', 'Torre de Londres', 'Bastilha', 'Muralha da China', 'Casa Branca', 'B', 'A Bastilha era uma prisão em Paris, símbolo do poder do rei.'),
+  ('A independência dos Estados Unidos foi declarada em:', '1822', '1500', '1945', '1776', 'D', 'Em 4 de julho de 1776 as treze colônias inglesas declararam sua independência.')
+),
+h as (select id from habilidade where disciplina = 'História' and serie = '8º ano' and nome = 'Revoluções do século XVIII' and professor_id is null),
+novas as (
+  insert into questao (habilidade_id, enunciado, alt_a, alt_b, alt_c, alt_d, correta, explicacao)
+  select h.id, v.enunciado, v.a, v.b, v.c, v.d, v.correta, v.explicacao from v, h
+  where not exists (select 1 from questao q
+    where q.habilidade_id = h.id and q.enunciado = v.enunciado and q.alt_a = v.a and q.professor_id is null)
+  returning id
+)
+update questao q set explicacao = v.explicacao
+from v, h
+where q.habilidade_id = h.id and q.enunciado = v.enunciado and q.alt_a = v.a
+  and q.professor_id is null and q.explicacao is null;
+
+-- História · 9º ano · Brasil República
+with v(enunciado, a, b, c, d, correta, explicacao) as (values
+  ('A República foi proclamada no Brasil em:', '7 de setembro de 1822', '15 de novembro de 1889', '1º de janeiro de 1900', '21 de abril de 1960', 'B', 'Em 15 de novembro de 1889, o marechal Deodoro da Fonseca proclamou a República e o império acabou.'),
+  ('A lei que aboliu a escravidão no Brasil, em 1888, foi a:', 'Lei Áurea', 'Lei do Ventre Livre', 'Constituição de 1988', 'Lei Seca', 'A', 'A Lei Áurea foi assinada em 13 de maio de 1888. O Brasil foi o último país da América a abolir a escravidão.'),
+  ('Em 1943, o governo de Getúlio Vargas criou a:', 'Lei Áurea', 'Bandeira do Brasil', 'CLT (Consolidação das Leis do Trabalho)', 'Constituição de 1988', 'C', 'A CLT reuniu direitos dos trabalhadores, como férias e salário mínimo.'),
+  ('O Brasil foi governado por militares no período de:', '1964 a 1985', '1822 a 1889', '1500 a 1530', '2000 a 2010', 'A', 'A ditadura militar começou com o golpe de 1964 e terminou em 1985, com a volta de um presidente civil.'),
+  ('A Constituição atual do Brasil, chamada de "Constituição Cidadã", é de:', '1824', '1891', '1988', '1964', 'C', 'A Constituição de 1988 garantiu direitos como o voto direto, a saúde (SUS) e a educação para todos.')
+),
+h as (select id from habilidade where disciplina = 'História' and serie = '9º ano' and nome = 'Brasil República' and professor_id is null),
+novas as (
+  insert into questao (habilidade_id, enunciado, alt_a, alt_b, alt_c, alt_d, correta, explicacao)
+  select h.id, v.enunciado, v.a, v.b, v.c, v.d, v.correta, v.explicacao from v, h
+  where not exists (select 1 from questao q
+    where q.habilidade_id = h.id and q.enunciado = v.enunciado and q.alt_a = v.a and q.professor_id is null)
+  returning id
+)
+update questao q set explicacao = v.explicacao
+from v, h
+where q.habilidade_id = h.id and q.enunciado = v.enunciado and q.alt_a = v.a
+  and q.professor_id is null and q.explicacao is null;
+
+-- História · 9º ano · Guerras Mundiais
+with v(enunciado, a, b, c, d, correta, explicacao) as (values
+  ('A Primeira Guerra Mundial aconteceu entre:', '1939 e 1945', '1914 e 1918', '1789 e 1799', '1500 e 1530', 'B', 'A Primeira Guerra Mundial durou de 1914 a 1918. A Segunda foi de 1939 a 1945.'),
+  ('A Segunda Guerra Mundial terminou em:', '1918', '1964', '1989', '1945', 'D', 'A guerra terminou em 1945, com a derrota da Alemanha e do Japão.'),
+  ('O ditador que comandou a Alemanha nazista na Segunda Guerra foi:', 'Winston Churchill', 'Adolf Hitler', 'Franklin Roosevelt', 'Getúlio Vargas', 'B', 'Hitler comandou o regime nazista, responsável pelo Holocausto. Churchill (Reino Unido) e Roosevelt (EUA) lutaram contra ele.'),
+  ('Depois da Segunda Guerra, em 1945, foi criada a:', 'ONU (Organização das Nações Unidas)', 'OPEP', 'FIFA', 'Mercosul', 'A', 'A ONU foi criada em 1945 para tentar manter a paz entre os países.'),
+  ('A disputa entre Estados Unidos e União Soviética depois da Segunda Guerra ficou conhecida como:', 'Guerra dos Cem Anos', 'Guerra do Paraguai', 'Guerra Fria', 'Revolução Francesa', 'C', 'Foi chamada de "fria" porque as duas potências não lutaram diretamente entre si.')
+),
+h as (select id from habilidade where disciplina = 'História' and serie = '9º ano' and nome = 'Guerras Mundiais' and professor_id is null),
+novas as (
+  insert into questao (habilidade_id, enunciado, alt_a, alt_b, alt_c, alt_d, correta, explicacao)
+  select h.id, v.enunciado, v.a, v.b, v.c, v.d, v.correta, v.explicacao from v, h
+  where not exists (select 1 from questao q
+    where q.habilidade_id = h.id and q.enunciado = v.enunciado and q.alt_a = v.a and q.professor_id is null)
+  returning id
+)
+update questao q set explicacao = v.explicacao
+from v, h
+where q.habilidade_id = h.id and q.enunciado = v.enunciado and q.alt_a = v.a
+  and q.professor_id is null and q.explicacao is null;
+
+-- Geografia · 6º ano · Orientação e mapas
+with v(enunciado, a, b, c, d, correta, explicacao) as (values
+  ('O Sol nasce, aproximadamente, no lado:', 'Oeste', 'Leste', 'Norte', 'Sul', 'B', 'O Sol nasce no Leste (nascente) e se põe no Oeste (poente).'),
+  ('Quais são os pontos cardeais?', 'Norte, Sul, Leste e Oeste', 'Nordeste, Sudeste, Noroeste e Sudoeste', 'Direita, esquerda, frente e trás', 'Alto, baixo, perto e longe', 'A', 'Nordeste, Sudeste, Noroeste e Sudoeste são os pontos colaterais, que ficam entre os cardeais.'),
+  ('A escala de um mapa serve para:', 'Mostrar a temperatura', 'Indicar o nome do autor', 'Medir o tempo', 'Mostrar quantas vezes o lugar real foi reduzido', 'D', 'Na escala 1:100.000, por exemplo, 1 cm no mapa vale 100.000 cm (1 km) no terreno.'),
+  ('A linha imaginária que divide a Terra nos hemisférios Norte e Sul é a:', 'Linha do Meridiano de Greenwich', 'Linha do Equador', 'Linha do Trópico de Capricórnio', 'Linha da costa', 'B', 'O Equador divide Norte e Sul. O Meridiano de Greenwich divide Leste e Oeste.'),
+  ('A parte do mapa que explica o que significam os símbolos e as cores é a:', 'Escala', 'Rosa dos ventos', 'Data', 'Legenda', 'D', 'A legenda traduz os símbolos do mapa: rios, estradas, cidades, cores...')
+),
+h as (select id from habilidade where disciplina = 'Geografia' and serie = '6º ano' and nome = 'Orientação e mapas' and professor_id is null),
+novas as (
+  insert into questao (habilidade_id, enunciado, alt_a, alt_b, alt_c, alt_d, correta, explicacao)
+  select h.id, v.enunciado, v.a, v.b, v.c, v.d, v.correta, v.explicacao from v, h
+  where not exists (select 1 from questao q
+    where q.habilidade_id = h.id and q.enunciado = v.enunciado and q.alt_a = v.a and q.professor_id is null)
+  returning id
+)
+update questao q set explicacao = v.explicacao
+from v, h
+where q.habilidade_id = h.id and q.enunciado = v.enunciado and q.alt_a = v.a
+  and q.professor_id is null and q.explicacao is null;
+
+-- Geografia · 6º ano · Tempo e clima
+with v(enunciado, a, b, c, d, correta, explicacao) as (values
+  ('"Hoje está chovendo e frio" descreve:', 'O clima', 'O tempo atmosférico', 'O relevo', 'A vegetação', 'B', 'Tempo é a condição do momento. Clima é o padrão observado ao longo de muitos anos.'),
+  ('O instrumento que mede a quantidade de chuva é o:', 'Pluviômetro', 'Termômetro', 'Barômetro', 'Anemômetro', 'A', 'O termômetro mede a temperatura, o barômetro mede a pressão do ar e o anemômetro mede o vento.'),
+  ('Qual tipo de clima predomina na maior parte do Brasil?', 'Polar', 'Desértico frio', 'Temperado continental', 'Tropical', 'D', 'A maior parte do Brasil fica entre os trópicos, com temperaturas altas o ano todo. O Sul tem clima subtropical.'),
+  ('A água que evapora, forma nuvens e cai como chuva faz parte do:', 'Movimento de translação', 'Ciclo da água', 'Vulcanismo', 'Efeito dominó', 'B', 'No ciclo da água, ela evapora, condensa nas nuvens e volta como chuva, o tempo todo.'),
+  ('Em geral, quanto maior a altitude de um lugar, a temperatura:', 'Aumenta', 'Diminui', 'Não muda', 'Chega a 100 °C', 'B', 'Por isso faz frio no alto das montanhas, mesmo em regiões quentes.')
+),
+h as (select id from habilidade where disciplina = 'Geografia' and serie = '6º ano' and nome = 'Tempo e clima' and professor_id is null),
+novas as (
+  insert into questao (habilidade_id, enunciado, alt_a, alt_b, alt_c, alt_d, correta, explicacao)
+  select h.id, v.enunciado, v.a, v.b, v.c, v.d, v.correta, v.explicacao from v, h
+  where not exists (select 1 from questao q
+    where q.habilidade_id = h.id and q.enunciado = v.enunciado and q.alt_a = v.a and q.professor_id is null)
+  returning id
+)
+update questao q set explicacao = v.explicacao
+from v, h
+where q.habilidade_id = h.id and q.enunciado = v.enunciado and q.alt_a = v.a
+  and q.professor_id is null and q.explicacao is null;
+
+-- Geografia · 7º ano · Regiões e população do Brasil
+with v(enunciado, a, b, c, d, correta, explicacao) as (values
+  ('Em quantas regiões o IBGE divide o Brasil?', '3', '5', '7', '27', 'B', 'Norte, Nordeste, Centro-Oeste, Sudeste e Sul.'),
+  ('Qual é a região mais populosa do Brasil?', 'Norte', 'Centro-Oeste', 'Sudeste', 'Sul', 'C', 'O Sudeste tem os estados mais populosos, como São Paulo, Minas Gerais e Rio de Janeiro.'),
+  ('Qual é a capital do Brasil?', 'Rio de Janeiro', 'São Paulo', 'Brasília', 'Salvador', 'C', 'Brasília é a capital desde 1960. Antes, a capital foi Salvador e depois o Rio de Janeiro.'),
+  ('Qual é a maior região do Brasil em área?', 'Norte', 'Sudeste', 'Sul', 'Nordeste', 'A', 'A região Norte, onde fica boa parte da Amazônia, ocupa cerca de 45% do território.'),
+  ('Quantos estados tem o Brasil, sem contar o Distrito Federal?', '27', '20', '30', '26', 'D', 'São 26 estados mais o Distrito Federal: 27 unidades federativas.')
+),
+h as (select id from habilidade where disciplina = 'Geografia' and serie = '7º ano' and nome = 'Regiões e população do Brasil' and professor_id is null),
+novas as (
+  insert into questao (habilidade_id, enunciado, alt_a, alt_b, alt_c, alt_d, correta, explicacao)
+  select h.id, v.enunciado, v.a, v.b, v.c, v.d, v.correta, v.explicacao from v, h
+  where not exists (select 1 from questao q
+    where q.habilidade_id = h.id and q.enunciado = v.enunciado and q.alt_a = v.a and q.professor_id is null)
+  returning id
+)
+update questao q set explicacao = v.explicacao
+from v, h
+where q.habilidade_id = h.id and q.enunciado = v.enunciado and q.alt_a = v.a
+  and q.professor_id is null and q.explicacao is null;
+
+-- Geografia · 7º ano · Biomas brasileiros
+with v(enunciado, a, b, c, d, correta, explicacao) as (values
+  ('Qual é o maior bioma do Brasil?', 'Pampa', 'Pantanal', 'Amazônia', 'Caatinga', 'C', 'A Amazônia ocupa quase metade do território brasileiro.'),
+  ('O bioma do sertão nordestino, com plantas adaptadas à seca, é a:', 'Caatinga', 'Mata Atlântica', 'Pampa', 'Amazônia', 'A', 'Na Caatinga chove pouco; plantas como o mandacaru guardam água.'),
+  ('Qual bioma, que acompanha o litoral, é o que mais perdeu sua vegetação original?', 'Mata Atlântica', 'Amazônia', 'Pantanal', 'Cerrado', 'A', 'Restam pouco mais de 10% da Mata Atlântica original, porque as maiores cidades cresceram nessa área.'),
+  ('A maior planície alagável do mundo, em MT e MS, é o:', 'Pampa', 'Cerrado', 'Sertão', 'Pantanal', 'D', 'No Pantanal, as cheias dos rios cobrem grandes áreas durante parte do ano.'),
+  ('O bioma de savana do Centro-Oeste, com árvores de troncos tortos, é o:', 'Cerrado', 'Pampa', 'Mangue', 'Caatinga', 'A', 'O Cerrado tem árvores baixas e tortas e é chamado de "berço das águas", pois nele nascem rios importantes.')
+),
+h as (select id from habilidade where disciplina = 'Geografia' and serie = '7º ano' and nome = 'Biomas brasileiros' and professor_id is null),
+novas as (
+  insert into questao (habilidade_id, enunciado, alt_a, alt_b, alt_c, alt_d, correta, explicacao)
+  select h.id, v.enunciado, v.a, v.b, v.c, v.d, v.correta, v.explicacao from v, h
+  where not exists (select 1 from questao q
+    where q.habilidade_id = h.id and q.enunciado = v.enunciado and q.alt_a = v.a and q.professor_id is null)
+  returning id
+)
+update questao q set explicacao = v.explicacao
+from v, h
+where q.habilidade_id = h.id and q.enunciado = v.enunciado and q.alt_a = v.a
+  and q.professor_id is null and q.explicacao is null;
+
+-- Geografia · 8º ano · Continente americano
+with v(enunciado, a, b, c, d, correta, explicacao) as (values
+  ('Qual é o maior país da América do Sul?', 'Argentina', 'Brasil', 'Peru', 'Chile', 'B', 'O Brasil ocupa quase metade da América do Sul.'),
+  ('A cordilheira que atravessa o oeste da América do Sul é a dos:', 'Alpes', 'Himalaias', 'Urais', 'Andes', 'D', 'Os Andes vão da Venezuela até o sul do Chile e da Argentina. Os Alpes ficam na Europa.'),
+  ('Além do Brasil, a maioria dos países da América do Sul tem como língua oficial o:', 'Inglês', 'Francês', 'Alemão', 'Espanhol', 'D', 'Por causa da colonização espanhola, a maioria dos vizinhos do Brasil fala espanhol.'),
+  ('O Canal do Panamá liga os oceanos:', 'Atlântico e Pacífico', 'Índico e Pacífico', 'Atlântico e Índico', 'Ártico e Atlântico', 'A', 'O canal encurta a viagem dos navios, que não precisam contornar a América do Sul.'),
+  ('Qual é o maior país da América em área?', 'Estados Unidos', 'Canadá', 'Brasil', 'México', 'B', 'O Canadá é o maior, seguido dos Estados Unidos e do Brasil.')
+),
+h as (select id from habilidade where disciplina = 'Geografia' and serie = '8º ano' and nome = 'Continente americano' and professor_id is null),
+novas as (
+  insert into questao (habilidade_id, enunciado, alt_a, alt_b, alt_c, alt_d, correta, explicacao)
+  select h.id, v.enunciado, v.a, v.b, v.c, v.d, v.correta, v.explicacao from v, h
+  where not exists (select 1 from questao q
+    where q.habilidade_id = h.id and q.enunciado = v.enunciado and q.alt_a = v.a and q.professor_id is null)
+  returning id
+)
+update questao q set explicacao = v.explicacao
+from v, h
+where q.habilidade_id = h.id and q.enunciado = v.enunciado and q.alt_a = v.a
+  and q.professor_id is null and q.explicacao is null;
+
+-- Geografia · 8º ano · População e migrações
+with v(enunciado, a, b, c, d, correta, explicacao) as (values
+  ('Migração é:', 'A mudança de pessoas de um lugar para outro', 'O nascimento de pessoas', 'Um tipo de clima', 'A produção de alimentos', 'A', 'Pessoas migram em busca de trabalho, segurança ou estudo, por exemplo.'),
+  ('O êxodo rural é a saída de pessoas:', 'Da cidade para o campo', 'De um continente para outro', 'Do campo para a cidade', 'Do litoral para as ilhas', 'C', 'No Brasil, o êxodo rural foi muito forte entre 1950 e 1980.'),
+  ('Qual é o país mais populoso do mundo atualmente?', 'Índia', 'China', 'Estados Unidos', 'Brasil', 'A', 'Desde 2023 a Índia tem mais habitantes que a China. Os dois passam de 1,4 bilhão de pessoas.'),
+  ('A densidade demográfica indica:', 'O tamanho do país', 'A idade média das pessoas', 'Quantos habitantes há por km²', 'A altitude', 'C', 'Densidade demográfica = população dividida pela área.'),
+  ('No Brasil, a maior parte da população vive:', 'No campo (área rural)', 'Em ilhas', 'Nas cidades (área urbana)', 'Na floresta amazônica', 'C', 'Mais de 80% dos brasileiros vivem em áreas urbanas.')
+),
+h as (select id from habilidade where disciplina = 'Geografia' and serie = '8º ano' and nome = 'População e migrações' and professor_id is null),
+novas as (
+  insert into questao (habilidade_id, enunciado, alt_a, alt_b, alt_c, alt_d, correta, explicacao)
+  select h.id, v.enunciado, v.a, v.b, v.c, v.d, v.correta, v.explicacao from v, h
+  where not exists (select 1 from questao q
+    where q.habilidade_id = h.id and q.enunciado = v.enunciado and q.alt_a = v.a and q.professor_id is null)
+  returning id
+)
+update questao q set explicacao = v.explicacao
+from v, h
+where q.habilidade_id = h.id and q.enunciado = v.enunciado and q.alt_a = v.a
+  and q.professor_id is null and q.explicacao is null;
+
+-- Geografia · 9º ano · Globalização e economia
+with v(enunciado, a, b, c, d, correta, explicacao) as (values
+  ('Globalização é:', 'O fim de todas as fronteiras', 'A maior ligação entre os países pelo comércio, pela tecnologia e pela comunicação', 'A criação de um único idioma no mundo', 'O isolamento dos países', 'B', 'Com a globalização, produtos, informações e pessoas circulam mais rápido pelo mundo.'),
+  ('Uma empresa que tem filiais em vários países é chamada de:', 'Multinacional (transnacional)', 'Cooperativa local', 'Microempresa', 'Feira livre', 'A', 'Multinacionais têm sede num país e fábricas ou lojas em vários outros.'),
+  ('O Mercosul é um bloco econômico formado por países da:', 'Europa', 'América do Sul', 'Ásia', 'África', 'B', 'Brasil, Argentina, Paraguai e Uruguai fundaram o Mercosul em 1991.'),
+  ('Exportar significa:', 'Vender produtos para outros países', 'Comprar produtos de outros países', 'Produzir só para consumo próprio', 'Fechar fábricas', 'A', 'Exportar é vender para fora. Importar é comprar de fora.'),
+  ('Qual destes é um dos principais produtos de exportação do Brasil?', 'Trigo', 'Azeite de oliva', 'Soja', 'Salmão', 'C', 'O Brasil exporta muita soja, minério de ferro, petróleo, carne e café. Trigo, azeite e salmão o Brasil mais compra do que vende.')
+),
+h as (select id from habilidade where disciplina = 'Geografia' and serie = '9º ano' and nome = 'Globalização e economia' and professor_id is null),
+novas as (
+  insert into questao (habilidade_id, enunciado, alt_a, alt_b, alt_c, alt_d, correta, explicacao)
+  select h.id, v.enunciado, v.a, v.b, v.c, v.d, v.correta, v.explicacao from v, h
+  where not exists (select 1 from questao q
+    where q.habilidade_id = h.id and q.enunciado = v.enunciado and q.alt_a = v.a and q.professor_id is null)
+  returning id
+)
+update questao q set explicacao = v.explicacao
+from v, h
+where q.habilidade_id = h.id and q.enunciado = v.enunciado and q.alt_a = v.a
+  and q.professor_id is null and q.explicacao is null;
+
+-- Geografia · 9º ano · Meio ambiente e sustentabilidade
+with v(enunciado, a, b, c, d, correta, explicacao) as (values
+  ('O aumento da temperatura média do planeta, causado pelo excesso de gases como o gás carbônico, é o:', 'Aquecimento global', 'Inverno', 'Ciclo da água', 'Movimento de rotação', 'A', 'Queimar combustíveis fósseis e desmatar aumentam os gases que prendem o calor na atmosfera.'),
+  ('Qual atitude é sustentável?', 'Deixar luzes acesas sem necessidade', 'Reciclar e reduzir o desperdício', 'Jogar lixo no rio', 'Desmatar nascentes', 'B', 'Sustentável é usar os recursos sem esgotá-los, pensando nas próximas gerações.'),
+  ('Desmatamento é:', 'O plantio de árvores', 'A retirada da vegetação nativa', 'A limpeza de praias', 'A criação de parques', 'B', 'O desmatamento ameaça animais e plantas, piora o clima e pode secar nascentes.'),
+  ('A coleta seletiva separa o lixo para:', 'Misturar tudo', 'Queimar mais rápido', 'Aumentar o lixo', 'Facilitar a reciclagem', 'D', 'Separando papel, plástico, vidro e metal, esses materiais podem virar produtos novos.'),
+  ('Qual destas fontes de energia emite menos gases de efeito estufa?', 'Carvão mineral', 'Óleo diesel', 'Gasolina', 'Eólica (vento)', 'D', 'A energia eólica usa a força do vento e quase não emite gases. Carvão, diesel e gasolina são combustíveis fósseis.')
+),
+h as (select id from habilidade where disciplina = 'Geografia' and serie = '9º ano' and nome = 'Meio ambiente e sustentabilidade' and professor_id is null),
+novas as (
+  insert into questao (habilidade_id, enunciado, alt_a, alt_b, alt_c, alt_d, correta, explicacao)
+  select h.id, v.enunciado, v.a, v.b, v.c, v.d, v.correta, v.explicacao from v, h
+  where not exists (select 1 from questao q
+    where q.habilidade_id = h.id and q.enunciado = v.enunciado and q.alt_a = v.a and q.professor_id is null)
+  returning id
+)
+update questao q set explicacao = v.explicacao
+from v, h
+where q.habilidade_id = h.id and q.enunciado = v.enunciado and q.alt_a = v.a
+  and q.professor_id is null and q.explicacao is null;
+
+-- Língua Inglesa · 6º ano · Greetings and numbers
+with v(enunciado, a, b, c, d, correta, explicacao) as (values
+  ('Como se diz "Bom dia" em inglês?', 'Good night', 'Good morning', 'Goodbye', 'Good afternoon', 'B', 'Good afternoon = boa tarde; good night = boa noite (ao se despedir); goodbye = tchau.'),
+  ('"What''s your name?" significa:', 'Qual é o seu nome?', 'Quantos anos você tem?', 'Onde você mora?', 'Como você está?', 'A', 'Name = nome. "How old are you?" pergunta a idade.'),
+  ('Qual número é "twelve"?', '20', '12', '2', '11', 'B', 'Twelve = 12. Eleven = 11, twenty = 20 e two = 2.'),
+  ('Para responder "How are you?", podemos dizer:', 'I''m ten years old.', 'My name is Ana.', 'I live in Brazil.', 'I''m fine, thank you.', 'D', '"How are you?" pergunta como você está. "I''m fine" = estou bem.'),
+  ('"Fifteen" é o número:', '50', '5', '15', '16', 'C', 'Fifteen = 15 e fifty = 50. O final -teen aparece nos números de 13 a 19.')
+),
+h as (select id from habilidade where disciplina = 'Língua Inglesa' and serie = '6º ano' and nome = 'Greetings and numbers' and professor_id is null),
+novas as (
+  insert into questao (habilidade_id, enunciado, alt_a, alt_b, alt_c, alt_d, correta, explicacao)
+  select h.id, v.enunciado, v.a, v.b, v.c, v.d, v.correta, v.explicacao from v, h
+  where not exists (select 1 from questao q
+    where q.habilidade_id = h.id and q.enunciado = v.enunciado and q.alt_a = v.a and q.professor_id is null)
+  returning id
+)
+update questao q set explicacao = v.explicacao
+from v, h
+where q.habilidade_id = h.id and q.enunciado = v.enunciado and q.alt_a = v.a
+  and q.professor_id is null and q.explicacao is null;
+
+-- Língua Inglesa · 6º ano · Colors and school objects
+with v(enunciado, a, b, c, d, correta, explicacao) as (values
+  ('"Blue" é a cor:', 'Azul', 'Verde', 'Vermelho', 'Amarelo', 'A', 'Blue = azul, green = verde, red = vermelho, yellow = amarelo.'),
+  ('Como se diz "lápis" em inglês?', 'Pen', 'Eraser', 'Pencil', 'Ruler', 'C', 'Pen = caneta, eraser = borracha, ruler = régua.'),
+  ('"Book" significa:', 'Mochila', 'Caderno', 'Livro', 'Mesa', 'C', 'Mochila = backpack, caderno = notebook, mesa = desk ou table.'),
+  ('Qual palavra significa "verde"?', 'Green', 'Gray', 'Brown', 'Purple', 'A', 'Gray = cinza, brown = marrom, purple = roxo.'),
+  ('"Backpack" significa:', 'Quadro', 'Cadeira', 'Estojo', 'Mochila', 'D', 'Estojo = pencil case, quadro = board, cadeira = chair.')
+),
+h as (select id from habilidade where disciplina = 'Língua Inglesa' and serie = '6º ano' and nome = 'Colors and school objects' and professor_id is null),
+novas as (
+  insert into questao (habilidade_id, enunciado, alt_a, alt_b, alt_c, alt_d, correta, explicacao)
+  select h.id, v.enunciado, v.a, v.b, v.c, v.d, v.correta, v.explicacao from v, h
+  where not exists (select 1 from questao q
+    where q.habilidade_id = h.id and q.enunciado = v.enunciado and q.alt_a = v.a and q.professor_id is null)
+  returning id
+)
+update questao q set explicacao = v.explicacao
+from v, h
+where q.habilidade_id = h.id and q.enunciado = v.enunciado and q.alt_a = v.a
+  and q.professor_id is null and q.explicacao is null;
+
+-- Língua Inglesa · 7º ano · Verb to be
+with v(enunciado, a, b, c, d, correta, explicacao) as (values
+  ('Complete: "She ___ my friend."', 'is', 'am', 'are', 'be', 'A', 'Com he, she e it, o verbo to be fica "is".'),
+  ('Complete: "I ___ a student."', 'is', 'are', 'be', 'am', 'D', 'Com I usamos "am": I am (eu sou/estou).'),
+  ('Complete: "They ___ in the classroom."', 'is', 'am', 'be', 'are', 'D', 'Com we, you e they usamos "are".'),
+  ('Qual é a forma negativa de "He is happy"?', 'He isn''t happy.', 'He don''t happy.', 'He not is happy.', 'He aren''t happy.', 'A', 'No verbo to be, a negativa é feita com "not" depois do verbo: is not = isn''t.'),
+  ('Como fica a pergunta de "You are tired"?', 'You tired are?', 'Are you tired?', 'Is you tired?', 'Do you are tired?', 'B', 'Com o verbo to be, a pergunta inverte a ordem: o verbo vem antes da pessoa.')
+),
+h as (select id from habilidade where disciplina = 'Língua Inglesa' and serie = '7º ano' and nome = 'Verb to be' and professor_id is null),
+novas as (
+  insert into questao (habilidade_id, enunciado, alt_a, alt_b, alt_c, alt_d, correta, explicacao)
+  select h.id, v.enunciado, v.a, v.b, v.c, v.d, v.correta, v.explicacao from v, h
+  where not exists (select 1 from questao q
+    where q.habilidade_id = h.id and q.enunciado = v.enunciado and q.alt_a = v.a and q.professor_id is null)
+  returning id
+)
+update questao q set explicacao = v.explicacao
+from v, h
+where q.habilidade_id = h.id and q.enunciado = v.enunciado and q.alt_a = v.a
+  and q.professor_id is null and q.explicacao is null;
+
+-- Língua Inglesa · 7º ano · Daily routine
+with v(enunciado, a, b, c, d, correta, explicacao) as (values
+  ('Complete: "She ___ to school every day."', 'go', 'going', 'goes', 'gone', 'C', 'No presente simples, com he, she e it o verbo ganha -s ou -es: go vira goes.'),
+  ('"I wake up at 7 o''clock" significa:', 'Eu durmo às 7 horas.', 'Eu almoço às 7 horas.', 'Eu estudo por 7 horas.', 'Eu acordo às 7 horas.', 'D', 'Wake up = acordar. Go to bed = ir dormir.'),
+  ('Complete a negativa: "He ___ like coffee."', 'doesn''t', 'don''t', 'isn''t', 'not', 'A', 'Com he, she e it a negativa do presente simples usa doesn''t (does not).'),
+  ('Qual frase está correta?', 'Do you play soccer?', 'Does you play soccer?', 'Play you soccer?', 'Are you play soccer?', 'A', 'Com I, you, we e they, a pergunta no presente simples começa com "Do".'),
+  ('"Brush my teeth" significa:', 'Lavar o rosto', 'Tomar banho', 'Pentear o cabelo', 'Escovar os dentes', 'D', 'Brush = escovar, teeth = dentes. Tomar banho = take a shower.')
+),
+h as (select id from habilidade where disciplina = 'Língua Inglesa' and serie = '7º ano' and nome = 'Daily routine' and professor_id is null),
+novas as (
+  insert into questao (habilidade_id, enunciado, alt_a, alt_b, alt_c, alt_d, correta, explicacao)
+  select h.id, v.enunciado, v.a, v.b, v.c, v.d, v.correta, v.explicacao from v, h
+  where not exists (select 1 from questao q
+    where q.habilidade_id = h.id and q.enunciado = v.enunciado and q.alt_a = v.a and q.professor_id is null)
+  returning id
+)
+update questao q set explicacao = v.explicacao
+from v, h
+where q.habilidade_id = h.id and q.enunciado = v.enunciado and q.alt_a = v.a
+  and q.professor_id is null and q.explicacao is null;
+
+-- Língua Inglesa · 8º ano · Simple past
+with v(enunciado, a, b, c, d, correta, explicacao) as (values
+  ('Qual é o passado de "play"?', 'played', 'plaied', 'plays', 'playing', 'A', 'Verbos regulares ganham -ed no passado: play vira played.'),
+  ('Qual é o passado de "go"?', 'went', 'goed', 'goes', 'going', 'A', 'Go é irregular: o passado é went.'),
+  ('Complete: "Yesterday I ___ a movie."', 'watch', 'watches', 'watched', 'watching', 'C', '"Yesterday" (ontem) pede o passado: watched.'),
+  ('Qual é a negativa de "She visited Paris"?', 'She didn''t visited Paris.', 'She doesn''t visited Paris.', 'She not visited Paris.', 'She didn''t visit Paris.', 'D', 'Depois de didn''t, o verbo volta para a forma básica: visit.'),
+  ('Qual expressão indica passado?', 'Tomorrow', 'Last week', 'Next year', 'Right now', 'B', 'Last week = semana passada. Tomorrow e next year indicam futuro.')
+),
+h as (select id from habilidade where disciplina = 'Língua Inglesa' and serie = '8º ano' and nome = 'Simple past' and professor_id is null),
+novas as (
+  insert into questao (habilidade_id, enunciado, alt_a, alt_b, alt_c, alt_d, correta, explicacao)
+  select h.id, v.enunciado, v.a, v.b, v.c, v.d, v.correta, v.explicacao from v, h
+  where not exists (select 1 from questao q
+    where q.habilidade_id = h.id and q.enunciado = v.enunciado and q.alt_a = v.a and q.professor_id is null)
+  returning id
+)
+update questao q set explicacao = v.explicacao
+from v, h
+where q.habilidade_id = h.id and q.enunciado = v.enunciado and q.alt_a = v.a
+  and q.professor_id is null and q.explicacao is null;
+
+-- Língua Inglesa · 8º ano · Comparatives
+with v(enunciado, a, b, c, d, correta, explicacao) as (values
+  ('Complete: "An elephant is ___ than a dog."', 'bigger', 'big', 'biggest', 'more big', 'A', 'Adjetivos curtos ganham -er no comparativo. Em big, a última letra dobra: bigger.'),
+  ('Complete com "interessante": "This book is ___ than that one."', 'interestinger', 'most interesting', 'interesting more', 'more interesting', 'D', 'Adjetivos longos usam "more" antes: more interesting.'),
+  ('Qual é o comparativo de "good"?', 'gooder', 'better', 'more good', 'best', 'B', 'Good é irregular: better (melhor que) e best (o melhor).'),
+  ('"Taller than" significa:', 'Mais baixo que', 'Tão alto quanto', 'Mais alto que', 'O mais alto', 'C', 'Tall = alto. Taller than = mais alto que. Shorter than = mais baixo que.'),
+  ('Complete com "quente": "Summer is ___ than winter."', 'hotter', 'hoter', 'more hot', 'hottest', 'A', 'Em adjetivos curtos que terminam em consoante-vogal-consoante, a última letra dobra: hot vira hotter.')
+),
+h as (select id from habilidade where disciplina = 'Língua Inglesa' and serie = '8º ano' and nome = 'Comparatives' and professor_id is null),
+novas as (
+  insert into questao (habilidade_id, enunciado, alt_a, alt_b, alt_c, alt_d, correta, explicacao)
+  select h.id, v.enunciado, v.a, v.b, v.c, v.d, v.correta, v.explicacao from v, h
+  where not exists (select 1 from questao q
+    where q.habilidade_id = h.id and q.enunciado = v.enunciado and q.alt_a = v.a and q.professor_id is null)
+  returning id
+)
+update questao q set explicacao = v.explicacao
+from v, h
+where q.habilidade_id = h.id and q.enunciado = v.enunciado and q.alt_a = v.a
+  and q.professor_id is null and q.explicacao is null;
+
+-- Língua Inglesa · 9º ano · Future
+with v(enunciado, a, b, c, d, correta, explicacao) as (values
+  ('Complete: "I ___ travel tomorrow."', 'did', 'was', 'will', 'am', 'C', 'Will + verbo indica futuro: I will travel = eu vou viajar.'),
+  ('"She is going to study tonight" significa:', 'Ela vai estudar hoje à noite.', 'Ela estudou ontem à noite.', 'Ela está estudando agora.', 'Ela estuda toda noite.', 'A', 'Going to + verbo indica um plano para o futuro.'),
+  ('Qual é a negativa de "They will come"?', 'They willn''t come.', 'They don''t will come.', 'They won''t come.', 'They will no come.', 'C', 'Won''t é a forma curta de will not.'),
+  ('Qual palavra indica futuro?', 'Yesterday', 'Ago', 'Tomorrow', 'Last', 'C', 'Tomorrow = amanhã. Yesterday = ontem.'),
+  ('Complete: "Look at those dark clouds! It ___ rain."', 'went to', 'was', 'rained', 'is going to', 'D', 'Usamos going to quando vemos sinais de que algo vai acontecer, como as nuvens escuras.')
+),
+h as (select id from habilidade where disciplina = 'Língua Inglesa' and serie = '9º ano' and nome = 'Future' and professor_id is null),
+novas as (
+  insert into questao (habilidade_id, enunciado, alt_a, alt_b, alt_c, alt_d, correta, explicacao)
+  select h.id, v.enunciado, v.a, v.b, v.c, v.d, v.correta, v.explicacao from v, h
+  where not exists (select 1 from questao q
+    where q.habilidade_id = h.id and q.enunciado = v.enunciado and q.alt_a = v.a and q.professor_id is null)
+  returning id
+)
+update questao q set explicacao = v.explicacao
+from v, h
+where q.habilidade_id = h.id and q.enunciado = v.enunciado and q.alt_a = v.a
+  and q.professor_id is null and q.explicacao is null;
+
+-- Língua Inglesa · 9º ano · Modal verbs
+with v(enunciado, a, b, c, d, correta, explicacao) as (values
+  ('"I can swim" significa:', 'Eu devo nadar.', 'Eu nadei.', 'Eu sei nadar.', 'Eu nadaria.', 'C', 'Can indica capacidade (saber, conseguir) ou permissão.'),
+  ('Complete com uma obrigação: "You ___ wear a seat belt."', 'might', 'could', 'must', 'would', 'C', 'Must indica obrigação ou regra: você deve usar o cinto de segurança.'),
+  ('"You should sleep early" é:', 'Uma proibição', 'Um conselho', 'Uma pergunta', 'Um elogio', 'B', 'Should é usado para dar conselhos: você deveria dormir cedo.'),
+  ('Complete o pedido de permissão: "___ I open the window?"', 'Must', 'Can', 'Does', 'Am', 'B', 'Can I...? = Posso...? É o jeito comum de pedir permissão.'),
+  ('"You mustn''t run here" significa:', 'Você precisa correr aqui.', 'Você corre aqui.', 'Você correu aqui.', 'Você não pode correr aqui (é proibido).', 'D', 'Mustn''t (must not) indica proibição.')
+),
+h as (select id from habilidade where disciplina = 'Língua Inglesa' and serie = '9º ano' and nome = 'Modal verbs' and professor_id is null),
 novas as (
   insert into questao (habilidade_id, enunciado, alt_a, alt_b, alt_c, alt_d, correta, explicacao)
   select h.id, v.enunciado, v.a, v.b, v.c, v.d, v.correta, v.explicacao from v, h

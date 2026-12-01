@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { sb } from "../lib/supabase.js";
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from "../config.js";
+import Icone from "../components/Icone.jsx";
 
 async function verificar() {
   const itens = [];
@@ -69,7 +70,7 @@ export default function Diagnostico() {
           {!itens && <li>Verificando...</li>}
           {itens && itens.map((i, n) => (
             <li key={n} className={i.ok === null ? "aviso" : i.ok ? "ok" : "falha"}>
-              <strong>{i.ok === null ? "• " : i.ok ? "✔ " : "✖ "}{i.titulo}</strong>
+              <strong>{i.ok === null ? "• " : <Icone nome={i.ok ? "certo" : "errado"} />} {i.titulo}</strong>
               {i.dica && <p>{i.dica}</p>}
             </li>
           ))}

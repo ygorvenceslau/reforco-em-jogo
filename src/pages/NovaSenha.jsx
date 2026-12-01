@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { sb } from "../lib/supabase.js";
 import { problemaNaSenha, REGRA_SENHA } from "../lib/util.js";
+import Icone from "../components/Icone.jsx";
 
 export default function NovaSenha() {
   const navegar = useNavigate();
@@ -75,7 +76,7 @@ export default function NovaSenha() {
       )}
       {estado === "trocada" && (
         <div className="card">
-          <p className="aviso-ok">✔ Senha trocada! Você já está conectado.</p>
+          <p className="aviso-ok"><Icone nome="certo" /> Senha trocada! Você já está conectado.</p>
           <button className="btn" type="button" style={{ marginTop: 12 }} onClick={() => navegar("/mestre")}>Ir para o painel</button>
         </div>
       )}

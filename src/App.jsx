@@ -6,6 +6,7 @@ import { lazy, Suspense } from "react";
 import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import BotaoTema from "./components/BotaoTema.jsx";
 import RequireMestre from "./components/RequireMestre.jsx";
+import Icone from "./components/Icone.jsx";
 import Inicio from "./pages/Inicio.jsx";
 import AprendizEntrar from "./pages/AprendizEntrar.jsx";
 
@@ -53,7 +54,7 @@ const TELAS_COM_TEMA = [/^\/mestre(?!.*\/lousa$)/, /^\/diagnostico/, /^\/privaci
 function Carregando({ escuro }) {
   return (
     <div className={"carregando" + (escuro ? " escuro" : "")} role="status">
-      <span>⚔️</span> Carregando…
+      <Icone nome="espadas" /> Carregando…
     </div>
   );
 }

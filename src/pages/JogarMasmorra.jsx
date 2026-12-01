@@ -12,5 +12,5 @@ export default function JogarMasmorra() {
   const fonte = useMemo(() => (aprendiz ? fonteSala(aprendiz.participante_id) : null), [aprendiz?.participante_id]);
   if (!aprendiz) return <Navigate to="/jogar" replace />;
   if (aprendiz.modo === "turma") return <Navigate to="/jogar/turma" replace />;
-  return <Masmorra fonte={fonte} disciplina={aprendiz.disciplina} />;
+  return <Masmorra fonte={fonte} disciplina={aprendiz.disciplina} nome={aprendiz.nome} />;
 }

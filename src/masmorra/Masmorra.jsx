@@ -1,15 +1,18 @@
-// Masmorra solo: escolher classe → 3 ondas (a última é o chefão) → vitória.
+// Masmorra solo: criar o personagem → 3 ondas (a última é o chefão) → vitória.
 // Acertar = atacar. Errar = levar dano e ver a explicação. Entre as ondas, um baú com recompensas.
 // A "fonte" (fontes.js) decide de onde vêm as questões e quem corrige:
 // no protótipo é o próprio navegador; na sala do Mestre é o servidor.
 import { useEffect, useReducer, useState } from "react";
 import { Link } from "react-router-dom";
-import { CLASSES, POCOES, medalha, ondasDe } from "./dados.js";
+import { POCOES, medalha, ondasDe } from "./dados.js";
 import { regras, estadoInicial, resumoPorAssunto } from "./regras.js";
 import Questao, { BarraVida } from "./Questao.jsx";
 import { EfeitoAtaque, EfeitoEscudo, EfeitoGarras } from "./Efeitos.jsx";
 import { som, BotaoSom } from "./sons.jsx";
 import Monstro from "./Monstro.jsx";
+import Heroi from "./Heroi.jsx";
+import CriarPersonagem, { usePersonagem } from "./CriarPersonagem.jsx";
+import Icone from "../components/Icone.jsx";
 import "./masmorra.css";
 
 // Frasco de poção desenhado em CSS (cor do líquido por tipo: cura, visão, escudo).
@@ -25,14 +28,14 @@ function Coracoes({ vida, max, escudo }) {
   return (
     <span className="coracoes" aria-label={`${vida} de ${max} corações`}>
       {Array.from({ length: max }, (_, i) => (
-        <span key={i} className={i < vida ? "" : "vazio"}>{i < vida ? "❤️" : "🖤"}</span>
+        <Icone key={i} nome="coracao" className={i < vida ? "" : "vazio"} />
       ))}
-      {escudo && <span className="escudo-ativo" title="Escudo ativo">🛡️</span>}
+      {escudo && <Icone nome="escudo" className="escudo-ativo" titulo="Escudo ativo" />}
     </span>
   );
 }
 
-function EscolhaClasse({ ondas, titulo, marca, prototipo, onEscolher }) {
+function Preparacao({ ondas, titulo, marca, prototipo, personagem, onMudarPersonagem, nome, onComecar }) {
   const chefao = ondas[ondas.length - 1];
   return (
     <div className="tela">
@@ -42,15 +45,7 @@ function EscolhaClasse({ ondas, titulo, marca, prototipo, onEscolher }) {
       </div>
       <h1 className="titulo-masmorra">{titulo}</h1>
       <div className="pergaminho">
-        <h2>Como jogar</h2>
-        <ul className="lista-regras">
-          <li>⚔️ <b>Acertou?</b> Você ataca o monstro.</li>
-          <li>💥 <b>Acertos seguidos</b> viram golpe crítico (dano em dobro).</li>
-          <li>💔 <b>Errou?</b> O monstro te acerta, e você vê a explicação da resposta.</li>
-          <li>🧪 <b>Poções</b> ajudam: cura, visão (tira 2 alternativas erradas) e escudo.</li>
-          <li>🎁 Entre as ondas, abra o <b>baú</b> e escolha uma recompensa.</li>
-          <li>👑 Vença {ondas.length} ondas e desencante o <b>{chefao.nome}</b>!</li>
-        </ul>
+        <h2>Sua missão</h2>
         <div className="fila-monstros">
           {ondas.map((o, i) => (
             <figure key={i} style={{ "--cor": o.cor }}>
@@ -59,43 +54,52 @@ function EscolhaClasse({ ondas, titulo, marca, prototipo, onEscolher }) {
             </figure>
           ))}
         </div>
+        <ul className="lista-regras">
+          <li><Icone nome="espadas" /> <span><b>Acertou?</b> Você ataca o monstro.</span></li>
+          <li><Icone nome="critico" /> <span><b>Acertos seguidos</b> viram golpe crítico (dano em dobro).</span></li>
+          <li><Icone nome="coracao-partido" /> <span><b>Errou?</b> O monstro te acerta, e você vê a explicação da resposta.</span></li>
+          <li><Icone nome="pocao" /> <span><b>Poções</b> ajudam: cura, visão (tira 2 alternativas erradas) e escudo.</span></li>
+          <li><Icone nome="bau" /> <span>Entre as ondas, abra o <b>baú</b> e escolha uma recompensa.</span></li>
+          <li><Icone nome="coroa" /> <span>Vença {ondas.length} ondas e desencante o <b>{chefao.nome}</b>!</span></li>
+        </ul>
       </div>
-      <h2 className="subtitulo">Escolha sua classe</h2>
-      <div className="classes">
-        {CLASSES.map((c) => (
-          <button key={c.id} type="button" className="carta-classe" onClick={() => onEscolher(c.id)}>
-            <span className="icone-grande">{c.icone}</span>
-            <strong>{c.nome}</strong>
-            <span>{c.descricao}</span>
-          </button>
-        ))}
-      </div>
+      <h2 className="subtitulo">Crie seu personagem</h2>
+      <CriarPersonagem personagem={personagem} onMudar={onMudarPersonagem} nome={nome} />
+      <button className="botao-ouro" type="button" onClick={() => onComecar(personagem.classe)}>
+        <Icone nome="espadas" /> Começar a aventura
+      </button>
       {prototipo && <Link className="link-claro" to="/masmorra/turma">Ver o modo turma (demonstração) →</Link>}
       <Link className="link-claro" to="/">‹ Voltar ao início</Link>
     </div>
   );
 }
 
-function Batalha({ jogo, ondas, enviando, erro, onResponder, onPocao, onContinuar }) {
+function Batalha({ jogo, ondas, personagem, nome, enviando, erro, onResponder, onPocao, onContinuar }) {
   const onda = ondas[jogo.onda];
   const questao = jogo.baralho[jogo.indice];
   const { resposta, efeito, heroi } = jogo;
   const derrotado = jogo.monstroVida <= 0;
   const faltaParaCritico = jogo.classe.criticoACada - (jogo.sequencia % jogo.classe.criticoACada);
+  const atacou = efeito?.tipo === "acerto" || efeito?.tipo === "critico";
 
   return (
     <div className="tela">
       <div className="topo-batalha">
         <span className="onda">{onda.chefao ? "Chefão!" : `Onda ${jogo.onda + 1} de ${ondas.length}`}</span>
         <span className="heroi-info">
-          {jogo.classe.icone} {heroi.espada && "🗡️"} <Coracoes vida={heroi.vida} max={heroi.vidaMax} escudo={heroi.escudo} />
+          <Icone nome={jogo.classe.icone} titulo={jogo.classe.nome} />
+          {heroi.espada && <Icone nome="espada" titulo="Espada afiada (+1 de dano)" />}
+          <Coracoes vida={heroi.vida} max={heroi.vidaMax} escudo={heroi.escudo} />
           <BotaoSom />
         </span>
       </div>
 
       <div className={"arena cenario-" + onda.cenario + (onda.chefao ? " chefao" : "")} style={{ "--cor": onda.cor }}>
-        <span className="tocha esquerda" aria-hidden="true">🔥</span>
-        <span className="tocha direita" aria-hidden="true">🔥</span>
+        <span className="tocha esquerda" aria-hidden="true"><Icone nome="fogo" /></span>
+        <span className="tocha direita" aria-hidden="true"><Icone nome="fogo" /></span>
+        <div key={"h" + efeito?.id} className={"heroi-arena" + (atacou ? " heroi-ataca" : "") + (efeito?.tipo === "erro" ? " heroi-ferido" : "")}>
+          <Heroi personagem={personagem} nome={nome || "Você"} tamanho="1em" />
+        </div>
         <p className="lugar">{onda.lugar}</p>
         {jogo.respostasNaOnda === 0 && <div className="fala">“{onda.fala}”</div>}
         <div key={"p" + efeito?.id} className={"palco" + (efeito?.tipo === "critico" ? " tremer" : "")}>
@@ -108,7 +112,7 @@ function Batalha({ jogo, ondas, enviando, erro, onResponder, onPocao, onContinua
               (efeito?.tipo === "erro" ? " atacou" : "")
             }
           >
-            {derrotado ? "✨" : <Monstro tipo={onda.tipo} cor={onda.cor} nome={onda.nome} />}
+            {derrotado ? <Icone nome="brilho" className="brilho-desencantado" /> : <Monstro tipo={onda.tipo} cor={onda.cor} nome={onda.nome} />}
           </div>
           <div className="sombra" />
           {(efeito?.tipo === "acerto" || efeito?.tipo === "critico") && (
@@ -146,16 +150,18 @@ function Batalha({ jogo, ondas, enviando, erro, onResponder, onPocao, onContinua
         {resposta?.acertou && (
           <p className="aviso-batalha bom">
             {derrotado
-              ? `✨ ${onda.nome} foi desencantado!`
+              ? <><Icone nome="brilho" /> {onda.nome} foi desencantado!</>
               : resposta.critico
-                ? `💥 Golpe crítico! ${resposta.dano} de dano.`
-                : `⚔️ Acertou! ${resposta.dano} de dano.`}
+                ? <><Icone nome="critico" /> Golpe crítico! {resposta.dano} de dano.</>
+                : <><Icone nome="espadas" /> Acertou! {resposta.dano} de dano.</>}
           </p>
         )}
         {resposta && !resposta.acertou && (
           <div className="explicacao">
             <p className="aviso-batalha ruim">
-              {resposta.bloqueou ? "🛡️ Seu escudo bloqueou o golpe!" : `${onda.icone} O monstro te acertou! −1 ❤️`}
+              {resposta.bloqueou
+                ? <><Icone nome="escudo" /> Seu escudo bloqueou o golpe!</>
+                : <><Icone nome="garras" /> O monstro te acertou! −1 <Icone nome="coracao" /></>}
             </p>
             {resposta.explicacao && <p><b>Por quê?</b> {resposta.explicacao}</p>}
             <button className="botao-ouro" type="button" onClick={onContinuar}>Continuar</button>
@@ -166,7 +172,7 @@ function Batalha({ jogo, ondas, enviando, erro, onResponder, onPocao, onContinua
       {!resposta && (
         <>
           <p className="sequencia">
-            {jogo.sequencia > 0 ? `🔥 ${jogo.sequencia} seguido(s) · ` : ""}
+            {jogo.sequencia > 0 && <><Icone nome="fogo" /> {jogo.sequencia} seguido(s) · </>}
             crítico em {faltaParaCritico} acerto(s)
           </p>
           <div className="cinto">
@@ -202,12 +208,13 @@ function Bau({ jogo, ondas, despachar }) {
   const proxima = ondas[jogo.onda + 1];
   return (
     <div className="tela">
-      <h1 className="titulo-masmorra">🎁 Você encontrou um baú!</h1>
-      <p className="texto-claro">Escolha uma recompensa antes de enfrentar {proxima.chefao ? "o chefão" : "a próxima onda"}: <b>{proxima.nome}</b> {proxima.icone}</p>
+      <h1 className="titulo-masmorra"><Icone nome="bau" /> Você encontrou um baú!</h1>
+      <div className="monstro proximo-monstro" style={{ "--cor": proxima.cor }}><Monstro tipo={proxima.tipo} cor={proxima.cor} nome={proxima.nome} /></div>
+      <p className="texto-claro">Escolha uma recompensa antes de enfrentar {proxima.chefao ? "o chefão" : "a próxima onda"}: <b>{proxima.nome}</b></p>
       <div className="classes">
         {jogo.bau.map((r) => (
           <button key={r.id} type="button" className="carta-classe" onClick={() => despachar({ tipo: "ESCOLHER_RECOMPENSA", recompensa: r })}>
-            <span className="icone-grande">{r.tipo === "pocao" ? <Frasco tipo={r.id} grande /> : r.icone}</span>
+            <span className="icone-grande">{r.tipo === "pocao" ? <Frasco tipo={r.id} grande /> : <Icone nome={r.icone} />}</span>
             <strong>{r.nome} <span className="tipo-recompensa">{r.tipo === "pocao" ? "poção" : "equipamento"}</span></strong>
             <span>{r.efeito}</span>
           </button>
@@ -217,10 +224,13 @@ function Bau({ jogo, ondas, despachar }) {
   );
 }
 
-function Derrota({ jogo, ondas, despachar }) {
+function Derrota({ jogo, ondas, personagem, despachar }) {
   return (
     <div className="tela centro">
-      <div className="icone-enorme">😵‍💫</div>
+      <div className="heroi-desmaio">
+        <Icone nome="tonto" className="estrelas-tonto" />
+        <Heroi personagem={personagem} tamanho="1em" nome="Seu personagem desmaiado" />
+      </div>
       <h1 className="titulo-masmorra">Você desmaiou!</h1>
       <p className="texto-claro">Calma, aprendiz: errar faz parte. Respire, revise as explicações e tente de novo.</p>
       <p className="texto-claro">Você volta com os corações cheios, e o {ondas[jogo.onda].nome} também se recupera.</p>
@@ -229,7 +239,9 @@ function Derrota({ jogo, ondas, despachar }) {
   );
 }
 
-function Vitoria({ jogo, ondas, prototipo, despachar }) {
+const CONFETE = ["#e9b949", "#ff6fb0", "#7be0a0", "#8fd3ff", "#b07cff", "#ff9f5e", "#e9b949", "#ff6fb0", "#7be0a0", "#8fd3ff", "#b07cff", "#ff9f5e", "#e9b949", "#7be0a0"];
+
+function Vitoria({ jogo, ondas, personagem, prototipo, despachar }) {
   const total = jogo.historico.length;
   const acertos = jogo.historico.filter((h) => h.acertou).length;
   const m = medalha(acertos, total, total - acertos);
@@ -238,12 +250,15 @@ function Vitoria({ jogo, ondas, prototipo, despachar }) {
   return (
     <div className="tela">
       <div className="confete" aria-hidden="true">
-        {["✨", "🎉", "⭐", "🎊", "✨", "⭐", "🎉"].map((c, i) => <span key={i} style={{ left: i * 14 + 4 + "%", animationDelay: i * 0.15 + "s" }}>{c}</span>)}
+        {CONFETE.map((cor, i) => <span key={i} className="papel" style={{ left: i * 7 + 2 + "%", background: cor, animationDelay: (i % 7) * 0.15 + "s" }} />)}
       </div>
-      <div className="monstro vitoria-monstro" style={{ "--cor": chefao.cor }}><Monstro tipo={chefao.tipo} cor={chefao.cor} nome={chefao.nome} /></div>
-      <h1 className="titulo-masmorra centro">✨ O {chefao.nome} foi desencantado! ✨</h1>
+      <div className="dupla-vitoria">
+        <div className="heroi-vitoria"><Heroi personagem={personagem} tamanho="1em" nome="Seu personagem" /></div>
+        <div className="monstro vitoria-monstro" style={{ "--cor": chefao.cor }}><Monstro tipo={chefao.tipo} cor={chefao.cor} nome={chefao.nome} /></div>
+      </div>
+      <h1 className="titulo-masmorra centro">O {chefao.nome} foi desencantado!</h1>
       <div className="pergaminho centro">
-        <div className="icone-enorme">{m.icone}</div>
+        <div className="icone-enorme"><Icone nome={m.icone} /></div>
         <h2>{m.nome}</h2>
         <p>{m.texto}</p>
         <p className="placar">{acertos} acertos em {total} questões</p>
@@ -273,8 +288,9 @@ function Vitoria({ jogo, ondas, prototipo, despachar }) {
   );
 }
 
-export default function Masmorra({ fonte, disciplina = "Língua Portuguesa", prototipo = false }) {
+export default function Masmorra({ fonte, disciplina = "Língua Portuguesa", nome = "", prototipo = false }) {
   const [jogo, despachar] = useReducer(regras, estadoInicial);
+  const [personagem, setPersonagem] = usePersonagem(); // aparência do herói (salva no aparelho)
   const [questoes, setQuestoes] = useState(null);
   const [erro, setErro] = useState("");
   const [enviando, setEnviando] = useState(false);
@@ -367,18 +383,23 @@ export default function Masmorra({ fonte, disciplina = "Língua Portuguesa", pro
   return (
     <div className="masmorra">
       {jogo.fase === "escolha" && (
-        <EscolhaClasse
+        <Preparacao
           ondas={ondas}
           titulo={titulo}
           marca={marca}
           prototipo={prototipo}
-          onEscolher={(c) => despachar({ tipo: "ESCOLHER_CLASSE", classe: c, questoes })}
+          personagem={personagem}
+          onMudarPersonagem={setPersonagem}
+          nome={nome}
+          onComecar={(c) => despachar({ tipo: "ESCOLHER_CLASSE", classe: c, questoes })}
         />
       )}
       {jogo.fase === "batalha" && (
         <Batalha
           jogo={jogo}
           ondas={ondas}
+          personagem={personagem}
+          nome={nome}
           enviando={enviando}
           erro={erro}
           onResponder={responder}
@@ -387,8 +408,8 @@ export default function Masmorra({ fonte, disciplina = "Língua Portuguesa", pro
         />
       )}
       {jogo.fase === "bau" && <Bau jogo={jogo} ondas={ondas} despachar={despachar} />}
-      {jogo.fase === "derrota" && <Derrota jogo={jogo} ondas={ondas} despachar={despachar} />}
-      {jogo.fase === "vitoria" && <Vitoria jogo={jogo} ondas={ondas} prototipo={prototipo} despachar={despachar} />}
+      {jogo.fase === "derrota" && <Derrota jogo={jogo} ondas={ondas} personagem={personagem} despachar={despachar} />}
+      {jogo.fase === "vitoria" && <Vitoria jogo={jogo} ondas={ondas} personagem={personagem} prototipo={prototipo} despachar={despachar} />}
     </div>
   );
 }

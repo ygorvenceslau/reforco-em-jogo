@@ -2,6 +2,8 @@
 // Cada classe ataca de um jeito: guerreiro corta, mago lança magia, arqueiro atira uma flecha.
 // Quando o aprendiz erra, aparecem as garras do monstro. Estilo cartoon, sem sangue.
 
+import Icone from "../components/Icone.jsx";
+
 export function EfeitoAtaque({ classe, critico }) {
   if (classe === "mago") {
     return (
@@ -34,7 +36,7 @@ export function EfeitoAtaque({ classe, critico }) {
 }
 
 export function EfeitoEscudo() {
-  return <div className="fx fx-escudo" aria-hidden="true">🛡️</div>;
+  return <div className="fx fx-escudo" aria-hidden="true"><Icone nome="escudo" /></div>;
 }
 
 // Garras do monstro na tela inteira quando o aprendiz erra.

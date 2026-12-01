@@ -5,6 +5,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { sb } from "../lib/supabase.js";
 import { formatarData, ordenarAnos } from "../lib/util.js";
 import Chips from "../components/Chips.jsx";
+import Icone from "../components/Icone.jsx";
 
 export default function Painel({ sessao }) {
   const navegar = useNavigate();
@@ -148,7 +149,7 @@ export default function Painel({ sessao }) {
       <p className="marca">Quizzes &amp; Masmorras</p>
       <h1>Olá, {nome || "Mestre"}!</h1>
       <p className="muted">{usuario.email}</p>
-      <Link className="btn outline botao-questoes" to="/mestre/questoes">📚 Questões (padrão e minhas)</Link>
+      <Link className="btn outline botao-questoes" to="/mestre/questoes"><Icone nome="questoes" /> Questões (padrão e minhas)</Link>
 
       <div className="painel-grade">
       <div className="card">
@@ -157,15 +158,21 @@ export default function Painel({ sessao }) {
           opcoes={anos.map((a) => ({ valor: a, rotulo: a }))} />
         <Chips rotulo="Disciplina" valor={disciplina} onEscolher={(d) => { setDisciplina(d); setHabilidadeId(""); }}
           opcoes={disciplinas.map((d) => ({ valor: d, rotulo: d }))} />
+        <p className="muted dica outra-materia">
+          Outra matéria ou nível? Arte, Física, Espanhol, Ensino Médio, cursos...{" "}
+          <Link to={"/mestre/questoes?nova=1&serie=" + encodeURIComponent(ano)}>Crie as suas questões</Link> e ela aparece aqui.
+        </p>
         <Chips rotulo="Assunto" valor={String(habilidadeId)} onEscolher={(v) => setHabilidadeId(v)}
-          opcoes={[{ valor: "", rotulo: "Todos (misturar)" }, ...opcoes.map((h) => ({ valor: String(h.id), rotulo: h.nome + (h.professor_id ? " ✎" : "") }))]} />
+          opcoes={[{ valor: "", rotulo: "Todos (misturar)" }, ...opcoes.map((h) => ({ valor: String(h.id), rotulo: h.nome + (h.professor_id ? " (sua)" : "") }))]} />
         <Chips rotulo="Questões" valor={fonte} onEscolher={setFonte}
           opcoes={[{ valor: "todas", rotulo: "Padrão + minhas" }, { valor: "padrao", rotulo: "Só as padrão" }, { valor: "minhas", rotulo: "Só as minhas" }]} />
 
         <div className="previa" aria-live="polite">
           <div className="previa-topo">
             <strong>
-              {previa === null ? "Contando questões..." : previa.length === 0 ? "⚠️ Nenhuma questão com essas escolhas" : `📋 ${previa.length} questão(ões) nesta sala`}
+              {previa === null ? "Contando questões..." : previa.length === 0
+                ? <><Icone nome="aviso" /> Nenhuma questão com essas escolhas</>
+                : <><Icone nome="lista" /> {previa.length} questão(ões) nesta sala</>}
             </strong>
             {previa && previa.length > 0 && (
               <button className="btn pequeno outline" type="button" onClick={() => setVerPrevia(!verPrevia)}>
@@ -198,8 +205,8 @@ export default function Painel({ sessao }) {
         <label>Modo de jogo</label>
         <div className="grupo-opcoes" role="radiogroup">
           {[
-            ["solo", "🗡️ Masmorra solo", "Cada aprendiz enfrenta 3 ondas e um chefão no próprio ritmo."],
-            ["turma", "🐉 Turma contra o chefão", "Todos atacam o mesmo chefão, projetado na lousa. A turma vence junta."],
+            ["solo", <><Icone nome="espada" /> Masmorra solo</>, "Cada aprendiz cria o personagem e enfrenta 3 ondas e um chefão no próprio ritmo."],
+            ["turma", <><Icone nome="dragao" /> Turma contra o chefão</>, "Todos atacam o mesmo chefão, projetado na lousa. A turma vence junta."],
           ].map(([valor, titulo, texto]) => (
             <label key={valor} className={"opcao-radio" + (modo === valor ? " marcada" : "")}>
               <input type="radio" name="modo" value={valor} checked={modo === valor} onChange={() => setModo(valor)} />
@@ -220,9 +227,9 @@ export default function Painel({ sessao }) {
             <p><a className="quebra" href={nova.link} target="_blank" rel="noopener">{nova.link}</a></p>
             <button className="btn outline" type="button" onClick={copiarLink}>{copiado ? "Link copiado!" : "Copiar link"}</button>
             {nova.modo === "turma" && (
-              <Link className="btn" style={{ marginTop: 10 }} to={"/mestre/sessao/" + nova.id + "/lousa"}>🐉 Abrir a lousa</Link>
+              <Link className="btn" style={{ marginTop: 10 }} to={"/mestre/sessao/" + nova.id + "/lousa"}><Icone nome="dragao" /> Abrir a lousa</Link>
             )}
-            <Link className="btn outline" style={{ marginTop: 10 }} to={"/mestre/sessao/" + nova.id}>📊 Acompanhar ao vivo</Link>
+            <Link className="btn outline" style={{ marginTop: 10 }} to={"/mestre/sessao/" + nova.id}><Icone nome="ao-vivo" /> Acompanhar ao vivo</Link>
           </div>
         )}
       </div>
@@ -238,12 +245,12 @@ export default function Painel({ sessao }) {
               <span className={"selo " + (s.ativa ? "ok" : "fechada")}>{s.ativa ? "Aberta" : "Encerrada"}</span>
             </div>
             <p className="muted">
-              {s.modo === "turma" ? "🐉 Turma" : "🗡️ Solo"} · {s.serie} · {s.disciplina} · {nomeHabilidade(s.habilidade_id)}<br />
+              {s.modo === "turma" ? <><Icone nome="dragao" /> Turma</> : <><Icone nome="espada" /> Solo</>} · {s.serie} · {s.disciplina} · {nomeHabilidade(s.habilidade_id)}<br />
               {formatarData(s.criada_em)} · {(s.participante[0] || {}).count || 0} aprendiz(es)
             </p>
             <div className="linha">
               <span style={{ display: "flex", gap: 8 }}>
-                <Link className="btn pequeno" to={"/mestre/sessao/" + s.id}>{s.ativa ? "📊 Ao vivo" : "Relatório"}</Link>
+                <Link className="btn pequeno" to={"/mestre/sessao/" + s.id}>{s.ativa ? <><Icone nome="ao-vivo" /> Ao vivo</> : "Relatório"}</Link>
                 {s.modo === "turma" && <Link className="btn pequeno" to={"/mestre/sessao/" + s.id + "/lousa"}>Lousa</Link>}
               </span>
               <span style={{ display: "flex", gap: 8 }}>

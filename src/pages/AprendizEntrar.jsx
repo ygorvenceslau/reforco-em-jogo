@@ -3,6 +3,7 @@
 import { Link, useSearchParams } from "react-router-dom";
 import FormAprendiz from "../components/FormAprendiz.jsx";
 import "../masmorra/masmorra.css";
+import Icone from "../components/Icone.jsx";
 
 export default function AprendizEntrar() {
   const [params] = useSearchParams();
@@ -10,11 +11,11 @@ export default function AprendizEntrar() {
     <div className="masmorra">
       <div className="tela">
         <p className="marca-masmorra">Quizzes &amp; Masmorras</p>
-        <div className="icone-enorme centro" aria-hidden="true">🏰</div>
+        <div className="icone-enorme centro" aria-hidden="true"><Icone nome="castelo" /></div>
         <h1 className="titulo-masmorra centro">Entre na masmorra</h1>
         <p className="texto-claro centro">Digite o código que o Mestre mostrou e o seu primeiro nome ou apelido.</p>
         <div className="pergaminho">
-          <FormAprendiz codigoInicial={params.get("codigo") || ""} botao="⚔️ Entrar na masmorra" />
+          <FormAprendiz codigoInicial={params.get("codigo") || ""} botao={<><Icone nome="espadas" /> Entrar na masmorra</>} />
         </div>
         <p className="texto-claro centro mini-claro">
           Sem e-mail e sem senha. Seu nome aparece só para o Mestre.{" "}

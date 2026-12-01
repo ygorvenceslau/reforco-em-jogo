@@ -9,6 +9,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { sb } from "../lib/supabase.js";
 import { formatarData } from "../lib/util.js";
+import Icone from "../components/Icone.jsx";
 
 const LIMITE_REFORCO = 60; // abaixo de 60% de acerto → "Reforçar"
 const INTERVALO = 5000; // atualização ao vivo, em milissegundos
@@ -75,7 +76,7 @@ function QuestaoConfusa({ q }) {
               <span className="letra">{l}</span>
               <span className="texto">
                 {q.alternativas[l]}
-                {certa && <b> ✓ certa</b>}
+                {certa && <b> <Icone nome="certo" /> certa</b>}
                 {confusao && <b> ← mais marcada entre as erradas</b>}
               </span>
               <span className="barra" aria-hidden="true"><i style={{ width: (100 * n) / q.respondidas + "%" }} /></span>

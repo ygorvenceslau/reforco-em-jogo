@@ -11,6 +11,9 @@ import { novoBaralho } from "../masmorra/regras.js";
 import Questao, { BarraVida } from "../masmorra/Questao.jsx";
 import { EfeitoAtaque } from "../masmorra/Efeitos.jsx";
 import Monstro from "../masmorra/Monstro.jsx";
+import Heroi from "../masmorra/Heroi.jsx";
+import CriarPersonagem, { usePersonagem } from "../masmorra/CriarPersonagem.jsx";
+import Icone from "../components/Icone.jsx";
 import { som, BotaoSom } from "../masmorra/sons.jsx";
 import "../masmorra/masmorra.css";
 
@@ -27,6 +30,7 @@ export default function JogarTurma() {
   const [revisao, setRevisao] = useState(false);
   const [enviando, setEnviando] = useState(false);
   const [erro, setErro] = useState("");
+  const [personagem, setPersonagem] = usePersonagem(); // aparência do herói (salva no aparelho)
 
   // Pergunta ao servidor o estado da batalha a cada 2 segundos.
   useEffect(() => {
@@ -119,17 +123,25 @@ export default function JogarTurma() {
     );
   } else if (!estado.iniciada) {
     conteudo = (
-      <div className="pergaminho centro">
-        <div className="monstro monstro-espera" style={{ "--cor": chefao.cor }}><Monstro tipo={chefao.tipo} cor={chefao.cor} nome={chefao.nome} /></div>
-        <h2>Prepare-se, {aprendiz.nome}!</h2>
-        <p>O {chefao.nome} está chegando. Olhe para a lousa: quando o Mestre começar a batalha, as questões aparecem aqui.</p>
-        <p className="mini">Cada acerto seu tira 1 de vida do chefão. A turma vence junta!</p>
-      </div>
+      <>
+        <div className="pergaminho centro">
+          <div className="monstro monstro-espera" style={{ "--cor": chefao.cor }}><Monstro tipo={chefao.tipo} cor={chefao.cor} nome={chefao.nome} /></div>
+          <h2>Prepare-se, {aprendiz.nome}!</h2>
+          <p>O {chefao.nome} está chegando. Olhe para a lousa: quando o Mestre começar a batalha, as questões aparecem aqui.</p>
+          <p className="mini">Cada acerto seu tira 1 de vida do chefão. A turma vence junta!</p>
+        </div>
+        {/* Enquanto o Mestre não começa, o aprendiz monta o herói. */}
+        <h2 className="subtitulo">Enquanto espera, crie seu personagem</h2>
+        <CriarPersonagem personagem={personagem} onMudar={setPersonagem} nome={aprendiz.nome} />
+      </>
     );
   } else if (vencida) {
     conteudo = (
       <div className="pergaminho centro">
-        <div className="icone-enorme">🏆</div>
+        <div className="dupla-vitoria">
+          <div className="heroi-vitoria"><Heroi personagem={personagem} tamanho="1em" nome={aprendiz.nome} /></div>
+          <div className="icone-enorme"><Icone nome="trofeu" /></div>
+        </div>
         <h2>A turma venceu!</h2>
         <p>Você acertou {meus.acertos} de {meus.total} e ajudou a desencantar o {chefao.nome}.</p>
         <p className="mini">Se o Mestre começar outra batalha, ela aparece aqui sozinha.</p>
@@ -140,17 +152,20 @@ export default function JogarTurma() {
     conteudo = (
       <>
         <div className="arena chefao cenario-trono" style={{ "--cor": chefao.cor }}>
+          <div key={"h" + meus.total} className={"heroi-arena" + (resposta?.acertou ? " heroi-ataca" : "") + (resposta && !resposta.acertou ? " heroi-ferido" : "")}>
+            <Heroi personagem={personagem} tamanho="1em" nome={aprendiz.nome} />
+          </div>
           <div className="palco">
             <div className={"monstro" + (resposta?.acertou ? " levou-golpe" : "")} key={"m" + meus.total}><Monstro tipo={chefao.tipo} cor={chefao.cor} nome={chefao.nome} /></div>
             <div className="sombra" />
-            {resposta?.acertou && <EfeitoAtaque key={"fx" + meus.total} classe="guerreiro" />}
+            {resposta?.acertou && <EfeitoAtaque key={"fx" + meus.total} classe={personagem.classe} />}
           </div>
           <p className="nome-monstro">{chefao.nome}</p>
           <BarraVida atual={vida} max={vidaMax} />
         </div>
         <Questao questao={q} resposta={resposta} desativada={enviando} revisao={revisao} onResponder={responder} />
         {erro && <p className="aviso-batalha ruim">{erro}</p>}
-        {resposta?.acertou && <p className="aviso-batalha bom">⚔️ Você atacou o chefão!</p>}
+        {resposta?.acertou && <p className="aviso-batalha bom"><Icone nome="espadas" /> Você atacou o chefão!</p>}
         {resposta && !resposta.acertou && (
           <div className="explicacao">
             <p className="aviso-batalha neutro">Quase! A turma continua atacando.</p>

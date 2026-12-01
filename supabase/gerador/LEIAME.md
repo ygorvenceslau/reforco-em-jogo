@@ -1,6 +1,6 @@
 # Gerador do seed.sql
 
-As questões padrão ficam em `questoes.py` (fáceis de ler e editar). O `seed.sql` é gerado a partir delas,
+As questões padrão ficam em `questoes.py` (Português, Matemática e Tecnologia) e `questoes_mais.py` (Ciências, História, Geografia e Inglês), fáceis de ler e editar. O `seed.sql` é gerado a partir delas,
 para evitar erros de aspas e de formato no SQL.
 
 Para adicionar ou corrigir questões:
