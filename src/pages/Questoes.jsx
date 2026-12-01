@@ -5,10 +5,11 @@
 // conteúdo para qualquer nível, não só o Ensino Fundamental. Combinações novas viram
 // "habilidades" deste Mestre; combinações que já existem são reaproveitadas.
 import { useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { sb } from "../lib/supabase.js";
 import { ordenarAnos } from "../lib/util.js";
 import Chips from "../components/Chips.jsx";
+import Icone from "../components/Icone.jsx";
 
 const LETRAS = ["A", "B", "C", "D"];
 const VAZIA = { id: null, serie: "", disciplina: "", assunto: "", enunciado: "", alt_a: "", alt_b: "", alt_c: "", alt_d: "", correta: "A", explicacao: "" };
@@ -65,7 +66,7 @@ function Formulario({ inicial, habilidades, onSalvar, onCancelar }) {
       <label htmlFor="q-assunto">Assunto / matéria</label>
       <input id="q-assunto" list="lista-assuntos" maxLength={60} value={q.assunto} onChange={mudar("assunto")} placeholder="Ex.: Frações" />
       <datalist id="lista-assuntos">{assuntos.map((x) => <option key={x} value={x} />)}</datalist>
-      {novo && <p className="aviso-ok dica">✨ Novo assunto: será criado só para você.</p>}
+      {novo && <p className="aviso-ok dica"><Icone nome="mais" /> Novo assunto: será criado só para você.</p>}
 
       <label htmlFor="q-enun">Enunciado</label>
       <textarea id="q-enun" rows={3} maxLength={400} value={q.enunciado} onChange={mudar("enunciado")} />
@@ -95,7 +96,9 @@ export default function Questoes({ sessao }) {
   const [disciplina, setDisciplina] = useState("");
   const [aba, setAba] = useState("minhas");
   const [questoes, setQuestoes] = useState(null);
-  const [editando, setEditando] = useState(null);
+  // Vindo do painel com ?nova=1, já abre o formulário de questão nova (para criar outra matéria).
+  const [params] = useSearchParams();
+  const [editando, setEditando] = useState(() => (params.get("nova") ? { ...VAZIA, serie: params.get("serie") || "" } : null));
   const [erro, setErro] = useState("");
   const [versao, setVersao] = useState(0); // muda para pedir uma nova busca da lista
 
@@ -241,7 +244,7 @@ export default function Questoes({ sessao }) {
             <ol className="questao-alts" type="A">
               {LETRAS.map((l) => (
                 <li key={l} className={q.correta === l ? "certa" : ""}>
-                  {q["alt_" + l.toLowerCase()]} {q.correta === l && "✔"}
+                  {q["alt_" + l.toLowerCase()]} {q.correta === l && <Icone nome="certo" titulo="Resposta certa" />}
                 </li>
               ))}
             </ol>

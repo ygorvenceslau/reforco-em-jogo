@@ -385,3 +385,7 @@ Q.update({
  ],
 },
 })
+
+# Ciências, História, Geografia e Língua Inglesa ficam em questoes_mais.py.
+from questoes_mais import MAIS
+Q.update(MAIS)

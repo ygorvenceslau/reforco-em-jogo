@@ -1,5 +1,6 @@
 // Cartão da questão com as 4 alternativas. Usado na masmorra solo e no modo turma.
 import { useEffect } from "react";
+import Icone from "../components/Icone.jsx";
 
 const temVoz = typeof window !== "undefined" && "speechSynthesis" in window;
 
@@ -32,11 +33,11 @@ export default function Questao({ questao, resposta, eliminadas = [], desativada
       <div className="topo-questao">
         <span className="tags-questao">
           <span className="tag-assunto">{questao.assunto}</span>
-          {revisao && <span className="tag-revisao" title="Esta questão já apareceu: é uma chance de acertar agora">🔁 Revisão</span>}
+          {revisao && <span className="tag-revisao" title="Esta questão já apareceu: é uma chance de acertar agora"><Icone nome="revisao" /> Revisão</span>}
         </span>
         {temVoz && (
           <button type="button" className="botao-ouvir" onClick={() => lerEmVozAlta(questao)} aria-label="Ouvir a questão">
-            🔈 Ouvir
+            <Icone nome="som" /> Ouvir
           </button>
         )}
       </div>

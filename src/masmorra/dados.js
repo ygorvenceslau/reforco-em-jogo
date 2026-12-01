@@ -6,7 +6,7 @@ export const CLASSES = [
   {
     id: "guerreiro",
     nome: "Guerreiro(a)",
-    icone: "🛡️",
+    icone: "escudo",
     descricao: "Mais resistente: começa com 5 corações.",
     vida: 5,
     criticoACada: 3,
@@ -15,7 +15,7 @@ export const CLASSES = [
   {
     id: "mago",
     nome: "Mago(a)",
-    icone: "🔮",
+    icone: "cristal",
     descricao: "Começa com uma Poção de Visão a mais.",
     vida: 4,
     criticoACada: 3,
@@ -24,7 +24,7 @@ export const CLASSES = [
   {
     id: "arqueiro",
     nome: "Arqueiro(a)",
-    icone: "🏹",
+    icone: "arco",
     descricao: "Golpe crítico a cada 2 acertos seguidos.",
     vida: 4,
     criticoACada: 2,
@@ -42,69 +42,169 @@ export const ONDAS = [
 
 // Monstros por disciplina: para cada onda, uma lista (um é sorteado a cada partida).
 // "cor" é a cor do brilho em volta do monstro. Estilo cartoon: ninguém se machuca, os monstros são desencantados.
+const m = (nome, tipo, cor, fala) => ({ nome, tipo, cor, fala });
+
 const MONSTROS = {
   "Língua Portuguesa": [
     [
-      { nome: "Monstrinho Troca-Letras", icone: "👾", tipo: "geleca", cor: "#b07cff", fala: "Hehe! Vou bagunçar suas letras!" },
-      { nome: "Sapo Soletrador", icone: "🐸", tipo: "sapo", cor: "#6bdc7a", fala: "Croac! Soletre se for capaz!" },
-      { nome: "Lagartixa Come-Vírgula", icone: "🦎", tipo: "lagarto", cor: "#9be15d", fala: "Nhac! Comi todas as vírgulas!" },
+      m("Monstrinho Troca-Letras", "geleca", "#b07cff", "Hehe! Vou bagunçar suas letras!"),
+      m("Sapo Soletrador", "sapo", "#6bdc7a", "Croac! Soletre se for capaz!"),
+      m("Lagartixa Come-Vírgula", "lagarto", "#9be15d", "Nhac! Comi todas as vírgulas!"),
     ],
     [
-      { nome: "Morcego Sem-Acento", icone: "🦇", tipo: "morcego", cor: "#8f7cff", fala: "Shhh... roubei todos os acentos!" },
-      { nome: "Fantasma do Ponto Final", icone: "👻", tipo: "fantasma", cor: "#d9e6ff", fala: "Buuu! Sumi com os pontos finais!" },
-      { nome: "Aranha da Crase", icone: "🕷️", tipo: "aranha", cor: "#c9a0ff", fala: "Teci uma teia de crases!" },
+      m("Morcego Sem-Acento", "morcego", "#8f7cff", "Shhh... roubei todos os acentos!"),
+      m("Fantasma do Ponto Final", "fantasma", "#d9e6ff", "Buuu! Sumi com os pontos finais!"),
+      m("Aranha da Crase", "aranha", "#c9a0ff", "Teci uma teia de crases!"),
     ],
     [
-      { nome: "Dragão da Gramática", icone: "🐉", tipo: "dragao", cor: "#5ee07a", fala: "Só passa quem sabe a língua!" },
-      { nome: "Troll do Dicionário", icone: "🧌", tipo: "troll", cor: "#a3d977", fala: "Grrr! Conheço todas as palavras!" },
-      { nome: "Dragão das Rimas", icone: "🐲", tipo: "dragao", cor: "#ff9f5e", fala: "Rima comigo se tiver coragem!" },
+      m("Dragão da Gramática", "dragao", "#5ee07a", "Só passa quem sabe a língua!"),
+      m("Troll do Dicionário", "troll", "#a3d977", "Grrr! Conheço todas as palavras!"),
+      m("Dragão das Rimas", "dragao", "#ff9f5e", "Rima comigo se tiver coragem!"),
     ],
   ],
   "Matemática": [
     [
-      { nome: "Monstrinho Conta-Errada", icone: "👾", tipo: "geleca", cor: "#b07cff", fala: "Hehe! 2 + 2 = 5!" },
-      { nome: "Lesma da Tabuada", icone: "🐌", tipo: "lesma", cor: "#ffd166", fala: "Devagar... quanto é 7 × 8?" },
-      { nome: "Caranguejo dos Sinais", icone: "🦀", tipo: "caranguejo", cor: "#ff7b6b", fala: "Mais vira menos, menos vira mais!" },
+      m("Monstrinho Conta-Errada", "geleca", "#b07cff", "Hehe! 2 + 2 = 5!"),
+      m("Lesma da Tabuada", "lesma", "#ffd166", "Devagar... quanto é 7 × 8?"),
+      m("Caranguejo dos Sinais", "caranguejo", "#ff7b6b", "Mais vira menos, menos vira mais!"),
     ],
     [
-      { nome: "Polvo das Contas", icone: "🐙", tipo: "polvo", cor: "#ff8ad1", fala: "Oito braços, oito contas difíceis!" },
-      { nome: "Coruja dos Problemas", icone: "🦉", tipo: "coruja", cor: "#e0b07a", fala: "Huu! Problema difícil à vista!" },
-      { nome: "Lobo do Resto", icone: "🐺", tipo: "lobo", cor: "#9fb4d6", fala: "Auuu! Quero o resto da divisão!" },
+      m("Polvo das Contas", "polvo", "#ff8ad1", "Oito braços, oito contas difíceis!"),
+      m("Coruja dos Problemas", "coruja", "#e0b07a", "Huu! Problema difícil à vista!"),
+      m("Lobo do Resto", "lobo", "#9fb4d6", "Auuu! Quero o resto da divisão!"),
     ],
     [
-      { nome: "Dragão dos Números", icone: "🐉", tipo: "dragao", cor: "#5ee07a", fala: "Só passa quem domina os números!" },
-      { nome: "Rex da Geometria", icone: "🦖", tipo: "rex", cor: "#7be0a0", fala: "ROAR! Quantos lados tem um hexágono?" },
-      { nome: "Dragão das Equações", icone: "🐲", tipo: "dragao", cor: "#ff9f5e", fala: "Descubra o x ou não passa!" },
+      m("Dragão dos Números", "dragao", "#5ee07a", "Só passa quem domina os números!"),
+      m("Rex da Geometria", "rex", "#7be0a0", "ROAR! Quantos lados tem um hexágono?"),
+      m("Dragão das Equações", "dragao", "#ff9f5e", "Descubra o x ou não passa!"),
     ],
   ],
   "Tecnologia e Computação": [
     [
-      { nome: "Bug Saltitante", icone: "🐛", tipo: "inseto", cor: "#9be15d", fala: "Bzzz! Entrei no seu código!" },
-      { nome: "Vírus Espirrento", icone: "🦠", tipo: "virus", cor: "#6be0c8", fala: "Atchim! Vou infectar seus arquivos!" },
-      { nome: "Pixel Fujão", icone: "👾", tipo: "geleca", cor: "#b07cff", fala: "Pega o pixel se for capaz!" },
+      m("Bug Saltitante", "inseto", "#9be15d", "Bzzz! Entrei no seu código!"),
+      m("Vírus Espirrento", "virus", "#6be0c8", "Atchim! Vou infectar seus arquivos!"),
+      m("Pixel Fujão", "geleca", "#b07cff", "Pega o pixel se for capaz!"),
     ],
     [
-      { nome: "Robô Desconfigurado", icone: "🤖", tipo: "robo", cor: "#8fd3ff", fala: "Bip bop... erro 404!" },
-      { nome: "Cobra do Phishing", icone: "🐍", tipo: "cobra", cor: "#9be15d", fala: "Ssss... clique neste link..." },
-      { nome: "Fantasma do Spam", icone: "👻", tipo: "fantasma", cor: "#d9e6ff", fala: "Buuu! Mil e-mails para você!" },
+      m("Robô Desconfigurado", "robo", "#8fd3ff", "Bip bop... erro 404!"),
+      m("Cobra do Phishing", "cobra", "#9be15d", "Ssss... clique neste link..."),
+      m("Fantasma do Spam", "fantasma", "#d9e6ff", "Buuu! Mil e-mails para você!"),
     ],
     [
-      { nome: "Dragão do Firewall", icone: "🐲", tipo: "dragao", cor: "#ff9f5e", fala: "Só passa quem navega com segurança!" },
-      { nome: "Dragão Binário", icone: "🐉", tipo: "dragao", cor: "#5ee07a", fala: "01001111... você decifra?" },
-      { nome: "Disco Voador do Malware", icone: "🛸", tipo: "ovni", cor: "#8fd3ff", fala: "Vou abduzir suas senhas!" },
+      m("Dragão do Firewall", "dragao", "#ff9f5e", "Só passa quem navega com segurança!"),
+      m("Dragão Binário", "dragao", "#5ee07a", "01001111... você decifra?"),
+      m("Disco Voador do Malware", "ovni", "#8fd3ff", "Vou abduzir suas senhas!"),
+    ],
+  ],
+  "Ciências": [
+    [
+      m("Ameba Gosmenta", "geleca", "#7be0a0", "Glub! Eu me divido em duas!"),
+      m("Sapo Anfíbio", "sapo", "#6bdc7a", "Croac! Vivo na água e na terra!"),
+      m("Joaninha Zumbidora", "inseto", "#ff7b6b", "Bzzz! Seis patas: conta aí!"),
+    ],
+    [
+      m("Vírus do Resfriado", "virus", "#6be0c8", "Atchim! Lavou as mãos hoje?"),
+      m("Morcego Noturno", "morcego", "#8f7cff", "Shhh... eu me guio pelo som!"),
+      m("Polvo das Profundezas", "polvo", "#ff8ad1", "Tenho três corações, sabia?"),
+    ],
+    [
+      m("Dragão do Vulcão", "dragao", "#ff7b6b", "Minha lava vem lá do fundo da Terra!"),
+      m("Rex Fóssil", "rex", "#c9b08a", "ROAR! Vivi milhões de anos antes de você!"),
+      m("Disco Voador Interplanetário", "ovni", "#8fd3ff", "Qual é o maior planeta do Sistema Solar?"),
+    ],
+  ],
+  "História": [
+    [
+      m("Fantasma do Museu", "fantasma", "#d9e6ff", "Buuu! Eu guardo segredos do passado!"),
+      m("Coruja Historiadora", "coruja", "#e0b07a", "Huu! Em que século isso aconteceu?"),
+      m("Lagartixa das Ruínas", "lagarto", "#c9b08a", "Morei entre as pirâmides do Egito!"),
+    ],
+    [
+      m("Lobo de Roma", "lobo", "#9fb4d6", "Auuu! Conhece a lenda de Rômulo e Remo?"),
+      m("Aranha do Castelo", "aranha", "#c9a0ff", "Teci teias num castelo medieval!"),
+      m("Cobra do Faraó", "cobra", "#e9b949", "Ssss... eu enfeitava a coroa do faraó!"),
+    ],
+    [
+      m("Dragão do Império", "dragao", "#ff9f5e", "Só passa quem conhece a história!"),
+      m("Troll Bárbaro", "troll", "#a3d977", "Grrr! Eu derrubei um império!"),
+      m("Rex da Pré-História", "rex", "#7be0a0", "ROAR! Eu vim antes da escrita!"),
+    ],
+  ],
+  "Geografia": [
+    [
+      m("Caranguejo do Mangue", "caranguejo", "#ff7b6b", "O mangue é a minha casa!"),
+      m("Lesma da Chuva", "lesma", "#ffd166", "Devagar... quando vai chover?"),
+      m("Sapo da Mata Atlântica", "sapo", "#6bdc7a", "Croac! Conhece os biomas do Brasil?"),
+    ],
+    [
+      m("Polvo dos Oceanos", "polvo", "#ff8ad1", "Conheço todos os oceanos da Terra!"),
+      m("Coruja Cartógrafa", "coruja", "#e0b07a", "Huu! Para que lado fica o Norte?"),
+      m("Morcego das Cavernas", "morcego", "#8f7cff", "Shhh... moro debaixo da terra!"),
+    ],
+    [
+      m("Dragão dos Continentes", "dragao", "#5ee07a", "Só passa quem conhece o mapa!"),
+      m("Troll da Montanha", "troll", "#a3d977", "Grrr! Moro no ponto mais alto!"),
+      m("Disco Voador do Satélite", "ovni", "#8fd3ff", "Vejo a Terra inteira daqui de cima!"),
+    ],
+  ],
+  "Língua Inglesa": [
+    [
+      m("Geleca Speller", "geleca", "#b07cff", "Hello! Can you spell my name?"),
+      m("Sapo Bilíngue", "sapo", "#6bdc7a", "Ribbit! Good morning, aprendiz!"),
+      m("Bug do Vocabulário", "inseto", "#9be15d", "Bzzz! What is the word in English?"),
+    ],
+    [
+      m("Robô Tradutor", "robo", "#8fd3ff", "Beep! \"Livro\" in English is...?"),
+      m("Fantasma do Verb To Be", "fantasma", "#d9e6ff", "Boo! I am, you are, he is..."),
+      m("Morcego Night", "morcego", "#8f7cff", "Shhh... \"morcego\" is \"bat\"!"),
+    ],
+    [
+      m("Dragão da Grammar", "dragao", "#5ee07a", "Only the brave speak English!"),
+      m("Troll do Do or Does", "troll", "#a3d977", "Grrr! Do or does? Choose wisely!"),
+      m("Dragão do Past Tense", "dragao", "#ff9f5e", "Yesterday I flew. Today you fight!"),
     ],
   ],
 };
+
+// Para qualquer outra matéria que o Mestre criar (Física, Arte, Filosofia, cursos livres...).
 const MONSTROS_GERAIS = [
-  [{ nome: "Monstrinho Esquecido", icone: "👾", tipo: "geleca", cor: "#b07cff", fala: "Hehe! Você não vai lembrar!" }],
-  [{ nome: "Morcego da Dúvida", icone: "🦇", tipo: "morcego", cor: "#8f7cff", fala: "Shhh... será que é essa mesmo?" }],
-  [{ nome: "Dragão do Saber", icone: "🐉", tipo: "dragao", cor: "#5ee07a", fala: "Só passa quem estudou!" }],
+  [
+    m("Monstrinho Esquecido", "geleca", "#b07cff", "Hehe! Você não vai lembrar!"),
+    m("Sapo Distraído", "sapo", "#6bdc7a", "Croac! Esqueci o que ia dizer!"),
+    m("Bug da Preguiça", "inseto", "#9be15d", "Bzzz... só mais cinco minutinhos!"),
+  ],
+  [
+    m("Morcego da Dúvida", "morcego", "#8f7cff", "Shhh... será que é essa mesmo?"),
+    m("Fantasma da Prova", "fantasma", "#d9e6ff", "Buuu! Estudou para hoje?"),
+    m("Polvo das Mil Perguntas", "polvo", "#ff8ad1", "Oito braços, oito perguntas!"),
+  ],
+  [
+    m("Dragão do Saber", "dragao", "#5ee07a", "Só passa quem estudou!"),
+    m("Troll da Preguiça", "troll", "#a3d977", "Grrr! Estudar dá sono!"),
+    m("Disco Voador do Conhecimento", "ovni", "#8fd3ff", "Vim de longe testar o que você sabe!"),
+  ],
 ];
+
+// O Mestre digita a disciplina livremente ("ciencias", "Inglês", "História do Brasil"...).
+// Por isso a busca ignora maiúsculas e acentos e reconhece os nomes mais comuns.
+const semAcento = (t) => (t || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+const APELIDOS = [
+  ["portugues", "Língua Portuguesa"], ["matematica", "Matemática"], ["tecnologia", "Tecnologia e Computação"],
+  ["computacao", "Tecnologia e Computação"], ["informatica", "Tecnologia e Computação"], ["ciencia", "Ciências"],
+  ["biologia", "Ciências"], ["historia", "História"], ["geografia", "Geografia"], ["ingles", "Língua Inglesa"],
+  ["english", "Língua Inglesa"],
+];
+function monstrosDa(disciplina) {
+  if (MONSTROS[disciplina]) return MONSTROS[disciplina];
+  const d = semAcento(disciplina);
+  const achado = APELIDOS.find(([palavra]) => d.includes(palavra));
+  return achado ? MONSTROS[achado[1]] : MONSTROS_GERAIS;
+}
 
 // Monta as 3 ondas de uma disciplina. Com sortear = true, cada onda ganha um monstro aleatório da lista
 // (cada partida fica diferente); sem sortear, usa sempre o primeiro (ex.: o chefão da lousa).
 export function ondasDe(disciplina, sortear = false) {
-  const listas = MONSTROS[disciplina] || MONSTROS_GERAIS;
+  const listas = monstrosDa(disciplina);
   return ONDAS.map((onda, i) => {
     const lista = listas[i];
     const monstro = sortear ? lista[Math.floor(Math.random() * lista.length)] : lista[0];
@@ -113,26 +213,26 @@ export function ondasDe(disciplina, sortear = false) {
 }
 
 export const POCOES = {
-  cura: { nome: "Poção de Cura", icone: "❤️", efeito: "Recupera 2 corações." },
-  visao: { nome: "Poção de Visão", icone: "🔮", efeito: "Elimina 2 alternativas erradas." },
-  escudo: { nome: "Poção de Escudo", icone: "🛡️", efeito: "Protege do próximo erro." },
+  cura: { nome: "Poção de Cura", efeito: "Recupera 2 corações." },
+  visao: { nome: "Poção de Visão", efeito: "Elimina 2 alternativas erradas." },
+  escudo: { nome: "Poção de Escudo", efeito: "Protege do próximo erro." },
 };
 
 // Recompensas do baú entre as ondas (o aprendiz escolhe 1 de 3).
 export const RECOMPENSAS = [
-  { id: "cura", tipo: "pocao", nome: "Poção de Cura", icone: "❤️", efeito: "Recupera 2 corações quando usar." },
-  { id: "visao", tipo: "pocao", nome: "Poção de Visão", icone: "🔮", efeito: "Elimina 2 alternativas erradas." },
-  { id: "escudo", tipo: "pocao", nome: "Poção de Escudo", icone: "🛡️", efeito: "Protege do próximo erro." },
-  { id: "espada", tipo: "equipamento", nome: "Espada Afiada", icone: "🗡️", efeito: "Seus ataques causam +1 de dano." },
-  { id: "coracao", tipo: "equipamento", nome: "Amuleto do Coração", icone: "💖", efeito: "+1 coração máximo (e cura 1)." },
+  { id: "cura", tipo: "pocao", nome: "Poção de Cura", efeito: "Recupera 2 corações quando usar." },
+  { id: "visao", tipo: "pocao", nome: "Poção de Visão", efeito: "Elimina 2 alternativas erradas." },
+  { id: "escudo", tipo: "pocao", nome: "Poção de Escudo", efeito: "Protege do próximo erro." },
+  { id: "espada", tipo: "equipamento", nome: "Espada Afiada", icone: "espada", efeito: "Seus ataques causam +1 de dano." },
+  { id: "coracao", tipo: "equipamento", nome: "Amuleto do Coração", icone: "coracao", efeito: "+1 coração máximo (e cura 1)." },
 ];
 
 // Medalhas do fim da aventura.
 export function medalha(acertos, total, erros) {
-  if (erros === 0) return { icone: "🏆", nome: "Lenda da Masmorra", texto: "Nenhum erro!" };
-  if (acertos / total >= 0.8) return { icone: "🥇", nome: "Caçador(a) de Dragões", texto: "Mais de 80% de acertos." };
-  if (acertos / total >= 0.6) return { icone: "🥈", nome: "Aventureiro(a) Corajoso(a)", texto: "Mais de 60% de acertos." };
-  return { icone: "🎖️", nome: "Aprendiz Persistente", texto: "Você não desistiu: isso é o mais importante!" };
+  if (erros === 0) return { icone: "trofeu", nome: "Lenda da Masmorra", texto: "Nenhum erro!" };
+  if (acertos / total >= 0.8) return { icone: "louros", nome: "Caçador(a) de Dragões", texto: "Mais de 80% de acertos." };
+  if (acertos / total >= 0.6) return { icone: "medalha", nome: "Aventureiro(a) Corajoso(a)", texto: "Mais de 60% de acertos." };
+  return { icone: "fita", nome: "Aprendiz Persistente", texto: "Você não desistiu: isso é o mais importante!" };
 }
 
 // Questões de exemplo (Língua Portuguesa, anos iniciais e finais do Fundamental).

@@ -1,6 +1,7 @@
 // Sons do jogo, gerados pelo próprio navegador (Web Audio): sem arquivos de áudio para baixar.
 // O aprendiz pode desligar; a escolha fica guardada neste aparelho.
 import { useEffect, useState } from "react";
+import Icone from "../components/Icone.jsx";
 
 let contexto = null;
 let ligado = lerPreferencia();
@@ -67,7 +68,7 @@ export function BotaoSom() {
   }, [on]);
   return (
     <button type="button" className="botao-icone" onClick={() => setOn(!on)} aria-label={on ? "Desligar sons" : "Ligar sons"} title={on ? "Desligar sons" : "Ligar sons"}>
-      {on ? "🔊" : "🔇"}
+      <Icone nome={on ? "som" : "mudo"} />
     </button>
   );
 }

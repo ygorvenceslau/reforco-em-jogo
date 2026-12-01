@@ -14,23 +14,29 @@ Com o ensino integral não existe mais contraturno, então o aluno que precisa d
 
 1. O Mestre cria uma conta e uma sala: marca a série, a disciplina, o assunto, de onde vêm as questões (padrão, próprias ou as duas) e o modo de jogo. Antes de criar, vê a **prévia** das questões que a sala vai usar.
 2. O Aprendiz entra pelo celular com o código e um apelido, sem criar conta.
-3. **Masmorra solo:** cada aprendiz escolhe uma classe e enfrenta 3 ondas de monstros e um chefão. Acertar é atacar; errar tira um coração e mostra a explicação. Há poções (cura, visão, escudo) e um baú com recompensas entre as ondas.
-4. **Turma contra o chefão:** o Mestre projeta a lousa e todos atacam o mesmo chefão pelo celular. A turma vence junta, e a lousa mostra só os acertos.
+3. **Masmorra solo:** cada aprendiz **cria o seu personagem** (classe, tom de pele, cabelo e cores da roupa) e enfrenta 3 ondas de monstros e um chefão. Acertar é atacar; errar tira um coração e mostra a explicação. Há poções (cura, visão, escudo) e um baú com recompensas entre as ondas.
+4. **Turma contra o chefão:** o Mestre projeta a lousa e todos atacam o mesmo chefão pelo celular. Enquanto esperam a batalha começar, os aprendizes montam o personagem. A turma vence junta, e a lousa mostra só os acertos.
 5. Durante a aula, o Mestre acompanha a sala **ao vivo** pelo celular: quem está respondendo, as questões que mais confundiram a turma (com a alternativa errada mais marcada e quem errou) e os acertos por aprendiz e por assunto, com "Reforçar" abaixo de 60%.
 
 Outros detalhes:
 - **Sem questões repetidas:** a vida dos monstros se ajusta ao número de questões da sala; só voltam as erradas, como "Revisão".
 - **Para qualquer nível:** o Mestre digita série, disciplina e assunto livremente (Ensino Médio, cursos, pré-vestibular...).
+- **Visual próprio:** monstros e heróis desenhados em SVG para o projeto, e ícones da biblioteca react-icons (game-icons.net e Lucide) no lugar dos emojis, que mudam de aparência em cada celular.
 - **Acessibilidade:** botão "Ouvir" lê a questão em voz alta; modo escuro nas telas do Mestre.
 - **Conta do Mestre:** cadastro com senha forte (8+ caracteres, com maiúscula, minúscula e número) e "Esqueci minha senha".
 
-O site já vem com 237 questões padrão, todas com explicação: Língua Portuguesa e Matemática (1º ao 9º ano) e Tecnologia e Computação (5º ao 9º ano, seguindo os eixos da BNCC Computação: mundo digital, cultura digital e pensamento computacional). As questões ficam em `supabase/gerador/questoes.py`, que gera o `seed.sql`. O Mestre pode criar as próprias questões ou duplicar e adaptar uma padrão.
+O site já vem com 397 questões padrão em 7 matérias, todas com explicação:
+- Língua Portuguesa e Matemática, do 1º ao 9º ano;
+- Tecnologia e Computação, do 5º ao 9º ano, seguindo os eixos da BNCC Computação (mundo digital, cultura digital e pensamento computacional);
+- Ciências, História, Geografia e Língua Inglesa, do 6º ao 9º ano.
+
+As questões ficam em `supabase/gerador/questoes.py` e `questoes_mais.py`, que geram o `seed.sql`. O Mestre pode criar questões de **qualquer matéria** (Arte, Física, Espanhol, cursos livres...) ou duplicar e adaptar uma padrão. Cada matéria tem os seus monstros, e uma matéria nova ganha monstros variados.
 
 Protótipo sem login: `/masmorra` (solo) e `/masmorra/turma` (demonstração do modo turma).
 
 ## Tecnologias
 
-- React com Vite nas telas (pasta `src`)
+- React com Vite nas telas (pasta `src`), com a biblioteca react-icons para os ícones
 - Supabase (PostgreSQL) para o banco de dados e o login do Mestre
 - Netlify para hospedar o site, que é gerado e publicado de novo a cada atualização da branch `main`
 

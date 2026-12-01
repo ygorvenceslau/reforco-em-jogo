@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { sb } from "../lib/supabase.js";
+import Icone from "../components/Icone.jsx";
 
 export default function EsqueciSenha() {
   const [email, setEmail] = useState("");
@@ -34,7 +35,7 @@ export default function EsqueciSenha() {
       <h1>Esqueci minha senha</h1>
       {enviado ? (
         <div className="card">
-          <p className="aviso-ok">📬 Pronto! Se houver uma conta com <b>{email.trim()}</b>, enviamos um link para criar uma senha nova.</p>
+          <p className="aviso-ok"><Icone nome="email" /> Pronto! Se houver uma conta com <b>{email.trim()}</b>, enviamos um link para criar uma senha nova.</p>
           <p className="muted dica">Abra o e-mail neste aparelho e clique no link. Se não aparecer em alguns minutos, olhe a caixa de spam.</p>
         </div>
       ) : (

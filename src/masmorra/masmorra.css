@@ -398,3 +398,71 @@ a.botao-ouro { text-align: center; text-decoration: none; }
 .feed li { display: flex; align-items: center; gap: 8px; }
 .ocultar-nome { margin-left: auto; font: inherit; font-size: 12px; font-weight: 700; color: #b9aedb; background: transparent; border: 1px solid #5a4f80; border-radius: 99px; padding: 1px 8px; cursor: pointer; opacity: .55; }
 .ocultar-nome:hover, .ocultar-nome:focus-visible { opacity: 1; color: #fff; border-color: #b9aedb; }
+
+/* ---------- Ícones na masmorra ---------- */
+.masmorra .ic-escudo { color: #9cc6f0; }
+.masmorra .ic-cristal { color: #c49bff; }
+.masmorra .ic-arco { color: #e0a878; }
+.masmorra .ic-espadas, .masmorra .ic-espada { color: #dfe7f2; }
+.masmorra .ic-bau { color: #e9b949; }
+.masmorra .ic-pocao { color: #9fe8ff; }
+.masmorra .ic-garras { color: #ff8a8a; }
+.coracoes .icone.vazio { color: #3d3552; opacity: 1; }
+.aviso-batalha .icone, .lista-regras .icone { margin-right: 2px; }
+.lista-regras li { display: flex; gap: 8px; align-items: baseline; }
+.lista-regras li .icone { font-size: 20px; flex-shrink: 0; position: relative; top: 3px; }
+.pergaminho .lista-regras .ic-espadas, .pergaminho .lista-regras .ic-escudo { color: #6b4a12; }
+.pergaminho .lista-regras .ic-pocao { color: #2c8fb0; }
+.pergaminho .ic-medalha { color: #b5b5c8; }
+.tocha { font-size: 26px; color: #ff8a3d; top: 10px; }
+.brilho-desencantado { font-size: 84px; animation: desencantar .9s ease-out forwards; }
+.icone-enorme .icone { filter: drop-shadow(0 3px 0 rgba(0, 0, 0, .25)); }
+.titulo-masmorra .icone { color: var(--ouro); }
+.carta-classe .icone-grande .icone { filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .5)); }
+.confete .papel { width: 10px; height: 16px; border-radius: 2px; transform: rotate(15deg); }
+
+/* ---------- Herói na batalha ---------- */
+.heroi-arena { position: absolute; left: 4px; bottom: 56px; font-size: 76px; z-index: 2; animation: flutuar 2.6s ease-in-out infinite; filter: drop-shadow(0 4px 4px rgba(0, 0, 0, .45)); }
+.arena.chefao .heroi-arena { font-size: 84px; }
+.heroi-arena.heroi-ataca { animation: heroi-ataque .55s ease-out; }
+.heroi-arena.heroi-ferido { animation: heroi-dor .55s ease-out; }
+@keyframes heroi-ataque { 0% { transform: translateX(0); } 35% { transform: translateX(46px) scale(1.08) rotate(6deg); } 100% { transform: translateX(0); } }
+@keyframes heroi-dor { 0%, 100% { transform: translateX(0); filter: none; } 20% { transform: translateX(-8px); filter: brightness(1.6) sepia(1) hue-rotate(-40deg) saturate(4); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } }
+@media (max-width: 380px) { .heroi-arena { font-size: 62px; } }
+
+.proximo-monstro { font-size: 80px; align-self: center; }
+.heroi-desmaio { position: relative; font-size: 120px; align-self: center; transform: rotate(-8deg); filter: grayscale(.35); }
+.estrelas-tonto { position: absolute; left: 50%; top: -6px; font-size: 44px; color: #ffe26b; transform: translateX(-50%); animation: girar-tonto 2s linear infinite; }
+@keyframes girar-tonto { to { transform: translateX(-50%) rotate(360deg); } }
+.dupla-vitoria { display: flex; justify-content: center; align-items: flex-end; gap: 4px; }
+.heroi-vitoria { font-size: 104px; animation: pular-vitoria 1s ease-in-out infinite; filter: drop-shadow(0 0 14px rgba(233, 185, 73, .6)); }
+@keyframes pular-vitoria { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+.dupla-vitoria .vitoria-monstro { font-size: 80px; }
+
+/* ---------- Criar personagem (CriarPersonagem.jsx) ---------- */
+.criar-personagem { display: flex; flex-direction: column; gap: 12px; }
+.vitrine-heroi { text-align: center; background: radial-gradient(circle at 50% 40%, #4b3f73, #2a2440 70%); border: 2px solid #5a4f80; border-radius: 18px; padding: 12px; }
+.vitrine-heroi > .heroi-svg { font-size: 150px; margin: 0 auto; filter: drop-shadow(0 6px 6px rgba(0, 0, 0, .45)); animation: flutuar 2.6s ease-in-out infinite; }
+.nome-heroi { margin: 2px 0 0; font-family: Cinzel, Georgia, serif; font-weight: 900; font-size: 20px; color: var(--ouro); }
+.classe-heroi { margin: 0 0 8px; font-weight: 800; color: #d6ccf2; }
+.botao-sortear { font: inherit; font-weight: 800; font-size: 14px; color: #f3ecff; background: #3b3358; border: 1px solid #6a5f94; border-radius: 99px; padding: 6px 14px; cursor: pointer; }
+.botao-sortear:hover { border-color: var(--ouro); }
+.opcoes-heroi { display: flex; flex-direction: column; gap: 10px; }
+.opcoes-heroi fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.opcoes-heroi legend { font-weight: 800; color: #d6ccf2; margin-bottom: 6px; font-size: 15px; padding: 0; }
+.escolha-classe { display: grid !important; grid-template-columns: repeat(3, 1fr); }
+.escolha-classe legend { grid-column: 1 / -1; }
+.escolha-classe .carta-classe { grid-template-columns: 1fr; text-align: center; padding: 10px 6px; row-gap: 2px; }
+.escolha-classe .carta-classe .icone-grande { grid-row: auto; font-size: 34px; }
+.escolha-classe .carta-classe strong { font-size: 15px; }
+.escolha-classe .carta-classe span:last-child { font-size: 12px; line-height: 1.25; }
+.carta-classe.escolhida { border-color: var(--ouro); background: #3d3358; box-shadow: 0 0 0 2px rgba(233, 185, 73, .35); }
+.amostra { width: 36px; height: 36px; border-radius: 50%; border: 3px solid #2a2440; box-shadow: 0 0 0 2px #5a4f80; cursor: pointer; padding: 0; }
+.amostra.escolhida { box-shadow: 0 0 0 3px var(--ouro); transform: scale(1.08); }
+.chip-heroi { font: inherit; font-weight: 700; font-size: 15px; color: #f3ecff; background: var(--pedra-2); border: 2px solid #5a4f80; border-radius: 99px; padding: 6px 14px; cursor: pointer; }
+.chip-heroi.escolhida { border-color: var(--ouro); color: var(--ouro); background: #3d3358; }
+.espera-personagem { text-align: left; }
+.pergaminho .ic-bau, .pergaminho .ic-coroa, .pergaminho .ic-trofeu, .pergaminho .ic-louros, .pergaminho .ic-fita { color: #b07d12; }
+.botao-ouro .icone { color: #2b1d05; }
+.outra-materia { margin-top: -2px; }
+.desfile { gap: 6px; }

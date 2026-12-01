@@ -44,10 +44,13 @@ O reforço escolar vira uma aventura: o aprendiz derrota monstros respondendo qu
 | `src/pages/Relatorio.jsx` | Relatório da sala, **ao vivo** enquanto ela está aberta: resumo, questões que mais confundiram (com a alternativa errada mais marcada e quem errou), acertos por aprendiz e por assunto |
 | `src/masmorra/regras.js` | **Regras do jogo** (ataque, crítico, dano, poções, baú, ondas) |
 | `src/masmorra/fontes.js` | De onde vêm as questões e quem corrige (protótipo ou servidor) |
-| `src/masmorra/Masmorra.jsx` | Telas da masmorra: classe, batalha, baú, derrota, vitória |
+| `src/masmorra/Masmorra.jsx` | Telas da masmorra: criar personagem, batalha, baú, derrota, vitória |
 | `src/masmorra/dados.js` | Classes, monstros, poções, recompensas e medalhas |
 | `supabase/schema.sql` | Tabelas, RLS, funções e views |
-| `supabase/seed.sql` | 237 questões padrão com explicação (gerado por `supabase/gerador/`) |
+| `supabase/seed.sql` | 397 questões padrão em 7 matérias, com explicação (gerado por `supabase/gerador/`) |
+| `src/masmorra/Heroi.jsx` | Desenho do herói em SVG: a classe muda o equipamento (elmo e espada, chapéu e cajado, capuz e arco) |
+| `src/masmorra/CriarPersonagem.jsx` | Tela de criar personagem; guarda a escolha no próprio celular (localStorage) |
+| `src/components/Icone.jsx` | Ícones do site (react-icons) no lugar dos emojis |
 | `src/lib/apelido.js` | Filtro de apelidos impróprios (palavrões e ofensas), usado na entrada do aprendiz e na lousa |
 | `src/lib/obterSb.js` | Busca a biblioteca do Supabase só quando ela é usada, para a tela inicial abrir mais rápido |
 | `src/masmorra/Monstro.jsx` | Desenho dos monstros em SVG: um molde por tipo (dragão, morcego, polvo, robô...), colorido com a cor do monstro e com partes animadas |
@@ -93,6 +96,9 @@ Assim o mesmo jogo funciona nos dois casos, e **a resposta certa só chega ao ce
 - **Escolha por toque (`components/Chips.jsx`):** botões para marcar no lugar de listas suspensas, com busca quando há muitas opções.
 - **Senha forte (`problemaNaSenha` em `lib/util.js`):** mínimo 8 caracteres, com minúscula, maiúscula e número, sem ser só espaços. A mesma regra deve estar configurada no Supabase.
 - **Relatório ao vivo (`Relatorio.jsx`):** com a sala aberta, a tela se atualiza sozinha a cada 5 segundos (só com a aba visível, para não gastar internet à toa). O Mestre vê quantos estão respondendo agora, o acerto geral e, em cada questão com erros, quantos marcaram cada alternativa. A alternativa errada mais marcada mostra a confusão da turma. As respostas vêm da tabela `resposta`, com o nome do aprendiz (`participante!inner(...)`), e o RLS garante que o Mestre só vê as próprias salas. O texto de cada questão é buscado uma vez só e guardado.
+- **Personagem (`Heroi.jsx` e `CriarPersonagem.jsx`):** o aprendiz escolhe classe, tom de pele, cabelo e cores. A escolha fica no `localStorage` do celular, então na próxima sala o herói já vem pronto, e nada disso vai para o banco. A classe continua valendo nas regras do jogo (vida, poções e crítico) e muda o efeito do ataque.
+- **Qualquer matéria (`dados.js`):** cada matéria padrão tem 9 monstros. Para uma matéria criada pelo Mestre, `monstrosDa()` reconhece nomes parecidos ("ciencias", "Inglês", "História do Brasil"); se não reconhecer, usa monstros gerais variados. No painel, o link "Crie as suas questões" abre o formulário de questão nova já com a série escolhida.
+- **Ícones (`components/Icone.jsx`):** os emojis foram trocados por ícones da react-icons, que aparecem iguais em qualquer celular. Os de RPG vêm do game-icons.net (licença CC BY 3.0, com crédito na página de Privacidade) e os das telas do Mestre vêm do Lucide.
 - **Filtro de apelidos (`lib/apelido.js`):** o apelido aparece na lousa, então palavrões e ofensas são recusados na entrada. O texto é normalizado (sem acento, `4`→`a`, `0`→`o`...) para pegar disfarces como `p0rr4`. Palavras curtas só contam sozinhas ("Cuca" passa), e as longas contam em qualquer parte do texto. Na lousa, o Mestre ainda pode clicar em "🙈 esconder", e um apelido impróprio que chegue ao banco aparece como "Um aprendiz".
 - **Site leve no celular (`App.jsx`):** as telas são baixadas só quando são abertas (`React.lazy`), e a biblioteca do Supabase vem depois da primeira tela (`obterSb.js`). O arquivo principal caiu de 587 KB para 298 KB. O Netlify manda o celular guardar os arquivos por um ano (`netlify.toml`), então a próxima visita abre quase na hora.
 - **Recuperação de senha (`EsqueciSenha.jsx` e `NovaSenha.jsx`):** o Supabase envia o link por e-mail; a mensagem é a mesma exista ou não a conta, para não revelar quem está cadastrado.
@@ -123,6 +129,8 @@ create policy "professor ve questoes" on questao
 - **O aprendiz precisa de conta?** Não: código e apelido. Isso protege os dados das crianças (LGPD) e não toma tempo da aula.
 - **O modo turma é em tempo real?** Atualiza a cada 2 segundos, o que é suficiente para a sala. Dá para trocar por Supabase Realtime no futuro.
 - **Por que a mesma questão não se repete?** A vida dos monstros se ajusta ao número de questões; só voltam as erradas, como revisão.
+- **Serve para outras matérias?** Sim. Já vêm 7 matérias prontas (Português, Matemática, Tecnologia, Ciências, História, Geografia e Inglês), e o Mestre cria questões de qualquer outra. A matéria nova aparece no painel e ganha monstros próprios.
+- **Por que desenhar os monstros em vez de usar imagens prontas?** Para ter um estilo único, sem problema de direitos autorais, e porque o SVG é leve: fica nítido em qualquer tela e pode ser animado e colorido pelo código.
 - **Serve só para o Ensino Fundamental?** Não. O banco padrão é do Fundamental, mas o Mestre cria questões para qualquer série ou assunto, e elas ficam visíveis só para ele.
 - **Os equipamentos não tiram o foco do estudo?** Eles ajudam, mas não substituem o acerto: sem responder certo, ninguém vence. E todo erro mostra uma explicação.
 - **O professor acompanha em tempo real?** Sim. Com a sala aberta, o relatório vira um painel ao vivo, que atualiza a cada 5 segundos, mostrando quais questões a turma mais errou e qual alternativa errada mais marcou. Fica no celular ou notebook do Mestre, não na lousa, porque mostra quem errou.

@@ -10,6 +10,7 @@ import { ondasDe } from "../masmorra/dados.js";
 import { BarraVida } from "../masmorra/Questao.jsx";
 import { EfeitoAtaque } from "../masmorra/Efeitos.jsx";
 import Monstro from "../masmorra/Monstro.jsx";
+import Icone from "../components/Icone.jsx";
 import { apelidoImproprio } from "../lib/apelido.js";
 import { som, BotaoSom } from "../masmorra/sons.jsx";
 import "../masmorra/masmorra.css";
@@ -104,7 +105,7 @@ export default function Lousa() {
           <span className="acoes-lousa">
             <span className="onda">{sala.serie} · {sala.disciplina}{sala.ativa ? "" : " · encerrada"}</span>
             <BotaoSom />
-            <button type="button" className="botao-icone" onClick={telaCheia} title="Tela cheia" aria-label="Tela cheia">⛶</button>
+            <button type="button" className="botao-icone" onClick={telaCheia} title="Tela cheia" aria-label="Tela cheia"><Icone nome="tela-cheia" /></button>
             {sala.ativa && <button type="button" className="botao-icone" onClick={encerrar} title="Encerrar sala">Encerrar</button>}
           </span>
         </div>
@@ -128,7 +129,7 @@ export default function Lousa() {
             <p className="nome-monstro">{chefao.nome}</p>
             <p className="titulo-masmorra">{estado.aprendizes} aprendiz(es) na sala</p>
             <button className="botao-ouro" type="button" onClick={comecar} disabled={!sala.ativa}>
-              ⚔️ Começar a batalha
+              <Icone nome="espadas" /> Começar a batalha
             </button>
             <p className="mini claro">A vida do chefão é calculada pelo número de aprendizes: {vidaPara(estado.aprendizes)} de vida agora.</p>
           </div>
@@ -140,14 +141,14 @@ export default function Lousa() {
               <p className="rotulo">Código {sala.codigo} · {estado.aprendizes} aprendiz(es)</p>
               <div className="palco">
                 <div className={"monstro chefao-grande" + (vencida ? " desencantado" : estado.dano ? " levou-golpe" : "")} key={estado.dano}>
-                  {vencida ? "✨" : <Monstro tipo={chefao.tipo} cor={chefao.cor} nome={chefao.nome} />}
+                  {vencida ? <Icone nome="brilho" /> : <Monstro tipo={chefao.tipo} cor={chefao.cor} nome={chefao.nome} />}
                 </div>
                 <div className="sombra" />
                 {estado.dano > 0 && !vencida && <EfeitoAtaque key={"fx" + estado.dano} classe="guerreiro" />}
               </div>
               <p className="nome-monstro">{chefao.nome}</p>
               <BarraVida atual={vida} max={estado.vida_max} grande />
-              {vencida && <p className="titulo-masmorra">🏆 A turma venceu!</p>}
+              {vencida && <p className="titulo-masmorra"><Icone nome="trofeu" /> A turma venceu!</p>}
             </section>
             <section className="celular">
               {qr && sala.ativa && !vencida && (
@@ -156,24 +157,24 @@ export default function Lousa() {
                   <span>Chegou agora? Aponte a câmera ou use o código <b>{sala.codigo}</b></span>
                 </div>
               )}
-              <p className="rotulo">⚔️ Golpes da turma</p>
+              <p className="rotulo"><Icone nome="espadas" /> Golpes da turma</p>
               <ul className="feed">
                 {estado.golpes.map((g) => {
                   // Apelido escondido pelo Mestre (ou impróprio) aparece como "Um aprendiz".
                   const escondido = ocultos.includes(g.nome) || apelidoImproprio(g.nome);
                   return (
                     <li key={g.id}>
-                      ⚔️ {escondido ? "Um aprendiz" : g.nome} acertou! −1
+                      <Icone nome="espadas" /> {escondido ? "Um aprendiz" : g.nome} acertou! −1
                       {!escondido && (
                         <button type="button" className="ocultar-nome" onClick={() => setOcultos((o) => [...o, g.nome])}
-                          title="Esconder este apelido da lousa">🙈 esconder</button>
+                          title="Esconder este apelido da lousa"><Icone nome="esconder" /> esconder</button>
                       )}
                     </li>
                   );
                 })}
                 {estado.golpes.length === 0 && <li className="vazio">A batalha começou! Respondam no celular…</li>}
               </ul>
-              <p className="mini claro">Total de acertos: {estado.dano} · Algum apelido inadequado? Clique em “🙈 esconder”.</p>
+              <p className="mini claro">Total de acertos: {estado.dano} · Algum apelido inadequado? Clique em “esconder”.</p>
               {vencida && (
                 <>
                   <button className="botao-ouro" type="button" onClick={comecar}>Nova batalha</button>

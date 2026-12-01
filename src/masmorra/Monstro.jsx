@@ -564,3 +564,6 @@ export default function Monstro({ tipo = "geleca", cor = "#b07cff", nome = "", v
     </svg>
   );
 }
+
+// Peças reaproveitadas pelo desenho do herói (Heroi.jsx), para os dois terem o mesmo estilo.
+export { L, tom, contorno, Membro, Balanca, Espelho, Brilho, Bochechas };

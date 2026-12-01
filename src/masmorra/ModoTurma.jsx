@@ -10,6 +10,7 @@ import { questoesLocais } from "./fontes.js";
 import Questao from "./Questao.jsx";
 import Monstro from "./Monstro.jsx";
 import "./masmorra.css";
+import Icone from "../components/Icone.jsx";
 
 const VIDA_CHEFAO = 25;
 
@@ -90,9 +91,9 @@ export default function ModoTurma() {
 
         <div className="duas-telas">
           <section className="lousa" aria-label="Lousa projetada">
-            <p className="rotulo">📽️ Lousa</p>
+            <p className="rotulo"><Icone nome="lousa" /> Lousa</p>
             <div className={"monstro chefao-grande" + (vida <= 0 ? " desencantado" : "")} key={golpes[0]?.id}>
-              {vida <= 0 ? "✨" : <Monstro tipo="dragao" cor="#5ee07a" nome="Dragão da Gramática" />}
+              {vida <= 0 ? <Icone nome="brilho" /> : <Monstro tipo="dragao" cor="#5ee07a" nome="Dragão da Gramática" />}
             </div>
             <p className="nome-monstro">Dragão da Gramática</p>
             <div className="barra-vida grande">
@@ -102,14 +103,14 @@ export default function ModoTurma() {
             <p className="mini claro">{COLEGAS.length + 1} aprendizes na batalha · cada acerto = 1 de dano</p>
             <ul className="feed">
               {golpes.map((g) => (
-                <li key={g.id} className={g.voce ? "voce" : ""}>⚔️ {g.nome} acertou! −1</li>
+                <li key={g.id} className={g.voce ? "voce" : ""}><Icone nome="espadas" /> {g.nome} acertou! −1</li>
               ))}
               {fase === "batalha" && golpes.length === 0 && <li className="vazio">A batalha começou! Respondam no celular…</li>}
             </ul>
           </section>
 
           <section className="celular" aria-label="Celular do aprendiz">
-            <p className="rotulo">📱 Celular do aprendiz</p>
+            <p className="rotulo"><Icone nome="celular" /> Celular do aprendiz</p>
             {fase === "espera" && (
               <div className="pergaminho centro">
                 <p>O Mestre abriu a masmorra. Quando a batalha começar, responda o mais rápido que puder: cada acerto ajuda a turma!</p>
@@ -119,7 +120,7 @@ export default function ModoTurma() {
             {fase === "batalha" && (
               <>
                 <Questao questao={questao} resposta={resposta} onResponder={responder} />
-                {resposta?.acertou && <p className="aviso-batalha bom">⚔️ Você atacou o dragão!</p>}
+                {resposta?.acertou && <p className="aviso-batalha bom"><Icone nome="espadas" /> Você atacou o dragão!</p>}
                 {resposta && !resposta.acertou && (
                   <div className="explicacao">
                     <p className="aviso-batalha neutro">Quase! A turma continua atacando.</p>
@@ -131,7 +132,7 @@ export default function ModoTurma() {
             )}
             {fase === "vitoria" && (
               <div className="pergaminho centro">
-                <div className="icone-enorme">🏆</div>
+                <div className="icone-enorme"><Icone nome="trofeu" /></div>
                 <h2>A turma venceu!</h2>
                 <p>Você acertou {meus.acertos} de {meus.total} e ajudou a desencantar o dragão.</p>
                 <p className="mini">No relatório, o Mestre vê os acertos de cada aprendiz e de cada assunto.</p>
