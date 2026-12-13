@@ -25,6 +25,8 @@ Outros detalhes:
 - **Visual próprio:** monstros e heróis desenhados em SVG para o projeto, pergaminhos enrolados nos textos e nas perguntas e ícones da biblioteca react-icons (game-icons.net e Lucide) no lugar dos emojis, que mudam de aparência em cada celular.
 - **Personagem com muitas opções:** classe, tom de pele (inclusive cores de fantasia), olhos, boca, 12 cabelos, barba, óculos, orelhas de elfo, cores da roupa e um bichinho companheiro.
 - **Tema escuro ou claro:** botão no canto de todas as telas; a escolha fica salva no aparelho.
+- **Meus dados:** o Mestre altera o nome, a escola e a senha (`/mestre/perfil`).
+- **Excluir o que criou:** na tela Questões, o Mestre apaga um assunto ou uma disciplina que ele mesmo criou (as padrão ficam protegidas).
 - **Muitas questões de uma vez:** o Mestre cola várias questões escritas no Word ou no bloco de notas, confere a prévia e salva tudo junto.
 - **Acessibilidade:** botão "Ouvir" lê a questão em voz alta; tema claro para quem prefere.
 - **Conta do Mestre:** cadastro com senha forte (8+ caracteres, com maiúscula, minúscula e número) e "Esqueci minha senha".

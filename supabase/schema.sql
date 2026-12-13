@@ -81,6 +81,15 @@ do $$ begin
     check (avatar is null or (jsonb_typeof(avatar) = 'object' and length(avatar::text) <= 1500));
 exception when duplicate_object then null;
 end $$;
+-- Tamanho do nome e da escola ("not valid" = vale para as próximas alterações, sem travar dados antigos).
+do $$ begin
+  alter table professor add constraint professor_nome_valido check (char_length(trim(nome)) between 1 and 60) not valid;
+exception when duplicate_object then null;
+end $$;
+do $$ begin
+  alter table professor add constraint professor_escola_tamanho check (escola is null or char_length(escola) <= 80) not valid;
+exception when duplicate_object then null;
+end $$;
 -- questao.professor_id vazio = questão padrão (todo Mestre vê); preenchido = questão daquele Mestre.
 alter table questao add column if not exists professor_id uuid references professor(id) on delete cascade;
 alter table questao add column if not exists explicacao text;
@@ -126,7 +135,7 @@ alter table resposta enable row level security;
 drop policy if exists "professor ve a si mesmo" on professor;
 create policy "professor ve a si mesmo" on professor
   for select to authenticated using (id = auth.uid());
--- O Mestre pode mudar o próprio personagem (só a coluna avatar: ver o grant mais abaixo).
+-- O Mestre pode mudar o próprio nome, escola e personagem (só essas colunas: ver o grant mais abaixo).
 drop policy if exists "professor edita a si mesmo" on professor;
 create policy "professor edita a si mesmo" on professor
   for update to authenticated using (id = auth.uid()) with check (id = auth.uid());
@@ -413,7 +422,7 @@ group by p.sessao_id, q.id, q.enunciado, h.nome, q.explicacao, q.correta, q.alt_
 grant usage on schema public to anon, authenticated;
 grant select on habilidade to anon, authenticated;
 grant select on professor, questao, participante, resposta to authenticated;
-grant update (avatar) on professor to authenticated;
+grant update (avatar, nome, escola) on professor to authenticated;
 grant select, insert, update, delete on sessao to authenticated;
 grant insert, update, delete on questao to authenticated;
 grant insert, update, delete on habilidade to authenticated;
@@ -430,8 +439,8 @@ begin
   insert into professor (id, nome, escola)
   values (
     new.id,
-    coalesce(nullif(trim(new.raw_user_meta_data->>'nome'), ''), split_part(new.email, '@', 1)),
-    nullif(trim(new.raw_user_meta_data->>'escola'), '')
+    left(coalesce(nullif(trim(new.raw_user_meta_data->>'nome'), ''), split_part(new.email, '@', 1)), 60),
+    left(nullif(trim(new.raw_user_meta_data->>'escola'), ''), 80)
   )
   on conflict (id) do nothing;
   return new;
@@ -443,6 +452,6 @@ create trigger ao_criar_conta after insert on auth.users
 
 -- Contas criadas antes do gatilho também viram Mestre (sem mexer em quem já existe).
 insert into professor (id, nome, escola)
-select u.id, split_part(u.email, '@', 1), null
+select u.id, left(split_part(u.email, '@', 1), 60), null
 from auth.users u
 where not exists (select 1 from professor p where p.id = u.id);

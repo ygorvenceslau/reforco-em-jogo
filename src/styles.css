@@ -276,3 +276,15 @@ input::placeholder, textarea::placeholder { color: #8a7a60; opacity: 1; }
 /* Fundo "fixo" funciona mal em alguns celulares (iPhone): lá ele rola junto. */
 @media (max-width: 760px) { body, .masmorra { background-attachment: scroll; } }
 @media (prefers-reduced-motion: reduce) { .card, .resumo-vivo > div { animation: none; } .btn:not(:disabled):hover { transform: none; } }
+
+/* Questões: assuntos do Mestre com botão de excluir */
+.meus-assuntos { display: grid; gap: 8px; margin: 2px 0 8px; padding: 10px 12px; border: 1px dashed var(--borda-campo); border-radius: 12px; }
+.meus-assuntos .dica { margin: 0; }
+.chip-assunto { display: inline-flex; align-items: center; gap: 6px; cursor: default; padding-right: 6px; }
+.chip-excluir { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; border: 0; cursor: pointer; background: var(--bad-tint); color: var(--bad); font-size: 12px; padding: 0; }
+.chip-excluir:hover { filter: brightness(.92); }
+.meus-assuntos .btn.perigo { justify-self: start; }
+
+/* Painel: atalhos (Questões e Meus dados) lado a lado */
+.atalhos-painel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; max-width: 720px; }
+@media (max-width: 520px) { .atalhos-painel { grid-template-columns: 1fr; } }
