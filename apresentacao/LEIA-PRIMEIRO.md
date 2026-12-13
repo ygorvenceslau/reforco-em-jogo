@@ -3,7 +3,10 @@
 Esta pasta **não faz parte do site**: o site usa só a pasta `src/`. Os arquivos daqui são cópias
 **comentadas linha a linha** das telas que vou apresentar, mais um guia de estudo.
 
-## Ordem de leitura
+## Comece por aqui (apresentação para o professor de Front End)
+**`APRESENTACAO-FRONT-END.md`**: as 10 telas principais, cada uma com um pedacinho de estrutura (JSX), estilo (CSS) e comportamento (JavaScript/React), uma frase para dizer e as perguntas prováveis. É o roteiro principal.
+
+## Para estudar mais (opcional)
 0. `FICHA-TECNICA.md`: resumo técnico (tecnologias, banco, segurança) e perguntas prováveis com respostas curtas.
 1. `GUIA-DE-ESTUDO.md`: o que são HTML, CSS, JavaScript, React e Supabase, do zero. Também traz o tempo de cada parte, as perguntas prováveis e o plano de estudo.
 2. `0-rotas-e-login.jsx`: o mapa do site e o login do Mestre.
