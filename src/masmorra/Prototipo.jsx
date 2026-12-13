@@ -4,5 +4,5 @@ import Masmorra from "./Masmorra.jsx";
 import { fonteLocal } from "./fontes.js";
 
 export default function Prototipo() {
-  return <Masmorra fonte={fonteLocal} prototipo />;
+  return <Masmorra fonte={fonteLocal} prototipo mestre={{ nome: "Mestre da demonstração" }} />;
 }

@@ -11,8 +11,10 @@ import { EfeitoAtaque, EfeitoEscudo, EfeitoGarras } from "./Efeitos.jsx";
 import { som, BotaoSom } from "./sons.jsx";
 import Monstro from "./Monstro.jsx";
 import Heroi from "./Heroi.jsx";
+import MestreFala from "./MestreFala.jsx";
 import CriarPersonagem, { usePersonagem } from "./CriarPersonagem.jsx";
 import Icone from "../components/Icone.jsx";
+import Pergaminho from "../components/Pergaminho.jsx";
 import "./masmorra.css";
 
 // Frasco de poção desenhado em CSS (cor do líquido por tipo: cura, visão, escudo).
@@ -35,7 +37,7 @@ function Coracoes({ vida, max, escudo }) {
   );
 }
 
-function Preparacao({ ondas, titulo, marca, prototipo, personagem, onMudarPersonagem, nome, onComecar }) {
+function Preparacao({ ondas, titulo, marca, prototipo, personagem, onMudarPersonagem, nome, mestre, onComecar }) {
   const chefao = ondas[ondas.length - 1];
   return (
     <div className="tela">
@@ -44,7 +46,8 @@ function Preparacao({ ondas, titulo, marca, prototipo, personagem, onMudarPerson
         <BotaoSom />
       </div>
       <h1 className="titulo-masmorra">{titulo}</h1>
-      <div className="pergaminho">
+      <MestreFala mestre={mestre} />
+      <Pergaminho>
         <h2>Sua missão</h2>
         <div className="fila-monstros">
           {ondas.map((o, i) => (
@@ -62,7 +65,7 @@ function Preparacao({ ondas, titulo, marca, prototipo, personagem, onMudarPerson
           <li><Icone nome="bau" /> <span>Entre as ondas, abra o <b>baú</b> e escolha uma recompensa.</span></li>
           <li><Icone nome="coroa" /> <span>Vença {ondas.length} ondas e desencante o <b>{chefao.nome}</b>!</span></li>
         </ul>
-      </div>
+      </Pergaminho>
       <h2 className="subtitulo">Crie seu personagem</h2>
       <CriarPersonagem personagem={personagem} onMudar={onMudarPersonagem} nome={nome} />
       <button className="botao-ouro" type="button" onClick={() => onComecar(personagem.classe)}>
@@ -74,7 +77,7 @@ function Preparacao({ ondas, titulo, marca, prototipo, personagem, onMudarPerson
   );
 }
 
-function Batalha({ jogo, ondas, personagem, nome, enviando, erro, onResponder, onPocao, onContinuar }) {
+function Batalha({ jogo, ondas, personagem, nome, mestre, enviando, erro, onResponder, onPocao, onContinuar }) {
   const onda = ondas[jogo.onda];
   const questao = jogo.baralho[jogo.indice];
   const { resposta, efeito, heroi } = jogo;
@@ -163,7 +166,7 @@ function Batalha({ jogo, ondas, personagem, nome, enviando, erro, onResponder, o
                 ? <><Icone nome="escudo" /> Seu escudo bloqueou o golpe!</>
                 : <><Icone nome="garras" /> O monstro te acertou! −1 <Icone nome="coracao" /></>}
             </p>
-            {resposta.explicacao && <p><b>Por quê?</b> {resposta.explicacao}</p>}
+            {resposta.explicacao && <MestreFala mestre={mestre} compacto titulo={"Dica do Mestre · " + (mestre?.nome || "Mestre")} texto={resposta.explicacao} />}
             <button className="botao-ouro" type="button" onClick={onContinuar}>Continuar</button>
           </div>
         )}
@@ -241,7 +244,7 @@ function Derrota({ jogo, ondas, personagem, despachar }) {
 
 const CONFETE = ["#e9b949", "#ff6fb0", "#7be0a0", "#8fd3ff", "#b07cff", "#ff9f5e", "#e9b949", "#ff6fb0", "#7be0a0", "#8fd3ff", "#b07cff", "#ff9f5e", "#e9b949", "#7be0a0"];
 
-function Vitoria({ jogo, ondas, personagem, prototipo, despachar }) {
+function Vitoria({ jogo, ondas, personagem, nome, mestre, prototipo, despachar }) {
   const total = jogo.historico.length;
   const acertos = jogo.historico.filter((h) => h.acertou).length;
   const m = medalha(acertos, total, total - acertos);
@@ -257,6 +260,7 @@ function Vitoria({ jogo, ondas, personagem, prototipo, despachar }) {
         <div className="monstro vitoria-monstro" style={{ "--cor": chefao.cor }}><Monstro tipo={chefao.tipo} cor={chefao.cor} nome={chefao.nome} /></div>
       </div>
       <h1 className="titulo-masmorra centro">O {chefao.nome} foi desencantado!</h1>
+      <MestreFala mestre={mestre} compacto texto={"Parabéns" + (nome ? ", " + nome : "") + "! Você desencantou o chefão. Estou orgulhoso(a) da sua coragem."} />
       <div className="pergaminho centro">
         <div className="icone-enorme"><Icone nome={m.icone} /></div>
         <h2>{m.nome}</h2>
@@ -288,7 +292,8 @@ function Vitoria({ jogo, ondas, personagem, prototipo, despachar }) {
   );
 }
 
-export default function Masmorra({ fonte, disciplina = "Língua Portuguesa", nome = "", prototipo = false }) {
+// mestre = { nome, avatar } do professor da sala (vem de entrar_na_sessao); sem ele, aparece um Mestre padrão.
+export default function Masmorra({ fonte, disciplina = "Língua Portuguesa", nome = "", mestre = null, prototipo = false }) {
   const [jogo, despachar] = useReducer(regras, estadoInicial);
   const [personagem, setPersonagem] = usePersonagem(); // aparência do herói (salva no aparelho)
   const [questoes, setQuestoes] = useState(null);
@@ -391,6 +396,7 @@ export default function Masmorra({ fonte, disciplina = "Língua Portuguesa", nom
           personagem={personagem}
           onMudarPersonagem={setPersonagem}
           nome={nome}
+          mestre={mestre}
           onComecar={(c) => despachar({ tipo: "ESCOLHER_CLASSE", classe: c, questoes })}
         />
       )}
@@ -400,6 +406,7 @@ export default function Masmorra({ fonte, disciplina = "Língua Portuguesa", nom
           ondas={ondas}
           personagem={personagem}
           nome={nome}
+          mestre={mestre}
           enviando={enviando}
           erro={erro}
           onResponder={responder}
@@ -409,7 +416,7 @@ export default function Masmorra({ fonte, disciplina = "Língua Portuguesa", nom
       )}
       {jogo.fase === "bau" && <Bau jogo={jogo} ondas={ondas} despachar={despachar} />}
       {jogo.fase === "derrota" && <Derrota jogo={jogo} ondas={ondas} personagem={personagem} despachar={despachar} />}
-      {jogo.fase === "vitoria" && <Vitoria jogo={jogo} ondas={ondas} personagem={personagem} prototipo={prototipo} despachar={despachar} />}
+      {jogo.fase === "vitoria" && <Vitoria jogo={jogo} ondas={ondas} personagem={personagem} nome={nome} mestre={mestre} prototipo={prototipo} despachar={despachar} />}
     </div>
   );
 }

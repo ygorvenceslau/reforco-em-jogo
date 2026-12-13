@@ -1,28 +1,85 @@
-/* Estilos das telas do Mestre e de entrada (as telas do jogo usam masmorra/masmorra.css).
-   Todas as cores ficam em variáveis: o modo escuro só troca os valores delas. */
+/* Estilos das telas do Mestre e de entrada. O visual é o mesmo do jogo (masmorra/masmorra.css):
+   fundo de pedra roxa, títulos dourados e cartões de pergaminho.
+   As cores ficam em variáveis com dois "contextos": sobre a pedra (:root) e dentro do
+   pergaminho (.card). Assim o mesmo botão fica dourado na pedra e marrom no pergaminho. */
 :root {
-  --ink: #1b2a3a; --muted: #4a5b6c; --teal: #0f766e; --teal-forte: #0b5e58; --tint: #e3f2ef;
-  --bg: #f4f6fa; --card: #ffffff; --campo: #ffffff; --borda-campo: #c5d2df; --line: #d9e1ea;
-  --ok: #0b4f4a; --bad: #8a1c12; --bad-tint: #fdecec; --cinza-tint: #eef1f5; --texto-botao: #ffffff;
-  --sombra: 0 1px 2px rgba(16, 24, 40, .05), 0 4px 14px rgba(16, 24, 40, .06);
-  color-scheme: light;
-}
-:root[data-tema="escuro"] {
-  --ink: #e6edf5; --muted: #9fb0c2; --teal: #2dd4bf; --teal-forte: #5eead4; --tint: #123b3a;
-  --bg: #0f1420; --card: #171e2c; --campo: #101624; --borda-campo: #34425a; --line: #273247;
-  --ok: #7ee7d6; --bad: #ff9b8f; --bad-tint: #3a1c1f; --cinza-tint: #222b3b; --texto-botao: #062a27;
-  --sombra: 0 1px 2px rgba(0, 0, 0, .3), 0 6px 18px rgba(0, 0, 0, .25);
+  --ink: #f6f1ff; --muted: #cfc6ee; --teal: #f2c14e; --teal-forte: #a87b1c; --tint: rgba(233, 185, 73, .16);
+  --bg: #1f1b2e; --card: #f7edd4; --campo: #fffaf0; --borda-campo: #d9c08a; --line: rgba(185, 174, 219, .25);
+  --ok: #8ff0b4; --bad: #ffb0a8; --bad-tint: rgba(184, 58, 58, .28); --cinza-tint: rgba(255, 255, 255, .08); --texto-botao: #2b1d05;
+  --botao-fundo: linear-gradient(#f5d77a, #e9b949);
+  --sombra: 0 6px 0 rgba(0, 0, 0, .35), 0 10px 24px rgba(0, 0, 0, .25);
+  --papel: radial-gradient(circle at 15% 10%, rgba(255, 255, 255, .45), transparent 45%),
+    radial-gradient(ellipse at 50% 45%, #fbecc6 0%, #f2d9a3 60%, #e3bf7f 100%);
+  --ouro: #e9b949; --ouro-escuro: #a87b1c; --pedra-2: var(--m-painel);
+  /* Cores do jogo (masmorra.css) no tema escuro */
+  --m-texto: #f6f1ff; --m-texto-suave: #ece6ff; --m-apagado: #cfc6ee; --m-link: #dcd2ff; --m-borda: #6f62a3;
+  --m-painel: #2f2850; --m-painel-forte: #3e3468; --m-arena-1: #4d4180; --m-arena-2: #241d40; --m-nome: #fff3cf;
+  --m-celular: #17122b; --m-bom: #b8ffd0; --m-ruim: #ffc9c9;
+  /* Fundo: roxo profundo com brilhos suaves e estrelinhas (sem listras) */
+  --fundo:
+    radial-gradient(1.2px 1.2px at 12% 18%, rgba(255, 255, 255, .55), transparent 60%),
+    radial-gradient(1px 1px at 72% 12%, rgba(255, 255, 255, .45), transparent 60%),
+    radial-gradient(1.4px 1.4px at 88% 42%, rgba(255, 235, 190, .5), transparent 60%),
+    radial-gradient(1px 1px at 32% 64%, rgba(255, 255, 255, .35), transparent 60%),
+    radial-gradient(1.2px 1.2px at 58% 86%, rgba(255, 255, 255, .4), transparent 60%),
+    radial-gradient(1px 1px at 6% 82%, rgba(255, 235, 190, .4), transparent 60%),
+    radial-gradient(70% 55% at 50% -8%, rgba(150, 105, 255, .42), transparent 70%),
+    radial-gradient(45% 40% at 100% 100%, rgba(242, 193, 78, .12), transparent 70%),
+    radial-gradient(45% 45% at 0% 75%, rgba(98, 70, 220, .28), transparent 70%),
+    linear-gradient(180deg, #241c45 0%, #19133a 55%, #110c27 100%);
+  /* Título dourado brilhante */
+  --titulo: linear-gradient(180deg, #fff6c2 0%, #ffd55e 42%, #f2a62a 100%);
+  --titulo-sombra: drop-shadow(0 2px 0 #3a2410) drop-shadow(0 0 16px rgba(255, 196, 70, .45));
   color-scheme: dark;
 }
+/* Tema claro (opção no botão do canto): papel claro, tinta escura e o mesmo dourado. */
+:root[data-tema="claro"] {
+  --ink: #261d3d; --muted: #554a75; --teal: #8a5a10; --teal-forte: #5e3c08; --tint: rgba(138, 90, 16, .12);
+  --bg: #f4eee2; --line: rgba(70, 50, 110, .2); --ok: #1d6b3e; --bad: #9b2c2c; --bad-tint: #f8dcdc;
+  --cinza-tint: rgba(0, 0, 0, .05); --sombra: 0 4px 0 rgba(80, 55, 20, .18), 0 10px 24px rgba(60, 40, 90, .14);
+  --m-texto: #261d3d; --m-texto-suave: #3c3158; --m-apagado: #5e5280; --m-link: #5536b8; --m-borda: #c3b3e6;
+  --m-painel: #ffffff; --m-painel-forte: #ece4fb; --m-arena-1: #fbf8ff; --m-arena-2: #dcd0f4; --m-nome: #2b1d05;
+  --m-celular: #f6f1ff; --m-bom: #1d6b3e; --m-ruim: #9b2c2c;
+  --fundo:
+    radial-gradient(70% 55% at 50% -8%, rgba(170, 140, 255, .28), transparent 70%),
+    radial-gradient(45% 40% at 100% 100%, rgba(242, 193, 78, .22), transparent 70%),
+    radial-gradient(45% 45% at 0% 75%, rgba(170, 140, 255, .18), transparent 70%),
+    linear-gradient(180deg, #fbf7ef 0%, #f3ead8 100%);
+  --titulo: linear-gradient(180deg, #d9951c 0%, #a86a0e 55%, #7a4a08 100%);
+  --titulo-sombra: drop-shadow(0 1px 0 rgba(255, 255, 255, .8)) drop-shadow(0 3px 6px rgba(120, 80, 20, .25));
+  color-scheme: light;
+}
+:root[data-tema="claro"], :root[data-tema="claro"] .masmorra { --ouro: #b07d12; --ouro-escuro: #7a5208; }
+/* Dentro do pergaminho: tinta marrom, botões marrons e campos cor de papel. */
+.card, .resumo-vivo > div, .pergaminho {
+  --ink: #3a2a14; --muted: #6d5a3a; --teal: #7a4a12; --teal-forte: #4d2e08; --tint: #f0dfb3;
+  --campo: #fffaf0; --borda-campo: #d9c08a; --line: #e3d1a3;
+  --ok: #1d6b3e; --bad: #9b2c2c; --bad-tint: #f8dcdc; --cinza-tint: #efe3c4; --texto-botao: #fff4dc;
+  --botao-fundo: linear-gradient(#8f5f22, #6b4210);
+  color-scheme: light;
+}
 * { box-sizing: border-box; }
-body { margin: 0; font-family: Nunito, system-ui, sans-serif; color: var(--ink); background: var(--bg); transition: background .2s, color .2s; }
+body {
+  margin: 0; font-family: Nunito, system-ui, sans-serif; color: var(--ink); min-height: 100vh;
+  background: var(--fundo);
+  background-attachment: fixed;
+}
 main { max-width: 480px; margin: 0 auto; padding: 28px 20px 40px; display: flex; flex-direction: column; gap: 14px; }
 main.largo { max-width: 900px; }
-h1 { margin: 0; font-size: 30px; color: var(--teal); }
-h2 { margin: 0; font-size: 22px; }
+h1 { margin: 0; font-family: Cinzel, Georgia, serif; font-weight: 900; font-size: 30px; line-height: 1.2; color: var(--teal); }
+/* Títulos com o dourado em degradê (o texto "recebe" o fundo e a sombra vem do filtro). */
+main > h1, main > .linha > h1, .titulo-masmorra, .titulo-inicio {
+  background: var(--titulo); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: var(--titulo-sombra); text-shadow: none;
+}
+h2 { margin: 0; font-family: Cinzel, Georgia, serif; font-size: 21px; color: var(--teal); }
+.card h2 { color: #6b4a12; }
 a { color: var(--teal); }
 .muted { color: var(--muted); }
-.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; box-shadow: var(--sombra); }
+.card {
+  color: var(--ink); background: var(--papel); border: 2px solid #a87b3f; border-radius: 10px; padding: 18px;
+  box-shadow: inset 0 0 22px rgba(120, 70, 20, .38), var(--sombra);
+}
 .card > h2 { margin-bottom: 8px; }
 label { font-weight: 700; display: block; margin-top: 6px; }
 input, select, textarea {
@@ -35,11 +92,11 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-
 
 .btn {
   display: block; width: 100%; text-align: center; text-decoration: none; cursor: pointer; border: 0;
-  background: var(--teal); color: var(--texto-botao); font: inherit; font-weight: 800; font-size: 18px; padding: 15px; border-radius: 14px;
-  box-shadow: 0 3px 0 var(--teal-forte); transition: transform .08s, filter .15s;
+  background: var(--botao-fundo); color: var(--texto-botao); font: inherit; font-weight: 900; font-size: 18px; padding: 15px; border-radius: 14px;
+  box-shadow: 0 4px 0 var(--teal-forte); transition: transform .08s, filter .15s;
 }
 .btn:hover { filter: brightness(1.05); }
-.btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--teal-forte); }
+.btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--teal-forte); }
 .btn.outline { background: transparent; color: var(--teal); border: 2px solid var(--teal); box-shadow: none; }
 .btn.pequeno { display: inline-block; width: auto; font-size: 15px; padding: 9px 14px; border-radius: 10px; box-shadow: none; }
 .btn.perigo { background: transparent; color: var(--bad); border: 2px solid var(--bad); box-shadow: none; opacity: .85; }
@@ -95,13 +152,6 @@ th { color: var(--muted); font-size: 14px; text-transform: uppercase; letter-spa
 .campo-codigo { font-size: 22px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; }
 .campo-codigo::placeholder { letter-spacing: 1px; font-weight: 600; opacity: .45; }
 
-/* Botão de tema (claro/escuro), fixo no canto das telas do Mestre */
-.botao-tema {
-  position: absolute; top: 12px; right: 12px; z-index: 50; width: 44px; height: 44px; border-radius: 50%;
-  border: 1px solid var(--line); background: var(--card); color: var(--ink); font-size: 20px; cursor: pointer; box-shadow: var(--sombra);
-}
-.botao-tema:hover { border-color: var(--teal); }
-main > .marca:first-child, main > a:first-child { margin-right: 52px; }
 .link-esqueci { margin: 10px 0 0; text-align: center; font-size: 15px; font-weight: 700; }
 
 /* Opções para marcar (chips) */
@@ -134,7 +184,6 @@ main.painel { max-width: 1120px; }
 
 /* Enquanto uma tela é baixada (App.jsx) */
 .carregando { min-height: 100vh; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 800; color: var(--muted, #6b6b7b); }
-.carregando.escuro { background: #1d1830; color: #b9aedb; }
 .carregando .icone { animation: girar-carregando 1s linear infinite; }
 @keyframes girar-carregando { to { transform: rotate(360deg); } }
 
@@ -143,7 +192,7 @@ main.painel { max-width: 1120px; }
 .ao-vivo i { width: 9px; height: 9px; border-radius: 50%; background: currentColor; animation: pulsar-vivo 1.4s ease-in-out infinite; }
 @keyframes pulsar-vivo { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
 .resumo-vivo { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-.resumo-vivo > div { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px; box-shadow: var(--sombra); display: flex; flex-direction: column; }
+.resumo-vivo > div { color: var(--ink); background: var(--papel); border: 2px solid #a87b3f; border-radius: 10px; padding: 12px; box-shadow: var(--sombra); display: flex; flex-direction: column; }
 .resumo-vivo b { font-size: 28px; color: var(--teal); line-height: 1.1; }
 .resumo-vivo span { font-size: 14px; color: var(--muted); font-weight: 700; }
 @media (max-width: 640px) { .resumo-vivo { grid-template-columns: repeat(2, 1fr); } }
@@ -169,3 +218,50 @@ main.painel { max-width: 1120px; }
 .ic-fogo { color: #ff8a3d; }
 .ic-critico { color: #ffb020; }
 .ic-trofeu, .ic-coroa, .ic-louros, .ic-medalha, .ic-brilho, .ic-fita { color: #e9b949; }
+
+/* Ajustes de cor dentro do pergaminho */
+.card .selo.ok { background: #def5e6; color: #14492c; }
+.card .selo.reforcar { background: #fbe1e1; color: #7a1f1f; }
+.card .distribuicao li.certa { background: #def5e6; color: #14492c; }
+.card .distribuicao li.certa .barra i { background: #2f8f5b; }
+.card .ic-espadas, .card .ic-espada, .pergaminho .ic-espadas, .pergaminho .ic-espada { color: #6b4a12; }
+
+/* Botão de tema fixo no canto (telas do Mestre e de entrada) */
+.botao-tema {
+  position: absolute; top: 12px; right: 12px; z-index: 50; width: 44px; height: 44px; border-radius: 50%; cursor: pointer;
+  border: 2px solid var(--m-borda); background: var(--m-painel); color: var(--teal); font-size: 20px; display: grid; place-items: center;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, .25);
+}
+.botao-tema:hover { border-color: var(--teal); }
+main > .marca:first-child, main > a:first-child, .inicio .marca-masmorra:first-child { margin-right: 56px; }
+.botoes-topo { display: inline-flex; gap: 6px; align-items: center; }
+html { background: #110c27; }
+:root[data-tema="claro"] { background: #f3ead8; }
+/* A arena da batalha e a lousa continuam escuras no tema claro: são o "palco" da masmorra
+   (e no projetor o fundo escuro aparece melhor). */
+:root[data-tema="claro"] .arena, :root[data-tema="claro"] .lousa {
+  --m-texto: #f6f1ff; --m-texto-suave: #ece6ff; --m-apagado: #cfc6ee; --m-link: #dcd2ff; --m-borda: #6f62a3;
+  --m-painel: #2f2850; --m-painel-forte: #3e3468; --m-arena-1: #4d4180; --m-arena-2: #241d40; --m-nome: #fff3cf;
+  --m-bom: #b8ffd0; --m-ruim: #ffc9c9;
+  color: var(--m-texto);
+}
+
+/* Personagem do Mestre no painel (PersonagemMestre.jsx) */
+.mestre-topo { display: grid; gap: 8px; max-width: 720px; }
+.mestre-topo-acoes { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; padding-left: 110px; }
+.mestre-topo-acoes .dica { margin: 0; }
+@media (max-width: 520px) { .mestre-topo-acoes { padding-left: 0; } }
+.mestre-editor {
+  display: flex; flex-direction: column; gap: 10px; padding: 16px; border-radius: 16px;
+  background: var(--m-painel-forte); border: 2px solid var(--m-borda); color: var(--m-texto);
+}
+.mestre-editor h2 { color: var(--ouro); }
+
+/* Questões: botões e "colar várias" (ImportarQuestoes.jsx) */
+.botoes-questoes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 520px) { .botoes-questoes { grid-template-columns: 1fr; } }
+.importar textarea { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 15px; line-height: 1.45; }
+.lista-erros { margin: 8px 0 0; padding-left: 20px; color: var(--bad); font-weight: 700; }
+/* Campos são sempre cor de papel: a letra fica escura em qualquer tema e contexto. */
+input, select, textarea { color: #2b1d05; }
+input::placeholder, textarea::placeholder { color: #8a7a60; opacity: 1; }

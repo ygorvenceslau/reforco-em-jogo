@@ -6,12 +6,17 @@ import { sb } from "../lib/supabase.js";
 import { formatarData, ordenarAnos } from "../lib/util.js";
 import Chips from "../components/Chips.jsx";
 import Icone from "../components/Icone.jsx";
+import PersonagemMestre, { lerMestreLocal } from "../components/PersonagemMestre.jsx";
+
+// Valor especial dos chips "+ Nova série" e "+ Nova matéria".
+const NOVA = "__nova__";
 
 export default function Painel({ sessao }) {
   const navegar = useNavigate();
   const usuario = sessao.user;
 
   const [nome, setNome] = useState("");
+  const [avatar, setAvatar] = useState(null); // personagem do Mestre
   const [habilidades, setHabilidades] = useState([]);
   const [ano, setAno] = useState("");
   const [disciplina, setDisciplina] = useState("");
@@ -28,8 +33,13 @@ export default function Painel({ sessao }) {
 
   // Ao abrir a tela: nome do Mestre, habilidades disponíveis e salas.
   useEffect(() => {
-    sb.from("professor").select("nome").eq("id", usuario.id).maybeSingle()
-      .then(({ data }) => setNome(data ? data.nome : ""));
+    // Nome e personagem do Mestre. Se o banco ainda não tiver a coluna avatar (schema antigo),
+    // busca só o nome e usa o personagem guardado neste aparelho.
+    sb.from("professor").select("nome, avatar").eq("id", usuario.id).maybeSingle().then(async ({ data, error }) => {
+      if (error) ({ data } = await sb.from("professor").select("nome").eq("id", usuario.id).maybeSingle());
+      setNome(data ? data.nome : "");
+      setAvatar(data?.avatar || lerMestreLocal());
+    });
     sb.from("habilidade").select("*").order("id").then(({ data, error }) => {
       if (error) return setErro("Não foi possível carregar os assuntos.");
       setHabilidades(data);
@@ -147,20 +157,24 @@ export default function Painel({ sessao }) {
   return (
     <main className="painel">
       <p className="marca">Quizzes &amp; Masmorras</p>
-      <h1>Olá, {nome || "Mestre"}!</h1>
+      <h1>Painel do Mestre</h1>
       <p className="muted">{usuario.email}</p>
+      <PersonagemMestre usuarioId={usuario.id} nome={nome} avatar={avatar} onSalvo={setAvatar} />
       <Link className="btn outline botao-questoes" to="/mestre/questoes"><Icone nome="questoes" /> Questões (padrão e minhas)</Link>
 
       <div className="painel-grade">
       <div className="card">
         <h2>Criar sala</h2>
-        <Chips rotulo="Série / ano" valor={ano} onEscolher={setAno}
-          opcoes={anos.map((a) => ({ valor: a, rotulo: a }))} />
-        <Chips rotulo="Disciplina" valor={disciplina} onEscolher={(d) => { setDisciplina(d); setHabilidadeId(""); }}
-          opcoes={disciplinas.map((d) => ({ valor: d, rotulo: d }))} />
+        {/* "+ Nova série" e "+ Nova matéria" levam para criar questões: a série ou matéria nova aparece aqui em seguida. */}
+        <Chips rotulo="Série / ano" valor={ano}
+          onEscolher={(a) => (a === NOVA ? navegar("/mestre/questoes?nova=1") : setAno(a))}
+          opcoes={[...anos.map((a) => ({ valor: a, rotulo: a })), { valor: NOVA, rotulo: "+ Nova série" }]} />
+        <Chips rotulo="Disciplina" valor={disciplina}
+          onEscolher={(d) => (d === NOVA ? navegar("/mestre/questoes?nova=1&serie=" + encodeURIComponent(ano)) : (setDisciplina(d), setHabilidadeId("")))}
+          opcoes={[...disciplinas.map((d) => ({ valor: d, rotulo: d })), { valor: NOVA, rotulo: "+ Nova matéria" }]} />
         <p className="muted dica outra-materia">
-          Outra matéria ou nível? Arte, Física, Espanhol, Ensino Médio, cursos...{" "}
-          <Link to={"/mestre/questoes?nova=1&serie=" + encodeURIComponent(ano)}>Crie as suas questões</Link> e ela aparece aqui.
+          Qualquer matéria e qualquer nível (Ensino Médio, cursos, pré-vestibular...): crie as questões uma a uma ou{" "}
+          <Link to={"/mestre/questoes?colar=1&serie=" + encodeURIComponent(ano)}>cole várias de uma vez</Link>.
         </p>
         <Chips rotulo="Assunto" valor={String(habilidadeId)} onEscolher={(v) => setHabilidadeId(v)}
           opcoes={[{ valor: "", rotulo: "Todos (misturar)" }, ...opcoes.map((h) => ({ valor: String(h.id), rotulo: h.nome + (h.professor_id ? " (sua)" : "") }))]} />

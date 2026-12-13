@@ -60,7 +60,7 @@ erDiagram
 ```
 
 ## Modelo lógico
-- **professor** (<u>id</u>, nome, escola) — id → auth.users(id)
+- **professor** (<u>id</u>, nome, escola, avatar) — id → auth.users(id). `avatar` (jsonb, até 1.500 caracteres) é o personagem do Mestre e a frase dele para a turma; o Mestre só pode alterar essa coluna, e só na própria linha.
 - **habilidade** (<u>id</u>, disciplina, serie, nome)
 - **questao** (<u>id</u>, habilidade_id → habilidade, enunciado, alt_a, alt_b, alt_c, alt_d, correta ∈ {A,B,C,D})
 - **sessao** (<u>id</u>, codigo único, professor_id → professor, habilidade_id → habilidade [nulo = todas], disciplina, serie, ativa, criada_em)

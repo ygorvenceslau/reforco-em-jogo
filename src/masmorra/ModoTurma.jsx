@@ -9,6 +9,7 @@ import { novoBaralho } from "./regras.js";
 import { questoesLocais } from "./fontes.js";
 import Questao from "./Questao.jsx";
 import Monstro from "./Monstro.jsx";
+import MestreFala from "./MestreFala.jsx";
 import "./masmorra.css";
 import Icone from "../components/Icone.jsx";
 
@@ -124,7 +125,7 @@ export default function ModoTurma() {
                 {resposta && !resposta.acertou && (
                   <div className="explicacao">
                     <p className="aviso-batalha neutro">Quase! A turma continua atacando.</p>
-                    <p><b>Por quê?</b> {questao._explicacao}</p>
+                    <MestreFala mestre={{ nome: "Mestre da demonstração" }} compacto titulo="Dica do Mestre" texto={questao._explicacao} />
                     <button className="botao-ouro" type="button" onClick={proxima}>Próxima</button>
                   </div>
                 )}

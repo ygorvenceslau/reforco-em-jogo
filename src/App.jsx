@@ -4,8 +4,8 @@
 // o aprendiz não baixa as telas do Mestre, e o Mestre não baixa o jogo até precisar.
 import { lazy, Suspense } from "react";
 import { Routes, Route, Navigate, useLocation } from "react-router-dom";
-import BotaoTema from "./components/BotaoTema.jsx";
 import RequireMestre from "./components/RequireMestre.jsx";
+import BotaoTema from "./components/BotaoTema.jsx";
 import Icone from "./components/Icone.jsx";
 import Inicio from "./pages/Inicio.jsx";
 import AprendizEntrar from "./pages/AprendizEntrar.jsx";
@@ -46,26 +46,24 @@ const JogarTurma = carregar(() => import("./pages/JogarTurma.jsx"));
 const Prototipo = carregar(() => import("./masmorra/Prototipo.jsx"));
 const ModoTurma = carregar(() => import("./masmorra/ModoTurma.jsx"));
 
-// O botão de tema (claro/escuro) aparece só nas telas do Mestre e nas informativas.
-// As telas do jogo, a entrada do aprendiz e a lousa já têm o visual escuro da masmorra.
-const TELAS_COM_TEMA = [/^\/mestre(?!.*\/lousa$)/, /^\/diagnostico/, /^\/privacidade/];
-
 // Aparece por um instante enquanto a tela é baixada.
-function Carregando({ escuro }) {
+function Carregando() {
   return (
-    <div className={"carregando" + (escuro ? " escuro" : "")} role="status">
+    <div className="carregando" role="status">
       <Icone nome="espadas" /> Carregando…
     </div>
   );
 }
 
+// Nas telas do jogo e na lousa o botão de tema fica no topo, ao lado do som (BotaoSom).
+const TELAS_DE_JOGO = /^\/(jogar\/(masmorra|turma)|masmorra|mestre\/sessao\/[^/]+\/lousa)/;
+
 export default function App() {
   const { pathname } = useLocation();
-  const comTema = TELAS_COM_TEMA.some((r) => r.test(pathname));
   return (
     <>
-    {comTema && <BotaoTema />}
-    <Suspense fallback={<Carregando escuro={!comTema} />}>
+    {!TELAS_DE_JOGO.test(pathname) && <BotaoTema flutuante />}
+    <Suspense fallback={<Carregando />}>
     <Routes>
       <Route path="/" element={<Inicio />} />
       <Route path="/mestre/entrar" element={<MestreEntrar />} />

@@ -2,6 +2,7 @@
 // O aprendiz pode desligar; a escolha fica guardada neste aparelho.
 import { useEffect, useState } from "react";
 import Icone from "../components/Icone.jsx";
+import BotaoTema from "../components/BotaoTema.jsx";
 
 let contexto = null;
 let ligado = lerPreferencia();
@@ -55,7 +56,7 @@ export const som = {
   derrota: () => tocar([[392, 0.15], [330, 0.15], [262, 0.3]], "triangle", 0.1),
 };
 
-// Botão de ligar e desligar os sons.
+// Botões do topo do jogo: tema (claro/escuro) e ligar/desligar os sons.
 export function BotaoSom() {
   const [on, setOn] = useState(ligado);
   useEffect(() => {
@@ -67,8 +68,11 @@ export function BotaoSom() {
     }
   }, [on]);
   return (
+    <span className="botoes-topo">
+    <BotaoTema />
     <button type="button" className="botao-icone" onClick={() => setOn(!on)} aria-label={on ? "Desligar sons" : "Ligar sons"} title={on ? "Desligar sons" : "Ligar sons"}>
       <Icone nome={on ? "som" : "mudo"} />
     </button>
+    </span>
   );
 }

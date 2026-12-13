@@ -8,6 +8,7 @@ import FormLoginMestre from "../components/FormLoginMestre.jsx";
 import Monstro from "../masmorra/Monstro.jsx";
 import Heroi from "../masmorra/Heroi.jsx";
 import Icone from "../components/Icone.jsx";
+import Pergaminho from "../components/Pergaminho.jsx";
 import "../masmorra/masmorra.css";
 
 // Desfile de monstros da tela inicial (desenhos de Monstro.jsx).
@@ -53,9 +54,12 @@ export default function Inicio() {
         <section className="inicio-hero">
           <p className="marca-masmorra">Quizzes &amp; Masmorras</p>
           <h1 className="titulo-inicio">Aprenda jogando</h1>
-          <p className="texto-claro subtitulo-inicio">
-            O reforço escolar vira uma aventura: responda questões para derrotar monstros, sozinho ou com a turma toda.
-          </p>
+          <Pergaminho className="intro-rolo">
+            <p className="subtitulo-inicio">
+              O reforço escolar vira uma aventura: crie seu herói e responda questões para desencantar monstros,
+              sozinho ou com a turma toda.
+            </p>
+          </Pergaminho>
           <div className="desfile" aria-hidden="true">
             <span><Heroi tamanho="1.55em" /></span>
             {DESFILE.map((m, i) => (
@@ -72,13 +76,13 @@ export default function Inicio() {
         </section>
 
         <section className="inicio-acesso">
-          <div className="pergaminho">
+          <Pergaminho>
             <h2><Icone nome="aprendiz" /> Sou Aprendiz</h2>
             <p className="mini">Tenho um código e quero jogar. Não precisa de e-mail nem senha.</p>
             <FormAprendiz botao="Entrar na masmorra" />
-          </div>
+          </Pergaminho>
 
-          <div className="pergaminho">
+          <Pergaminho>
             <h2><Icone nome="mestre" /> Sou Mestre</h2>
             {mestre ? (
               <>
@@ -92,11 +96,12 @@ export default function Inicio() {
                 <Link className="btn outline" style={{ marginTop: 10 }} to="/mestre/cadastro">Criar conta de Mestre</Link>
               </>
             )}
-          </div>
+          </Pergaminho>
         </section>
 
         <section className="inicio-passos">
-          <h2 className="subtitulo">Como funciona</h2>
+          <Pergaminho>
+          <h2>Como funciona</h2>
           <div className="passos">
             {PASSOS.map((p, i) => (
               <div className="passo" key={i}>
@@ -108,6 +113,7 @@ export default function Inicio() {
               </div>
             ))}
           </div>
+          </Pergaminho>
           <p className="rodape-inicio">
             <Link className="link-claro" to="/privacidade">Privacidade e créditos</Link> · Projeto acadêmico de reforço escolar
           </p>

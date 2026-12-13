@@ -1,6 +1,7 @@
 // Cartão da questão com as 4 alternativas. Usado na masmorra solo e no modo turma.
 import { useEffect } from "react";
 import Icone from "../components/Icone.jsx";
+import Pergaminho from "../components/Pergaminho.jsx";
 
 const temVoz = typeof window !== "undefined" && "speechSynthesis" in window;
 
@@ -29,7 +30,7 @@ export default function Questao({ questao, resposta, eliminadas = [], desativada
   }, [questao.id, questao.enunciado]);
 
   return (
-    <div className="pergaminho">
+    <Pergaminho className="pergaminho-questao">
       <div className="topo-questao">
         <span className="tags-questao">
           <span className="tag-assunto">{questao.assunto}</span>
@@ -64,7 +65,7 @@ export default function Questao({ questao, resposta, eliminadas = [], desativada
           );
         })}
       </div>
-    </div>
+    </Pergaminho>
   );
 }
 

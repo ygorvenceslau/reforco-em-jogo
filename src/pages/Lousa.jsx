@@ -10,6 +10,8 @@ import { ondasDe } from "../masmorra/dados.js";
 import { BarraVida } from "../masmorra/Questao.jsx";
 import { EfeitoAtaque } from "../masmorra/Efeitos.jsx";
 import Monstro from "../masmorra/Monstro.jsx";
+import MestreFala from "../masmorra/MestreFala.jsx";
+import { lerMestreLocal } from "../components/PersonagemMestre.jsx";
 import Icone from "../components/Icone.jsx";
 import { apelidoImproprio } from "../lib/apelido.js";
 import { som, BotaoSom } from "../masmorra/sons.jsx";
@@ -26,7 +28,15 @@ export default function Lousa() {
   const [qr, setQr] = useState("");
   // Apelidos que o Mestre escondeu da lousa (só nesta tela; o relatório continua com o nome).
   const [ocultos, setOcultos] = useState([]);
+  const [mestre, setMestre] = useState(null); // nome e personagem do Mestre (o RLS devolve só a própria linha)
   const danoAnterior = useRef(null);
+
+  useEffect(() => {
+    sb.from("professor").select("nome, avatar").maybeSingle().then(async ({ data, error }) => {
+      if (error) ({ data } = await sb.from("professor").select("nome").maybeSingle());
+      setMestre({ nome: data?.nome || "Mestre", avatar: data?.avatar || lerMestreLocal() });
+    });
+  }, []);
 
   useEffect(() => {
     sb.from("sessao").select("codigo, disciplina, serie, ativa, modo").eq("id", id).maybeSingle()
@@ -125,8 +135,13 @@ export default function Lousa() {
                 </div>
               )}
             </div>
-            <div className="monstro chefao-grande" style={{ "--cor": chefao.cor }}><Monstro tipo={chefao.tipo} cor={chefao.cor} nome={chefao.nome} /></div>
-            <p className="nome-monstro">{chefao.nome}</p>
+            <div className="duelo-lousa">
+              {mestre && <MestreFala mestre={mestre} />}
+              <div>
+                <div className="monstro chefao-grande" style={{ "--cor": chefao.cor }}><Monstro tipo={chefao.tipo} cor={chefao.cor} nome={chefao.nome} /></div>
+                <p className="nome-monstro">{chefao.nome}</p>
+              </div>
+            </div>
             <p className="titulo-masmorra">{estado.aprendizes} aprendiz(es) na sala</p>
             <button className="botao-ouro" type="button" onClick={comecar} disabled={!sala.ativa}>
               <Icone nome="espadas" /> Começar a batalha
@@ -149,6 +164,7 @@ export default function Lousa() {
               <p className="nome-monstro">{chefao.nome}</p>
               <BarraVida atual={vida} max={estado.vida_max} grande />
               {vencida && <p className="titulo-masmorra"><Icone nome="trofeu" /> A turma venceu!</p>}
+              {vencida && mestre && <MestreFala mestre={mestre} compacto texto="Muito bem, turma! Vocês desencantaram o chefão juntos." />}
             </section>
             <section className="celular">
               {qr && sala.ativa && !vencida && (
