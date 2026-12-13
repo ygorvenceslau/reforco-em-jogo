@@ -74,6 +74,13 @@ create table if not exists resposta (
 );
 
 -- Colunas novas (Quizzes & Masmorras). "add column if not exists" funciona em banco novo e antigo.
+-- professor.avatar = personagem do Mestre (aparência e frase para a turma), mostrado aos aprendizes.
+alter table professor add column if not exists avatar jsonb;
+do $$ begin
+  alter table professor add constraint professor_avatar_pequeno
+    check (avatar is null or (jsonb_typeof(avatar) = 'object' and length(avatar::text) <= 1500));
+exception when duplicate_object then null;
+end $$;
 -- questao.professor_id vazio = questão padrão (todo Mestre vê); preenchido = questão daquele Mestre.
 alter table questao add column if not exists professor_id uuid references professor(id) on delete cascade;
 alter table questao add column if not exists explicacao text;
@@ -119,6 +126,10 @@ alter table resposta enable row level security;
 drop policy if exists "professor ve a si mesmo" on professor;
 create policy "professor ve a si mesmo" on professor
   for select to authenticated using (id = auth.uid());
+-- O Mestre pode mudar o próprio personagem (só a coluna avatar: ver o grant mais abaixo).
+drop policy if exists "professor edita a si mesmo" on professor;
+create policy "professor edita a si mesmo" on professor
+  for update to authenticated using (id = auth.uid()) with check (id = auth.uid());
 
 -- Habilidades (série + disciplina + assunto): as padrão são públicas; cada Mestre vê e gerencia as próprias.
 drop policy if exists "habilidades sao publicas" on habilidade;
@@ -182,6 +193,7 @@ returns json language plpgsql security definer set search_path = public as $$
 declare
   v_sessao sessao%rowtype;
   v_id uuid;
+  v_mestre professor%rowtype;
 begin
   if char_length(trim(coalesce(p_nome, ''))) not between 1 and 30 then
     raise exception 'Nome inválido';
@@ -195,8 +207,11 @@ begin
   end if;
   insert into participante (sessao_id, nome)
   values (v_sessao.id, trim(p_nome)) returning id into v_id;
+  -- Também devolve o nome e o personagem do Mestre da sala (só isso: nada de e-mail).
+  select * into v_mestre from professor where id = v_sessao.professor_id;
   return json_build_object('participante_id', v_id, 'sessao_id', v_sessao.id, 'nome', trim(p_nome),
-    'modo', v_sessao.modo, 'disciplina', v_sessao.disciplina, 'serie', v_sessao.serie);
+    'modo', v_sessao.modo, 'disciplina', v_sessao.disciplina, 'serie', v_sessao.serie,
+    'mestre', json_build_object('nome', v_mestre.nome, 'avatar', v_mestre.avatar));
 end $$;
 
 -- Sorteia questões da disciplina/série da sessão (e da habilidade, se escolhida),
@@ -398,6 +413,7 @@ group by p.sessao_id, q.id, q.enunciado, h.nome, q.explicacao, q.correta, q.alt_
 grant usage on schema public to anon, authenticated;
 grant select on habilidade to anon, authenticated;
 grant select on professor, questao, participante, resposta to authenticated;
+grant update (avatar) on professor to authenticated;
 grant select, insert, update, delete on sessao to authenticated;
 grant insert, update, delete on questao to authenticated;
 grant insert, update, delete on habilidade to authenticated;

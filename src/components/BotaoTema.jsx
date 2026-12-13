@@ -1,13 +1,12 @@
-// Botão de modo claro/escuro das telas do Mestre.
-// Começa seguindo o aparelho (preferência do sistema); a escolha fica guardada neste navegador.
+// Botão de tema: escuro (padrão, roxo da masmorra) ou claro (papel claro).
+// A escolha fica guardada neste navegador; o index.html aplica o tema antes de desenhar a página.
+// "flutuante": fixo no canto (telas do Mestre e de entrada); sem ele, fica ao lado do botão de som do jogo.
 import { useState } from "react";
 import Icone from "./Icone.jsx";
 
-function temaAtual() {
-  return document.documentElement.dataset.tema === "escuro" ? "escuro" : "claro";
-}
+const temaAtual = () => (document.documentElement.dataset.tema === "claro" ? "claro" : "escuro");
 
-export default function BotaoTema() {
+export default function BotaoTema({ flutuante = false }) {
   const [tema, setTema] = useState(temaAtual);
   function trocar() {
     const novo = tema === "escuro" ? "claro" : "escuro";
@@ -19,9 +18,9 @@ export default function BotaoTema() {
     }
     setTema(novo);
   }
+  const texto = tema === "escuro" ? "Usar tema claro" : "Usar tema escuro";
   return (
-    <button type="button" className="botao-tema" onClick={trocar}
-      aria-label={tema === "escuro" ? "Usar modo claro" : "Usar modo escuro"} title={tema === "escuro" ? "Modo claro" : "Modo escuro"}>
+    <button type="button" className={flutuante ? "botao-tema" : "botao-icone"} onClick={trocar} aria-label={texto} title={texto}>
       <Icone nome={tema === "escuro" ? "sol" : "lua"} />
     </button>
   );

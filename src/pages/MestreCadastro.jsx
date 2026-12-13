@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { sb } from "../lib/supabase.js";
 import { problemaNaSenha, REGRA_SENHA } from "../lib/util.js";
+import Pergaminho from "../components/Pergaminho.jsx";
 
 export default function MestreCadastro() {
   const navegar = useNavigate();
@@ -62,6 +63,7 @@ export default function MestreCadastro() {
       <p className="marca">Quizzes &amp; Masmorras</p>
       <h1>Criar conta de Mestre</h1>
       <p className="muted">Para docentes, monitores ou quem quer reunir amigos para estudar.</p>
+      <Pergaminho>
       <form onSubmit={cadastrar}>
         <label htmlFor="nome">Seu nome</label>
         <input id="nome" required maxLength={60} autoComplete="name" value={form.nome} onChange={mudar("nome")} />
@@ -77,6 +79,7 @@ export default function MestreCadastro() {
         {erro && <p className="erro" role="alert">{erro}</p>}
         <button className="btn" type="submit" disabled={enviando}>{enviando ? "Criando..." : "Criar conta"}</button>
       </form>
+      </Pergaminho>
       <p className="muted">Já tem conta? <Link to="/mestre/entrar">Entrar</Link></p>
     </main>
   );

@@ -1,26 +1,61 @@
-// Criação de personagem: o aprendiz escolhe a classe e a aparência do herói.
-// O personagem fica guardado no próprio aparelho (localStorage), então na próxima sala
-// ele já aparece pronto. Nada disso vai para o banco: não é dado pessoal.
+// Criação de personagem, em abas: Classe, Rosto, Cabelo, Roupa e Bichinho.
+// O aprendiz escolhe uma das classes do jogo; o Mestre (modo="mestre") também pode ser Sábio(a).
+// O personagem do aprendiz fica guardado no próprio aparelho (localStorage); nada vai para o banco.
+// O do Mestre é salvo no banco pelo painel (Painel.jsx), para aparecer para a turma.
 import { useState } from "react";
-import Heroi, { PELES, CORES_CABELO, CORES_ROUPA, CABELOS, PERSONAGEM_PADRAO } from "./Heroi.jsx";
+import Heroi, {
+  PELES, CORES_CABELO, CORES_OLHOS, CORES_ROUPA, CORES_DETALHE, CABELOS, OLHOS, BOCAS, BARBAS, OCULOS, ORELHAS, PETS,
+  normalizarPersonagem,
+} from "./Heroi.jsx";
 import { CLASSES } from "./dados.js";
 import Icone from "../components/Icone.jsx";
 
-const CHAVE = "personagem";
+const sortear = (lista) => lista[Math.floor(Math.random() * lista.length)];
+const CLASSES_DO_JOGO = CLASSES.map((c) => c.id);
 
-export function lerPersonagem() {
+// Visuais que o Mestre pode escolher (as classes do jogo não valem para ele: é só a aparência).
+const VISUAIS_MESTRE = [
+  { id: "sabio", nome: "Sábio(a)", icone: "livro", descricao: "Túnica, chapéu estrelado, livro e cajado." },
+  { id: "mago", nome: "Mago(a)", icone: "cristal", descricao: "Chapéu pontudo e cajado de cristal." },
+  { id: "guerreiro", nome: "Guerreiro(a)", icone: "escudo", descricao: "Elmo, escudo e espada." },
+  { id: "arqueiro", nome: "Arqueiro(a)", icone: "arco", descricao: "Capuz, arco e aljava." },
+];
+
+export function lerPersonagem(chave = "personagem") {
   try {
-    const salvo = JSON.parse(localStorage.getItem(CHAVE) || "null");
-    if (salvo && CLASSES.some((c) => c.id === salvo.classe)) return { ...PERSONAGEM_PADRAO, ...salvo };
+    const salvo = JSON.parse(localStorage.getItem(chave) || "null");
+    if (salvo && typeof salvo === "object") return normalizarPersonagem(salvo);
   } catch { /* sem localStorage ou dado inválido */ }
   return null;
 }
 
-function salvarPersonagem(p) {
-  try { localStorage.setItem(CHAVE, JSON.stringify(p)); } catch { /* sem localStorage: vale só nesta tela */ }
+export function salvarPersonagem(p, chave = "personagem") {
+  try { localStorage.setItem(chave, JSON.stringify(p)); } catch { /* sem localStorage: vale só nesta tela */ }
 }
 
-const sortear = (lista) => lista[Math.floor(Math.random() * lista.length)];
+function visualAleatorio() {
+  return {
+    pele: sortear(PELES.slice(0, 8)), olhos: sortear(OLHOS).id, corOlhos: sortear(CORES_OLHOS), boca: sortear(BOCAS).id,
+    cabelo: sortear(CABELOS).id, corCabelo: sortear(CORES_CABELO), roupa: sortear(CORES_ROUPA), detalhe: sortear(CORES_DETALHE),
+    sardas: Math.random() < 0.25, orelhas: Math.random() < 0.15 ? "elfica" : "humana",
+  };
+}
+
+// Hook com o personagem do aprendiz: começa com o salvo no aparelho (ou um sorteado) e salva a cada mudança.
+// A classe precisa ser uma do jogo (guerreiro, mago ou arqueiro), porque ela muda as regras da batalha.
+export function usePersonagem() {
+  const [personagem, setPersonagem] = useState(() => {
+    const salvo = lerPersonagem();
+    if (salvo && CLASSES_DO_JOGO.includes(salvo.classe)) return salvo;
+    return normalizarPersonagem({ ...salvo, ...(salvo ? {} : visualAleatorio()), classe: sortear(CLASSES_DO_JOGO) });
+  });
+  function mudar(novo) {
+    const n = normalizarPersonagem(novo);
+    setPersonagem(n);
+    salvarPersonagem(n);
+  }
+  return [personagem, mudar];
+}
 
 function Cores({ rotulo, cores, valor, onEscolher }) {
   return (
@@ -34,63 +69,120 @@ function Cores({ rotulo, cores, valor, onEscolher }) {
   );
 }
 
-// Hook com o personagem atual: começa com o salvo no aparelho (ou um sorteado) e salva a cada mudança.
-export function usePersonagem() {
-  const [personagem, setPersonagem] = useState(() => lerPersonagem() || {
-    classe: sortear(CLASSES).id, pele: sortear(PELES), cabelo: sortear(CABELOS).id,
-    corCabelo: sortear(CORES_CABELO), roupa: sortear(CORES_ROUPA),
-  });
-  function mudar(novo) {
-    setPersonagem(novo);
-    salvarPersonagem(novo);
-  }
-  return [personagem, mudar];
+function Opcoes({ rotulo, opcoes, valor, onEscolher }) {
+  return (
+    <fieldset className="escolha-opcoes">
+      <legend>{rotulo}</legend>
+      {opcoes.map((o) => (
+        <button key={o.id} type="button" aria-pressed={o.id === valor}
+          className={"chip-heroi" + (o.id === valor ? " escolhida" : "")} onClick={() => onEscolher(o.id)}>
+          {o.nome}
+        </button>
+      ))}
+    </fieldset>
+  );
 }
 
-export default function CriarPersonagem({ personagem, onMudar, nome, mostrarClasses = true }) {
-  const mudar = (campo) => (valor) => onMudar({ ...personagem, [campo]: valor });
-  const classe = CLASSES.find((c) => c.id === personagem.classe);
-  function aleatorio() {
-    onMudar({
-      ...personagem, pele: sortear(PELES), cabelo: sortear(CABELOS).id,
-      corCabelo: sortear(CORES_CABELO), roupa: sortear(CORES_ROUPA),
-    });
-  }
+function SimNao({ rotulo, valor, onEscolher }) {
   return (
-    <div className="criar-personagem">
+    <button type="button" aria-pressed={valor} className={"chip-heroi alternar" + (valor ? " escolhida" : "")} onClick={() => onEscolher(!valor)}>
+      <Icone nome={valor ? "certo" : "errado"} /> {rotulo}
+    </button>
+  );
+}
+
+const ABAS = [
+  { id: "classe", nome: "Classe" },
+  { id: "rosto", nome: "Rosto" },
+  { id: "cabelo", nome: "Cabelo" },
+  { id: "roupa", nome: "Roupa" },
+  { id: "bichinho", nome: "Bichinho" },
+];
+
+const NOME_CHAPEU = { guerreiro: "Usar elmo", arqueiro: "Usar capuz", mago: "Usar chapéu", sabio: "Usar chapéu" };
+
+export default function CriarPersonagem({ personagem, onMudar, nome, modo = "aprendiz", className = "" }) {
+  const [aba, setAba] = useState("classe");
+  const p = normalizarPersonagem(personagem);
+  const mudar = (campo) => (valor) => onMudar({ ...p, [campo]: valor });
+  const classes = modo === "mestre" ? VISUAIS_MESTRE : CLASSES;
+  const classe = classes.find((c) => c.id === p.classe);
+
+  return (
+    <div className={"criar-personagem " + className}>
       <div className="vitrine-heroi">
-        <Heroi personagem={personagem} nome={nome || "Seu personagem"} tamanho="1em" />
+        <Heroi personagem={p} nome={nome || "Seu personagem"} tamanho="1em" />
         <p className="nome-heroi">{nome || "Seu personagem"}</p>
         {classe && <p className="classe-heroi"><Icone nome={classe.icone} /> {classe.nome}</p>}
-        <button type="button" className="botao-sortear" onClick={aleatorio}>Sortear visual</button>
+        <button type="button" className="botao-sortear" onClick={() => onMudar({ ...p, ...visualAleatorio() })}>
+          <Icone nome="brilho" /> Sortear visual
+        </button>
       </div>
 
       <div className="opcoes-heroi">
-        {mostrarClasses && (
-          <fieldset className="escolha-classe">
-            <legend>Classe</legend>
-            {CLASSES.map((c) => (
-              <button key={c.id} type="button" aria-pressed={c.id === personagem.classe}
-                className={"carta-classe" + (c.id === personagem.classe ? " escolhida" : "")} onClick={() => mudar("classe")(c.id)}>
-                <span className="icone-grande"><Icone nome={c.icone} /></span>
-                <strong>{c.nome}</strong>
-                <span>{c.descricao}</span>
-              </button>
-            ))}
-          </fieldset>
-        )}
-        <Cores rotulo="Tom de pele" cores={PELES} valor={personagem.pele} onEscolher={mudar("pele")} />
-        <fieldset className="escolha-cabelo">
-          <legend>Cabelo</legend>
-          {CABELOS.map((c) => (
-            <button key={c.id} type="button" aria-pressed={c.id === personagem.cabelo}
-              className={"chip-heroi" + (c.id === personagem.cabelo ? " escolhida" : "")} onClick={() => mudar("cabelo")(c.id)}>
-              {c.nome}
+        <div className="abas-heroi" role="tablist" aria-label="Partes do personagem">
+          {ABAS.map((a) => (
+            <button key={a.id} type="button" role="tab" aria-selected={aba === a.id}
+              className={"aba-heroi" + (aba === a.id ? " ativa" : "")} onClick={() => setAba(a.id)}>
+              {a.nome}
             </button>
           ))}
-        </fieldset>
-        <Cores rotulo="Cor do cabelo" cores={CORES_CABELO} valor={personagem.corCabelo} onEscolher={mudar("corCabelo")} />
-        <Cores rotulo="Cor da roupa" cores={CORES_ROUPA} valor={personagem.roupa} onEscolher={mudar("roupa")} />
+        </div>
+
+        <div className="painel-heroi" role="tabpanel">
+          {aba === "classe" && (
+            <fieldset className="escolha-classe">
+              <legend>{modo === "mestre" ? "Visual do Mestre" : "Classe"}</legend>
+              {classes.map((c) => (
+                <button key={c.id} type="button" aria-pressed={c.id === p.classe}
+                  className={"carta-classe" + (c.id === p.classe ? " escolhida" : "")} onClick={() => mudar("classe")(c.id)}>
+                  <span className="icone-grande"><Icone nome={c.icone} /></span>
+                  <strong>{c.nome}</strong>
+                  <span>{c.descricao}</span>
+                </button>
+              ))}
+            </fieldset>
+          )}
+
+          {aba === "rosto" && (
+            <>
+              <Cores rotulo="Tom de pele" cores={PELES} valor={p.pele} onEscolher={mudar("pele")} />
+              <Opcoes rotulo="Olhos" opcoes={OLHOS} valor={p.olhos} onEscolher={mudar("olhos")} />
+              <Cores rotulo="Cor dos olhos" cores={CORES_OLHOS} valor={p.corOlhos} onEscolher={mudar("corOlhos")} />
+              <Opcoes rotulo="Boca" opcoes={BOCAS} valor={p.boca} onEscolher={mudar("boca")} />
+              <Opcoes rotulo="Orelhas" opcoes={ORELHAS} valor={p.orelhas} onEscolher={mudar("orelhas")} />
+              <fieldset className="escolha-opcoes">
+                <legend>Detalhes</legend>
+                <SimNao rotulo="Sardas" valor={p.sardas} onEscolher={mudar("sardas")} />
+                <SimNao rotulo="Bochechas rosadas" valor={p.bochechas} onEscolher={mudar("bochechas")} />
+              </fieldset>
+            </>
+          )}
+
+          {aba === "cabelo" && (
+            <>
+              <Opcoes rotulo="Estilo" opcoes={CABELOS} valor={p.cabelo} onEscolher={mudar("cabelo")} />
+              <Cores rotulo="Cor do cabelo (e da barba)" cores={CORES_CABELO} valor={p.corCabelo} onEscolher={mudar("corCabelo")} />
+              <Opcoes rotulo="Barba e bigode" opcoes={BARBAS} valor={p.barba} onEscolher={mudar("barba")} />
+            </>
+          )}
+
+          {aba === "roupa" && (
+            <>
+              <Cores rotulo="Cor da roupa" cores={CORES_ROUPA} valor={p.roupa} onEscolher={mudar("roupa")} />
+              <Cores rotulo="Cor dos detalhes" cores={CORES_DETALHE} valor={p.detalhe} onEscolher={mudar("detalhe")} />
+              <Opcoes rotulo="Óculos" opcoes={OCULOS} valor={p.oculos} onEscolher={mudar("oculos")} />
+              <fieldset className="escolha-opcoes">
+                <legend>Na cabeça</legend>
+                <SimNao rotulo={NOME_CHAPEU[p.classe]} valor={p.chapeu} onEscolher={mudar("chapeu")} />
+              </fieldset>
+            </>
+          )}
+
+          {aba === "bichinho" && (
+            <Opcoes rotulo="Companheiro de aventura" opcoes={PETS} valor={p.pet} onEscolher={mudar("pet")} />
+          )}
+        </div>
       </div>
     </div>
   );

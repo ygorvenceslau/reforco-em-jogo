@@ -9,6 +9,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import { sb } from "../lib/supabase.js";
 import { ordenarAnos } from "../lib/util.js";
 import Chips from "../components/Chips.jsx";
+import ImportarQuestoes from "../components/ImportarQuestoes.jsx";
 import Icone from "../components/Icone.jsx";
 
 const LETRAS = ["A", "B", "C", "D"];
@@ -98,7 +99,9 @@ export default function Questoes({ sessao }) {
   const [questoes, setQuestoes] = useState(null);
   // Vindo do painel com ?nova=1, já abre o formulário de questão nova (para criar outra matéria).
   const [params] = useSearchParams();
-  const [editando, setEditando] = useState(() => (params.get("nova") ? { ...VAZIA, serie: params.get("serie") || "" } : null));
+  const [editando, setEditando] = useState(() => (params.get("nova") ? { ...VAZIA, serie: params.get("serie") || "", disciplina: params.get("disciplina") || "" } : null));
+  const [importando, setImportando] = useState(params.get("colar") === "1"); // "Colar várias questões" aberto
+  const [aviso, setAviso] = useState("");
   const [erro, setErro] = useState("");
   const [versao, setVersao] = useState(0); // muda para pedir uma nova busca da lista
 
@@ -215,12 +218,31 @@ export default function Questoes({ sessao }) {
         ou duplicar uma padrão e adaptar para a sua turma.
       </p>
 
-      {editando ? (
-        <Formulario inicial={editando} habilidades={habilidades} onSalvar={salvar} onCancelar={() => setEditando(null)} />
-      ) : (
-        <button className="btn" type="button" onClick={() => setEditando({ ...VAZIA, serie: ano, disciplina })}>
-          + Nova questão
-        </button>
+      {aviso && <p className="aviso-ok" role="status"><Icone nome="certo" /> {aviso}</p>}
+      {editando && <Formulario inicial={editando} habilidades={habilidades} onSalvar={salvar} onCancelar={() => setEditando(null)} />}
+      {importando && !editando && (
+        <ImportarQuestoes habilidades={habilidades} habilidadePara={habilidadePara} usuarioId={usuario.id}
+          inicial={{ serie: params.get("serie") || ano, disciplina: params.get("disciplina") || "" }}
+          onCancelar={() => setImportando(false)}
+          onConcluido={async (h, n) => {
+            setImportando(false);
+            setAviso(n + " questão(ões) salvas em " + h.disciplina + " · " + h.serie + " · " + h.nome + ".");
+            await carregarHabilidades();
+            setAno(h.serie);
+            setDisciplina(h.disciplina);
+            setAba("minhas");
+            setVersao((v) => v + 1);
+          }} />
+      )}
+      {!editando && !importando && (
+        <div className="botoes-questoes">
+          <button className="btn" type="button" onClick={() => { setAviso(""); setEditando({ ...VAZIA, serie: ano, disciplina }); }}>
+            <Icone nome="mais" /> Nova questão
+          </button>
+          <button className="btn outline" type="button" onClick={() => { setAviso(""); setImportando(true); }}>
+            <Icone nome="lista" /> Colar várias de uma vez
+          </button>
+        </div>
       )}
 
       <div className="card">

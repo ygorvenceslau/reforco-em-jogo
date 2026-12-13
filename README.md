@@ -16,13 +16,17 @@ Com o ensino integral não existe mais contraturno, então o aluno que precisa d
 2. O Aprendiz entra pelo celular com o código e um apelido, sem criar conta.
 3. **Masmorra solo:** cada aprendiz **cria o seu personagem** (classe, tom de pele, cabelo e cores da roupa) e enfrenta 3 ondas de monstros e um chefão. Acertar é atacar; errar tira um coração e mostra a explicação. Há poções (cura, visão, escudo) e um baú com recompensas entre as ondas.
 4. **Turma contra o chefão:** o Mestre projeta a lousa e todos atacam o mesmo chefão pelo celular. Enquanto esperam a batalha começar, os aprendizes montam o personagem. A turma vence junta, e a lousa mostra só os acertos.
-5. Durante a aula, o Mestre acompanha a sala **ao vivo** pelo celular: quem está respondendo, as questões que mais confundiram a turma (com a alternativa errada mais marcada e quem errou) e os acertos por aprendiz e por assunto, com "Reforçar" abaixo de 60%.
+5. O Mestre também tem um **personagem** (Sábio, Mago, Guerreiro ou Arqueiro) e uma frase para a turma: ele aparece na entrada da masmorra, dando a dica quando alguém erra e na lousa.
+6. Durante a aula, o Mestre acompanha a sala **ao vivo** pelo celular: quem está respondendo, as questões que mais confundiram a turma (com a alternativa errada mais marcada e quem errou) e os acertos por aprendiz e por assunto, com "Reforçar" abaixo de 60%.
 
 Outros detalhes:
 - **Sem questões repetidas:** a vida dos monstros se ajusta ao número de questões da sala; só voltam as erradas, como "Revisão".
 - **Para qualquer nível:** o Mestre digita série, disciplina e assunto livremente (Ensino Médio, cursos, pré-vestibular...).
-- **Visual próprio:** monstros e heróis desenhados em SVG para o projeto, e ícones da biblioteca react-icons (game-icons.net e Lucide) no lugar dos emojis, que mudam de aparência em cada celular.
-- **Acessibilidade:** botão "Ouvir" lê a questão em voz alta; modo escuro nas telas do Mestre.
+- **Visual próprio:** monstros e heróis desenhados em SVG para o projeto, pergaminhos enrolados nos textos e nas perguntas e ícones da biblioteca react-icons (game-icons.net e Lucide) no lugar dos emojis, que mudam de aparência em cada celular.
+- **Personagem com muitas opções:** classe, tom de pele (inclusive cores de fantasia), olhos, boca, 12 cabelos, barba, óculos, orelhas de elfo, cores da roupa e um bichinho companheiro.
+- **Tema escuro ou claro:** botão no canto de todas as telas; a escolha fica salva no aparelho.
+- **Muitas questões de uma vez:** o Mestre cola várias questões escritas no Word ou no bloco de notas, confere a prévia e salva tudo junto.
+- **Acessibilidade:** botão "Ouvir" lê a questão em voz alta; tema claro para quem prefere.
 - **Conta do Mestre:** cadastro com senha forte (8+ caracteres, com maiúscula, minúscula e número) e "Esqueci minha senha".
 
 O site já vem com 397 questões padrão em 7 matérias, todas com explicação:

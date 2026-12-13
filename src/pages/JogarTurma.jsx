@@ -12,6 +12,7 @@ import Questao, { BarraVida } from "../masmorra/Questao.jsx";
 import { EfeitoAtaque } from "../masmorra/Efeitos.jsx";
 import Monstro from "../masmorra/Monstro.jsx";
 import Heroi from "../masmorra/Heroi.jsx";
+import MestreFala from "../masmorra/MestreFala.jsx";
 import CriarPersonagem, { usePersonagem } from "../masmorra/CriarPersonagem.jsx";
 import Icone from "../components/Icone.jsx";
 import { som, BotaoSom } from "../masmorra/sons.jsx";
@@ -130,6 +131,7 @@ export default function JogarTurma() {
           <p>O {chefao.nome} está chegando. Olhe para a lousa: quando o Mestre começar a batalha, as questões aparecem aqui.</p>
           <p className="mini">Cada acerto seu tira 1 de vida do chefão. A turma vence junta!</p>
         </div>
+        <MestreFala mestre={aprendiz.mestre} />
         {/* Enquanto o Mestre não começa, o aprendiz monta o herói. */}
         <h2 className="subtitulo">Enquanto espera, crie seu personagem</h2>
         <CriarPersonagem personagem={personagem} onMudar={setPersonagem} nome={aprendiz.nome} />
@@ -169,7 +171,7 @@ export default function JogarTurma() {
         {resposta && !resposta.acertou && (
           <div className="explicacao">
             <p className="aviso-batalha neutro">Quase! A turma continua atacando.</p>
-            {resposta.explicacao && <p><b>Por quê?</b> {resposta.explicacao}</p>}
+            {resposta.explicacao && <MestreFala mestre={aprendiz.mestre} compacto titulo={"Dica do Mestre · " + (aprendiz.mestre?.nome || "Mestre")} texto={resposta.explicacao} />}
             <button className="botao-ouro" type="button" onClick={proxima}>Próxima</button>
           </div>
         )}
