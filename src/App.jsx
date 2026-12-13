@@ -38,6 +38,7 @@ const Painel = carregar(() => import("./pages/Painel.jsx"));
 const Relatorio = carregar(() => import("./pages/Relatorio.jsx"));
 const Lousa = carregar(() => import("./pages/Lousa.jsx"));
 const Questoes = carregar(() => import("./pages/Questoes.jsx"));
+const Perfil = carregar(() => import("./pages/Perfil.jsx"));
 const Diagnostico = carregar(() => import("./pages/Diagnostico.jsx"));
 const Privacidade = carregar(() => import("./pages/Privacidade.jsx"));
 const NaoEncontrada = carregar(() => import("./pages/NaoEncontrada.jsx"));
@@ -74,6 +75,7 @@ export default function App() {
       <Route path="/mestre/sessao/:id" element={<RequireMestre>{() => <Relatorio />}</RequireMestre>} />
       <Route path="/mestre/sessao/:id/lousa" element={<RequireMestre>{() => <Lousa />}</RequireMestre>} />
       <Route path="/mestre/questoes" element={<RequireMestre>{(s) => <Questoes sessao={s} />}</RequireMestre>} />
+      <Route path="/mestre/perfil" element={<RequireMestre>{(s) => <Perfil sessao={s} />}</RequireMestre>} />
       <Route path="/jogar" element={<AprendizEntrar />} />
       <Route path="/jogar/masmorra" element={<JogarMasmorra />} />
       <Route path="/jogar/turma" element={<JogarTurma />} />

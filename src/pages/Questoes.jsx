@@ -127,6 +127,9 @@ export default function Questoes({ sessao }) {
     if (!disciplinas.includes(disciplina)) setDisciplina(disciplinas[0] || "");
   }, [ano, disciplinas.join("|")]);
   const doFiltro = habilidades.filter((h) => h.serie === ano && h.disciplina === disciplina);
+  // Assuntos criados por este Mestre na série e disciplina escolhidas (só esses podem ser excluídos).
+  const meusAssuntos = doFiltro.filter((h) => h.professor_id === usuario.id);
+  const disciplinaInteiraMinha = meusAssuntos.length > 0 && meusAssuntos.length === doFiltro.length;
   const habDe = (id) => habilidades.find((h) => h.id === id) || {};
 
   // Busca a lista sempre que os filtros mudam ou algo é salvo/excluído.
@@ -203,6 +206,33 @@ export default function Questoes({ sessao }) {
     setVersao((v) => v + 1);
   }
 
+  // Exclui assuntos (habilidades) criados por este Mestre, com as questões deles.
+  // "inteira" = a disciplina toda é deste Mestre: as salas dela também são apagadas
+  // (alunos e respostas vão junto, por "on delete cascade"). Assuntos e disciplinas padrão
+  // nunca são apagados: o RLS só deixa cada Mestre apagar o que é dele.
+  async function excluirAssuntos(lista, inteira) {
+    const ids = lista.map((h) => h.id);
+    const aviso = inteira
+      ? `Excluir a disciplina "${disciplina}" (${ano})? Serão apagados ${lista.length} assunto(s), as suas questões e as salas dessa disciplina, com os relatórios. Não dá para desfazer.`
+      : `Excluir o assunto "${lista[0].nome}"? As suas questões dele e as salas que usam esse assunto também serão apagadas. Não dá para desfazer.`;
+    if (!window.confirm(aviso)) return;
+    setErro("");
+    setAviso("");
+    let salas = sb.from("sessao").delete().eq("professor_id", usuario.id);
+    salas = inteira ? salas.eq("disciplina", disciplina).eq("serie", ano) : salas.in("habilidade_id", ids);
+    const r1 = await salas;
+    const r2 = r1.error ? r1 : await sb.from("questao").delete().in("habilidade_id", ids).eq("professor_id", usuario.id);
+    const r3 = r2.error ? r2 : await sb.from("habilidade").delete().in("id", ids).eq("professor_id", usuario.id);
+    if (r3.error) {
+      // Questão respondida numa sala que mistura assuntos: o relatório depende dela.
+      setErro("Não deu para excluir tudo: algumas questões já foram respondidas em salas. Exclua essas salas no painel e tente de novo.");
+    } else {
+      setAviso(inteira ? `Disciplina "${disciplina}" excluída.` : `Assunto "${lista[0].nome}" excluído.`);
+    }
+    await carregarHabilidades();
+    setVersao((v) => v + 1);
+  }
+
   // Abre o formulário a partir de uma questão (para editar ou duplicar).
   const paraFormulario = (q, duplicar) => {
     const h = habDe(q.habilidade_id);
@@ -252,6 +282,25 @@ export default function Questoes({ sessao }) {
           <button type="button" role="tab" aria-selected={aba === "minhas"} className={aba === "minhas" ? "ativa" : ""} onClick={() => setAba("minhas")}>Minhas</button>
           <button type="button" role="tab" aria-selected={aba === "padrao"} className={aba === "padrao" ? "ativa" : ""} onClick={() => setAba("padrao")}>Padrão</button>
         </div>
+        {aba === "minhas" && meusAssuntos.length > 0 && (
+          <div className="meus-assuntos">
+            <p className="muted dica">Seus assuntos em {disciplina} · {ano} (clique no × para excluir):</p>
+            <div className="chips-lista">
+              {meusAssuntos.map((h) => (
+                <span key={h.id} className="chip chip-assunto">
+                  {h.nome}
+                  <button type="button" className="chip-excluir" aria-label={"Excluir o assunto " + h.nome} title="Excluir este assunto"
+                    onClick={() => excluirAssuntos([h], false)}><Icone nome="errado" /></button>
+                </span>
+              ))}
+            </div>
+            {disciplinaInteiraMinha && (
+              <button className="btn pequeno perigo" type="button" onClick={() => excluirAssuntos(meusAssuntos, true)}>
+                Excluir a disciplina “{disciplina}” ({ano})
+              </button>
+            )}
+          </div>
+        )}
         {erro && <p className="erro" role="alert">{erro}</p>}
         {questoes === null && <p className="muted">Carregando...</p>}
         {questoes && questoes.length === 0 && (

@@ -160,7 +160,10 @@ export default function Painel({ sessao }) {
       <h1>Painel do Mestre</h1>
       <p className="muted">{usuario.email}</p>
       <PersonagemMestre usuarioId={usuario.id} nome={nome} avatar={avatar} onSalvo={setAvatar} />
-      <Link className="btn outline botao-questoes" to="/mestre/questoes"><Icone nome="questoes" /> Questões (padrão e minhas)</Link>
+      <div className="atalhos-painel">
+        <Link className="btn outline botao-questoes" to="/mestre/questoes"><Icone nome="questoes" /> Questões (padrão e minhas)</Link>
+        <Link className="btn outline" to="/mestre/perfil"><Icone nome="mestre" /> Meus dados</Link>
+      </div>
 
       <div className="painel-grade">
       <div className="card">
