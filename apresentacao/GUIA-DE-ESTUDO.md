@@ -2,7 +2,7 @@
 
 Este guia é para quem **nunca estudou HTML, CSS, JavaScript nem React**.
 Leia na ordem. Cada parte é curta e usa exemplos do próprio projeto.
-Depois abra os arquivos `1-...`, `2-...`, `3-...` e `4-...` desta pasta: são o código das 4 telas
+Depois abra os arquivos numerados desta pasta (`0-...` até `7-...`): são o código das telas
 que você vai apresentar, com um comentário explicando cada linha.
 
 ---
@@ -161,26 +161,34 @@ sb.auth.signInWithPassword({...})        // fazer login
 
 ---
 
-## Parte 5: As 4 telas que você vai apresentar
+## Parte 5: As telas que você vai apresentar (8 partes em 10 minutos)
 
 | # | Tela | Arquivo comentado nesta pasta | Arquivo real no projeto |
 |---|---|---|---|
+| 0 | Mapa do site + login do Mestre | `0-rotas-e-login.jsx` | `src/App.jsx`, `src/components/FormLoginMestre.jsx`, `RequireMestre.jsx` |
 | 1 | Entrada do aluno | `1-entrada-do-aluno.jsx` | `src/components/FormAprendiz.jsx` |
 | 2 | Painel: criar sala | `2-painel-criar-sala.jsx` | `src/pages/Painel.jsx` |
-| 3 | Batalha | `3-batalha.jsx` e `3-correcao-no-servidor.sql` | `src/masmorra/Questao.jsx`, `Masmorra.jsx`, `regras.js` e `supabase/schema.sql` |
+| 3 | Batalha + correção no servidor | `3-batalha.jsx` e `3-correcao-no-servidor.sql` | `src/masmorra/Questao.jsx`, `Masmorra.jsx`, `regras.js` e `supabase/schema.sql` |
 | 4 | Lousa (modo turma) | `4-lousa.jsx` | `src/pages/Lousa.jsx` |
+| 5 | Criar personagem | `5-criar-personagem.jsx` | `src/masmorra/CriarPersonagem.jsx` e `Heroi.jsx` |
+| 6 | Sala ao vivo | `6-sala-ao-vivo.jsx` | `src/pages/Relatorio.jsx` |
+| 7 | Colar várias questões | `7-colar-questoes.js` | `src/lib/importar.js` e `src/components/ImportarQuestoes.jsx` |
 
-### Divisão dos 10 minutos
+### Divisão dos 10 minutos (cerca de 1 minuto por tela; a batalha tem 2)
 | Tempo | O que fazer |
 |---|---|
-| 0:00–1:00 | Parte 1 deste guia: front-end (React no Netlify) + back-end (Supabase). Mostre o `App.jsx` rapidinho ("o mapa do site"). |
-| 1:00–3:00 | **Tela 1: Entrada do aluno.** Formulário, estado, filtro de apelido, `sb.rpc`. |
-| 3:00–5:00 | **Tela 2: Painel.** Botão "Criar sala", `insert` no banco, RLS. |
-| 5:00–8:00 | **Tela 3: Batalha.** As alternativas com `map`, a função de regras e a correção no servidor (anticola). |
-| 8:00–9:30 | **Tela 4: Lousa.** `useEffect` + `setInterval` atualizando a cada 2 segundos. |
+| 0:00–0:30 | Parte 1 deste guia: front-end (React no Netlify) + back-end (Supabase) |
+| 0:30–1:30 | **0. Rotas e login:** o mapa do site e o "porteiro" das telas do Mestre |
+| 1:30–2:30 | **1. Entrada do aluno:** formulário, estado, filtro de apelido, `sb.rpc` |
+| 2:30–3:30 | **2. Painel:** `insert` da sala no banco + RLS |
+| 3:30–5:30 | **3. Batalha:** alternativas com `map`, a função de regras e a correção no servidor (anticola) |
+| 5:30–6:30 | **4. Lousa:** `useEffect` + `setInterval` a cada 2 segundos |
+| 6:30–7:30 | **5. Personagem:** abas, `localStorage` e desenho em SVG |
+| 7:30–8:30 | **6. Sala ao vivo:** agrupar as respostas e achar o erro mais comum |
+| 8:30–9:30 | **7. Colar questões:** expressão regular, prévia e salvar tudo de uma vez |
 | 9:30–10:00 | Fechamento: "React organiza as telas, o Supabase guarda e protege os dados." |
 
-Se sobrar tempo ou o professor perguntar, a reserva é a **sala ao vivo** (`src/pages/Relatorio.jsx`): o Mestre vê, durante a aula, a questão que a turma mais errou.
+**Se o tempo apertar,** encurte as partes 5, 6 e 7: mostre o arquivo e diga só a primeira frase do bloco "O QUE FALAR". As partes 1, 2, 3 e 4 são as mais importantes.
 
 ---
 
@@ -218,8 +226,8 @@ Se sobrar tempo ou o professor perguntar, a reserva é a **sala ao vivo** (`src/
 **Dia 2, estudar as telas (cerca de 1h30):**
 1. Abra o arquivo `1-entrada-do-aluno.jsx` e leia os comentários.
 2. Abra o arquivo real (`src/components/FormAprendiz.jsx`) e ache as mesmas linhas.
-3. Faça o mesmo com as telas 2, 3 e 4.
-4. Para cada tela, tente explicar em voz alta em 2 minutos, sem ler.
+3. Faça o mesmo com as outras telas (0 a 7).
+4. Para cada tela, tente explicar em voz alta em 1 minuto, sem ler (a batalha em 2).
 
 **Dia 3, ensaio (cerca de 1 hora):**
 1. Ensaie com cronômetro: tem que caber em 10 minutos.
