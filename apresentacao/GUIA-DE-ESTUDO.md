@@ -221,7 +221,7 @@ sb.auth.signInWithPassword({...})        // fazer login
 
 **Dia 1, entender o básico (cerca de 1 hora):**
 1. Leia as partes 1 a 4 deste guia.
-2. Abra o site e use cada uma das 4 telas, para ligar o código ao que aparece na tela.
+2. Abra o site e use cada uma das telas da apresentação, para ligar o código ao que aparece na tela.
 
 **Dia 2, estudar as telas (cerca de 1h30):**
 1. Abra o arquivo `1-entrada-do-aluno.jsx` e leia os comentários.
