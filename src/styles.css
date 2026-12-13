@@ -265,3 +265,14 @@ html { background: #110c27; }
 /* Campos são sempre cor de papel: a letra fica escura em qualquer tema e contexto. */
 input, select, textarea { color: #2b1d05; }
 input::placeholder, textarea::placeholder { color: #8a7a60; opacity: 1; }
+
+/* Acabamento final */
+.btn { transition: transform .08s, filter .15s, box-shadow .15s; }
+.btn:not(:disabled):hover { filter: brightness(1.07); transform: translateY(-1px); }
+.btn.outline:not(:disabled):hover { background: var(--tint); }
+.chip:hover { background: var(--tint); }
+.card, .resumo-vivo > div { animation: surgir .4s ease-out both; }
+@keyframes surgir { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+/* Fundo "fixo" funciona mal em alguns celulares (iPhone): lá ele rola junto. */
+@media (max-width: 760px) { body, .masmorra { background-attachment: scroll; } }
+@media (prefers-reduced-motion: reduce) { .card, .resumo-vivo > div { animation: none; } .btn:not(:disabled):hover { transform: none; } }

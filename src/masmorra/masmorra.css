@@ -559,3 +559,39 @@ a.botao-ouro { text-align: center; text-decoration: none; }
 .duelo-lousa { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: center; text-align: left; }
 .duelo-lousa .mestre-fala-heroi { font-size: 130px; }
 @media (max-width: 760px) { .duelo-lousa { grid-template-columns: 1fr; text-align: center; } }
+
+/* ---------- Acabamento final ---------- */
+/* Tema claro: ícones com cores mais fortes (os claros somem no fundo branco). */
+:root[data-tema="claro"] .masmorra .ic-escudo { color: #2f6fd1; }
+:root[data-tema="claro"] .masmorra .ic-cristal { color: #7a4ad6; }
+:root[data-tema="claro"] .masmorra .ic-arco { color: #a8652a; }
+:root[data-tema="claro"] .masmorra .ic-espadas, :root[data-tema="claro"] .masmorra .ic-espada { color: #6b4a12; }
+:root[data-tema="claro"] .masmorra .ic-pocao { color: #2c8fb0; }
+
+/* Celular: o desfile da tela inicial numa linha só. */
+@media (max-width: 480px) {
+  .desfile { gap: 2px; flex-wrap: nowrap; justify-content: space-between; }
+  .desfile .monstro-svg { width: 46px; height: 46px; }
+}
+
+/* Entrada suave dos pergaminhos e cartões. */
+@keyframes surgir { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.pergaminho.rolo, .mestre-fala, .vitrine-heroi { animation: surgir .45s ease-out both; }
+.inicio-acesso .pergaminho.rolo:nth-child(2) { animation-delay: .08s; }
+
+/* Botões dourados: brilho ao passar o mouse e "afundam" ao clicar. */
+.botao-ouro { position: relative; overflow: hidden; transition: transform .1s, box-shadow .1s, filter .15s; text-decoration: none; text-align: center; }
+.botao-ouro::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; transform: skewX(-20deg);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .55), transparent); transition: left .55s ease;
+}
+.botao-ouro:hover::after { left: 120%; }
+.botao-ouro:hover { filter: brightness(1.05); }
+.chip-heroi:hover, .carta-classe:hover { border-color: var(--ouro); }
+.amostra { transition: transform .12s, box-shadow .12s; }
+.amostra:hover { transform: scale(1.08); }
+
+@media (prefers-reduced-motion: reduce) {
+  .pergaminho.rolo, .mestre-fala, .vitrine-heroi, .mestre-fala-heroi, .heroi-svg .heroi-pet { animation: none; }
+  .botao-ouro::after { display: none; }
+}
