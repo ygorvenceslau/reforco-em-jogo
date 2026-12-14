@@ -4,7 +4,6 @@ import { Link, useSearchParams } from "react-router-dom";
 import FormAprendiz from "../components/FormAprendiz.jsx";
 import "../masmorra/masmorra.css";
 import Icone from "../components/Icone.jsx";
-import Pergaminho from "../components/Pergaminho.jsx";
 
 export default function AprendizEntrar() {
   const [params] = useSearchParams();
@@ -15,9 +14,9 @@ export default function AprendizEntrar() {
         <div className="icone-enorme centro" aria-hidden="true"><Icone nome="castelo" /></div>
         <h1 className="titulo-masmorra centro">Entre na masmorra</h1>
         <p className="texto-claro centro">Digite o código que o Mestre mostrou e o seu primeiro nome ou apelido.</p>
-        <Pergaminho>
+        <div className="painel-form">
           <FormAprendiz codigoInicial={params.get("codigo") || ""} botao={<><Icone nome="espadas" /> Entrar na masmorra</>} />
-        </Pergaminho>
+        </div>
         <p className="texto-claro centro mini-claro">
           Sem e-mail e sem senha. Seu nome aparece só para o Mestre.{" "}
           <Link className="link-claro" to="/privacidade">Saiba mais</Link>

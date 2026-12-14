@@ -5,7 +5,6 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { sb } from "../lib/supabase.js";
 import { problemaNaSenha, REGRA_SENHA } from "../lib/util.js";
-import Pergaminho from "../components/Pergaminho.jsx";
 import Icone from "../components/Icone.jsx";
 
 const limpo = (t) => (t || "").trim().replace(/\s+/g, " ");
@@ -68,7 +67,7 @@ export default function Perfil({ sessao }) {
       <h1>Meus dados</h1>
       <p className="muted">E-mail da conta: <b>{usuario.email}</b></p>
 
-      <Pergaminho>
+      <div className="painel-form">
         <form onSubmit={salvarDados}>
           <h2><Icone nome="mestre" /> Perfil</h2>
           <label htmlFor="p-nome">Seu nome (é o que a turma vê)</label>
@@ -80,9 +79,9 @@ export default function Perfil({ sessao }) {
           <Mensagem m={msgDados} />
           <button className="btn" type="submit" disabled={salvandoDados || !carregado}>{salvandoDados ? "Salvando..." : "Salvar dados"}</button>
         </form>
-      </Pergaminho>
+      </div>
 
-      <Pergaminho>
+      <div className="painel-form">
         <form onSubmit={trocarSenha}>
           <h2><Icone nome="escudo" /> Trocar a senha</h2>
           <label htmlFor="p-senha">Senha nova</label>
@@ -95,7 +94,7 @@ export default function Perfil({ sessao }) {
           <Mensagem m={msgSenha} />
           <button className="btn" type="submit" disabled={salvandoSenha}>{salvandoSenha ? "Trocando..." : "Trocar senha"}</button>
         </form>
-      </Pergaminho>
+      </div>
 
       <p className="muted dica">
         Seu personagem de Mestre fica no <Link to="/mestre">painel</Link>. Para apagar uma disciplina ou um assunto que você criou,
