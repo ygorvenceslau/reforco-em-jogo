@@ -10,7 +10,7 @@
 
 | # | Tela | Abrir | Palavras-chave | Frase |
 |---|---|---|---|---|
-| 1 | Tela inicial | `Inicio.jsx` + `masmorra.css` (303) | **Grid**, **media query** | "Duas colunas no computador, uma no celular: é o design responsivo." |
+| 1 | Tela inicial | `Inicio.jsx` + `masmorra.css` (303 e 600) | **Grid**, **media query**, hierarquia | "Duas colunas no computador, uma no celular: é o design responsivo. O nome em destaque e o slogan como subtítulo." |
 | 2 | Tema claro/escuro | `BotaoTema.jsx` + `styles.css` (5 e 36) | **Variáveis CSS**, localStorage | "O botão troca um atributo, e as variáveis mudam todas as cores." |
 | 3 | Entrada do aluno | `FormAprendiz.jsx` (18) | **useState**, validação | "O estado guarda o que o aluno digita, e o JavaScript valida antes de enviar." |
 | 4 | Rotas e login | `App.jsx` (69) | **React Router**, SPA | "Cada endereço mostra uma tela, sem recarregar a página." |
