@@ -101,7 +101,7 @@ function entrar(e) {
 ---
 
 ## 4. Login do Mestre e navegação
-**Arquivos:** `src/App.jsx` (linha 68) e `src/components/RequireMestre.jsx`
+**Arquivos:** `src/App.jsx` (linha 69) e `src/components/RequireMestre.jsx`
 
 **Estrutura (JSX):** as **rotas**, o mapa do site:
 ```jsx
@@ -120,7 +120,7 @@ if (!estado.sessao) return <Navigate to="/mestre/entrar" />;   // sem login: vai
 ---
 
 ## 5. Painel do Mestre: chips para escolher
-**Arquivos:** `src/components/Chips.jsx` e `src/pages/Painel.jsx` (linha 169)
+**Arquivos:** `src/components/Chips.jsx` e `src/pages/Painel.jsx` (linha 172)
 
 **Estrutura (JSX):** **uma lista vira botões** com `.map`:
 ```jsx

@@ -76,13 +76,13 @@ export default function Inicio() {
         </section>
 
         <section className="inicio-acesso">
-          <Pergaminho>
+          <div className="painel-form">
             <h2><Icone nome="aprendiz" /> Sou Aprendiz</h2>
             <p className="mini">Tenho um código e quero jogar. Não precisa de e-mail nem senha.</p>
             <FormAprendiz botao="Entrar na masmorra" />
-          </Pergaminho>
+          </div>
 
-          <Pergaminho>
+          <div className="painel-form">
             <h2><Icone nome="mestre" /> Sou Mestre</h2>
             {mestre ? (
               <>
@@ -96,7 +96,7 @@ export default function Inicio() {
                 <Link className="btn outline" style={{ marginTop: 10 }} to="/mestre/cadastro">Criar conta de Mestre</Link>
               </>
             )}
-          </Pergaminho>
+          </div>
         </section>
 
         <section className="inicio-passos">
