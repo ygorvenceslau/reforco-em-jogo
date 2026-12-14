@@ -595,3 +595,17 @@ a.botao-ouro { text-align: center; text-decoration: none; }
   .pergaminho.rolo, .mestre-fala, .vitrine-heroi, .mestre-fala-heroi, .heroi-svg .heroi-pet { animation: none; }
   .botao-ouro::after { display: none; }
 }
+
+/* Tela inicial: o nome do projeto como marca (maior que o slogan "Aprenda jogando") */
+.marca-inicio {
+  margin: 0 56px 0 0; font-family: Cinzel, Georgia, serif; font-weight: 900; font-size: 46px; line-height: 1.05; letter-spacing: .5px;
+  background: var(--titulo); -webkit-background-clip: text; background-clip: text; color: transparent; filter: var(--titulo-sombra);
+}
+.inicio .titulo-inicio { font-size: 30px; letter-spacing: 1px; margin-top: -4px; }
+@media (max-width: 520px) {
+  .marca-inicio { font-size: 34px; }
+  .inicio .titulo-inicio { font-size: 24px; }
+}
+/* O slogan vira subtítulo: sem o dourado, para não disputar com o nome. */
+.inicio .titulo-inicio { background: none; color: var(--m-texto-suave); filter: none; text-shadow: 0 2px 6px rgba(0, 0, 0, .25); }
+:root[data-tema="claro"] .inicio .titulo-inicio { text-shadow: none; }

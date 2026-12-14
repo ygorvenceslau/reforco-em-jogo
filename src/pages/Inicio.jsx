@@ -52,7 +52,7 @@ export default function Inicio() {
     <div className="masmorra inicio">
       <div className="inicio-grade">
         <section className="inicio-hero">
-          <p className="marca-masmorra">Quizzes &amp; Masmorras</p>
+          <p className="marca-inicio">Quizzes &amp; Masmorras</p>
           <h1 className="titulo-inicio">Aprenda jogando</h1>
           <Pergaminho className="intro-rolo">
             <p className="subtitulo-inicio">
