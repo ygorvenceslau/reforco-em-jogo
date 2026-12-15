@@ -1,10 +1,10 @@
-// Criação de personagem, em abas: Classe, Rosto, Cabelo, Roupa e Bichinho.
+// Criação de personagem, em abas: Classe, Rosto, Cabelo, Roupa, Acessórios e Bichinho.
 // O aprendiz escolhe uma das classes do jogo; o Mestre (modo="mestre") também pode ser Sábio(a).
 // O personagem do aprendiz fica guardado no próprio aparelho (localStorage); nada vai para o banco.
 // O do Mestre é salvo no banco pelo painel (Painel.jsx), para aparecer para a turma.
 import { useState } from "react";
 import Heroi, {
-  PELES, CORES_CABELO, CORES_OLHOS, CORES_ROUPA, CORES_DETALHE, CABELOS, OLHOS, BOCAS, BARBAS, OCULOS, ORELHAS, PETS,
+  PELES, CORES_CABELO, CORES_OLHOS, CORES_ROUPA, CORES_DETALHE, CABELOS, OLHOS, BOCAS, BARBAS, OCULOS, ORELHAS, PETS, ACESSORIOS,
   normalizarPersonagem,
 } from "./Heroi.jsx";
 import { CLASSES } from "./dados.js";
@@ -96,6 +96,7 @@ const ABAS = [
   { id: "rosto", nome: "Rosto" },
   { id: "cabelo", nome: "Cabelo" },
   { id: "roupa", nome: "Roupa" },
+  { id: "acessorios", nome: "Acessórios" },
   { id: "bichinho", nome: "Bichinho" },
 ];
 
@@ -170,12 +171,24 @@ export default function CriarPersonagem({ personagem, onMudar, nome, modo = "apr
           {aba === "roupa" && (
             <>
               <Cores rotulo="Cor da roupa" cores={CORES_ROUPA} valor={p.roupa} onEscolher={mudar("roupa")} />
-              <Cores rotulo="Cor dos detalhes" cores={CORES_DETALHE} valor={p.detalhe} onEscolher={mudar("detalhe")} />
-              <Opcoes rotulo="Óculos" opcoes={OCULOS} valor={p.oculos} onEscolher={mudar("oculos")} />
+              <Cores rotulo="Cor dos detalhes (e da capa)" cores={CORES_DETALHE} valor={p.detalhe} onEscolher={mudar("detalhe")} />
+              <fieldset className="escolha-opcoes">
+                <legend>Extras</legend>
+                <SimNao rotulo="Usar capa" valor={p.capa} onEscolher={mudar("capa")} />
+              </fieldset>
+            </>
+          )}
+
+          {aba === "acessorios" && (
+            <>
               <fieldset className="escolha-opcoes">
                 <legend>Na cabeça</legend>
                 <SimNao rotulo={NOME_CHAPEU[p.classe]} valor={p.chapeu} onEscolher={mudar("chapeu")} />
               </fieldset>
+              {p.chapeu
+                ? <p className="dica-heroi">Desligue o chapéu para usar coroa, laço, flor ou faixa.</p>
+                : <Opcoes rotulo="Enfeite" opcoes={ACESSORIOS} valor={p.acessorio} onEscolher={mudar("acessorio")} />}
+              <Opcoes rotulo="Óculos" opcoes={OCULOS} valor={p.oculos} onEscolher={mudar("oculos")} />
             </>
           )}
 
