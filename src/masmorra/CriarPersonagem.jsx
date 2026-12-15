@@ -19,7 +19,7 @@ const VISUAIS_MESTRE = [
   { id: "mago", nome: "Mago(a)", icone: "cristal", descricao: "Chapéu pontudo e cajado de cristal." },
   { id: "guerreiro", nome: "Guerreiro(a)", icone: "escudo", descricao: "Elmo, escudo e espada." },
   { id: "arqueiro", nome: "Arqueiro(a)", icone: "arco", descricao: "Capuz, arco e aljava." },
-  { id: "curandeiro", nome: "Curandeiro(a)", icone: "pocao", descricao: "Coroa de folhas, poção e cajado de coração." },
+  { id: "curandeiro", nome: "Curandeiro(a)", icone: "pocao", descricao: "Capuz claro, avental, poção e cajado de coração." },
 ];
 
 export function lerPersonagem(chave = "personagem") {
@@ -102,7 +102,7 @@ const ABAS = [
   { id: "bichinho", nome: "Bichinho" },
 ];
 
-const NOME_CHAPEU = { guerreiro: "Usar elmo", arqueiro: "Usar capuz", mago: "Usar chapéu", sabio: "Usar chapéu", curandeiro: "Usar coroa de folhas" };
+const NOME_CHAPEU = { guerreiro: "Usar elmo", arqueiro: "Usar capuz", mago: "Usar chapéu", sabio: "Usar chapéu", curandeiro: "Usar capuz" };
 
 export default function CriarPersonagem({ personagem, onMudar, nome, modo = "aprendiz", className = "" }) {
   const [aba, setAba] = useState("classe");

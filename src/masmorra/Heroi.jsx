@@ -586,16 +586,14 @@ const EQUIPAMENTO = {
       </g>
     ),
   },
-  // Curandeiro(a): coroa de folhas, poção de cura numa mão e cajado com coração na outra.
+  // Curandeiro(a): capuz claro com coração, avental de curandeiro, poção de cura numa mão e cajado com coração na outra.
   curandeiro: {
-    cabeca: () => (
-      <g stroke={L} strokeWidth="1.6" strokeLinejoin="round">
-        <path d="M36 38 Q60 24 84 38" fill="none" stroke="#3f8f4f" strokeWidth="3.5" strokeLinecap="round" />
-        {[[40, 34, -40], [48, 29, -25], [56, 27, -8], [64, 27, 8], [72, 29, 25], [80, 34, 40]].map(([x, y, a]) => (
-          <ellipse key={x} cx={x} cy={y} rx="2.8" ry="5" fill="#5cc25c" transform={`rotate(${a} ${x} ${y})`} />
-        ))}
-        <circle cx="60" cy="27" r="2.6" fill="#ff8fc0" />
-      </g>
+    cabeca: (p) => (
+      <>
+        <path d="M31 52 C27 17 93 17 89 52 C87 40 80 30 60 30 C40 30 33 40 31 52 Z" fill="#f6efe0" {...contorno} />
+        <path d="M34.5 48 C37 37 46 31.5 60 31.5 C74 31.5 83 37 85.5 48" fill="none" stroke={p.detalhe} strokeWidth="3" strokeLinecap="round" />
+        <path d="M60 28 C53.5 24 55 17.5 60 21 C65 17.5 66.5 24 60 28 Z" fill="#ff6b8a" stroke={L} strokeWidth="1.8" strokeLinejoin="round" />
+      </>
     ),
     maoEsquerda: () => (
       <g>
@@ -707,6 +705,12 @@ export default function Heroi({ personagem = PERSONAGEM_PADRAO, tamanho = "1.45e
         <>
           <path d={CORPO} fill={`url(#${id}-roupa)`} {...contorno} />
           <Estampa estilo={h.estampa} corpo={CORPO} id={id} detalhe={h.detalhe} roupa={h.roupa} />
+          {h.classe === "curandeiro" && (
+            <>
+              <path d="M52.5 71 L67.5 71 L68 102 L52 102 Z" fill="#f6efe0" stroke={L} strokeWidth="2" strokeLinejoin="round" />
+              <path d="M60 85 C55 81.5 56 77 60 79.6 C64 77 65 81.5 60 85 Z" fill="#ff6b8a" stroke={L} strokeWidth="1.2" />
+            </>
+          )}
           <rect x="42" y="90" width="36" height="6" fill={p.roupaEscura} stroke={L} strokeWidth="2" />
           <rect x="56.5" y="89" width="7" height="8" rx="1.5" fill={h.detalhe} stroke={L} strokeWidth="2" />
           {h.classe === "mago" && <path d="M60 72 L60 89" stroke={h.detalhe} strokeWidth="3" strokeLinecap="round" />}
