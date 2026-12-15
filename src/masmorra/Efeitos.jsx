@@ -1,5 +1,5 @@
 // Efeitos visuais dos golpes (só CSS, sem imagens).
-// Cada classe ataca de um jeito: guerreiro corta, mago lança magia, arqueiro atira uma flecha.
+// Cada classe ataca de um jeito: guerreiro corta, mago lança magia, arqueiro atira uma flecha, curandeiro solta corações.
 // Quando o aprendiz erra, aparecem as garras do monstro. Estilo cartoon, sem sangue.
 
 import Icone from "../components/Icone.jsx";
@@ -12,6 +12,17 @@ export function EfeitoAtaque({ classe, critico }) {
         <span className="anel segundo" />
         {[0, 1, 2, 3, 4, 5].map((i) => (
           <span key={i} className="faisca" style={{ "--ang": i * 60 + "deg" }}>✦</span>
+        ))}
+      </div>
+    );
+  }
+  if (classe === "curandeiro") {
+    return (
+      <div className={"fx fx-magia fx-cura" + (critico ? " critico" : "")} aria-hidden="true">
+        <span className="anel" />
+        <span className="anel segundo" />
+        {[0, 1, 2, 3, 4, 5].map((i) => (
+          <span key={i} className="faisca" style={{ "--ang": i * 60 + "deg" }}>♥</span>
         ))}
       </div>
     );

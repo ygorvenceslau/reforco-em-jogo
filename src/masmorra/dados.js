@@ -30,6 +30,15 @@ export const CLASSES = [
     criticoACada: 2,
     pocoes: { cura: 1, visao: 1, escudo: 0 },
   },
+  {
+    id: "curandeiro",
+    nome: "Curandeiro(a)",
+    icone: "pocao",
+    descricao: "Começa com duas Poções de Cura.",
+    vida: 4,
+    criticoACada: 3,
+    pocoes: { cura: 2, visao: 1, escudo: 0 },
+  },
 ];
 
 // As 3 ondas da masmorra: vida do monstro e cenário de cada uma. A última é o chefão.
