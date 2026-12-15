@@ -10,32 +10,34 @@ import { L, tom, contorno, Membro, Balanca, Brilho, Bochechas } from "./Monstro.
 // ---------- Opções ----------
 export const PELES = [
   "#ffe7d1", "#ffd9b8", "#f5c9a0", "#e9b48a", "#d39a6a", "#b47a4b", "#8d5a34", "#5c3a21",
-  "#a8e6a1", "#9fd0ff", "#c9b2ff", "#b9bcc8", // fantasia: verde, azul, lilás e pedra
+  "#a8e6a1", "#9fd0ff", "#c9b2ff", "#b9bcc8", "#ffb3c7", "#ffd27a", // fantasia: verde, azul, lilás, pedra, rosa e dourado
 ];
 export const CORES_CABELO = [
   "#1f140d", "#3b2416", "#6b4226", "#a0683a", "#c58a3e", "#f0d06a",
   "#c2402e", "#e9e4f0", "#9aa0aa", "#4a7cff", "#ff6fb0", "#3fbf7f",
+  "#8a5cff", "#2bb5b5", "#ff8a3d", "#1f2a44",
 ];
-export const CORES_OLHOS = ["#3b2a1a", "#6b4226", "#2f6fd1", "#2e9a5c", "#8a5cff", "#b07d12"];
+export const CORES_OLHOS = ["#3b2a1a", "#6b4226", "#2f6fd1", "#2e9a5c", "#8a5cff", "#b07d12", "#7a8696", "#c0392b", "#2bb5b5", "#e05fa8"];
 export const CORES_ROUPA = [
   "#3f7fd9", "#d9483f", "#3aa860", "#8a5cff", "#e0a020", "#2bb5b5",
   "#e05fa8", "#5d6470", "#1f2a44", "#f2f0e6", "#7a3b1f", "#ff8a3d",
 ];
-export const CORES_DETALHE = ["#e9b949", "#cfd6e0", "#b5653a", "#2b2340", "#ff6fb0", "#7be0a0"];
+export const CORES_DETALHE = ["#e9b949", "#cfd6e0", "#b5653a", "#2b2340", "#ff6fb0", "#7be0a0", "#d9483f", "#3f7fd9", "#8a5cff", "#f2f0e6"];
 
 export const CABELOS = [
   { id: "curto", nome: "Curto" }, { id: "longo", nome: "Longo" }, { id: "cacheado", nome: "Cacheado" },
   { id: "afro", nome: "Black power" }, { id: "coque", nome: "Coque" }, { id: "rabo", nome: "Rabo de cavalo" },
   { id: "trancas", nome: "Tranças" }, { id: "chanel", nome: "Chanel" }, { id: "lateral", nome: "Franja de lado" },
   { id: "espetado", nome: "Espetado" }, { id: "moicano", nome: "Moicano" }, { id: "raspado", nome: "Raspado" },
+  { id: "ondulado", nome: "Ondulado" }, { id: "chiquinhas", nome: "Maria-chiquinha" }, { id: "careca", nome: "Careca" },
 ];
 export const OLHOS = [
   { id: "redondos", nome: "Redondos" }, { id: "grandes", nome: "Brilhantes" }, { id: "felizes", nome: "Felizes" },
-  { id: "cilios", nome: "Com cílios" }, { id: "determinados", nome: "Determinados" },
+  { id: "cilios", nome: "Com cílios" }, { id: "determinados", nome: "Determinados" }, { id: "piscando", nome: "Piscando" },
 ];
 export const BOCAS = [
   { id: "sorriso", nome: "Sorriso" }, { id: "sorrisao", nome: "Sorrisão" }, { id: "timido", nome: "Tímido" },
-  { id: "lingua", nome: "Língua de fora" }, { id: "surpreso", nome: "Surpreso" },
+  { id: "lingua", nome: "Língua de fora" }, { id: "surpreso", nome: "Surpreso" }, { id: "serio", nome: "Sério" },
 ];
 export const BARBAS = [
   { id: "nenhuma", nome: "Sem barba" }, { id: "bigode", nome: "Bigode" }, { id: "cavanhaque", nome: "Cavanhaque" },
@@ -43,13 +45,17 @@ export const BARBAS = [
 ];
 export const OCULOS = [
   { id: "nenhum", nome: "Sem óculos" }, { id: "redondos", nome: "Redondos" }, { id: "quadrados", nome: "Quadrados" },
-  { id: "tapa", nome: "Tapa-olho" },
+  { id: "tapa", nome: "Tapa-olho" }, { id: "escuros", nome: "Escuros" }, { id: "coracao", nome: "Coração" },
+];
+export const ACESSORIOS = [
+  { id: "nenhum", nome: "Nenhum" }, { id: "coroa", nome: "Coroa" }, { id: "laco", nome: "Laço" },
+  { id: "flor", nome: "Flor" }, { id: "faixa", nome: "Faixa na testa" },
 ];
 export const ORELHAS = [{ id: "humana", nome: "Humanas" }, { id: "elfica", nome: "De elfo" }];
 export const PETS = [
   { id: "nenhum", nome: "Nenhum" }, { id: "gato", nome: "Gato" }, { id: "cachorro", nome: "Cachorro" },
   { id: "raposa", nome: "Raposa" }, { id: "coruja", nome: "Coruja" }, { id: "dragao", nome: "Dragãozinho" },
-  { id: "slime", nome: "Geleca" },
+  { id: "slime", nome: "Geleca" }, { id: "coelho", nome: "Coelho" }, { id: "sapo", nome: "Sapo" },
 ];
 // Visuais de classe: os três do jogo e o Sábio, que é o visual do Mestre.
 export const VISUAIS = ["guerreiro", "mago", "arqueiro", "sabio"];
@@ -57,7 +63,7 @@ export const VISUAIS = ["guerreiro", "mago", "arqueiro", "sabio"];
 export const PERSONAGEM_PADRAO = {
   classe: "guerreiro", pele: PELES[2], olhos: "redondos", corOlhos: CORES_OLHOS[0], boca: "sorriso",
   cabelo: "curto", corCabelo: CORES_CABELO[2], roupa: CORES_ROUPA[0], detalhe: CORES_DETALHE[0],
-  chapeu: true, sardas: false, bochechas: true, orelhas: "humana", barba: "nenhuma", oculos: "nenhum", pet: "nenhum",
+  chapeu: true, sardas: false, bochechas: true, orelhas: "humana", barba: "nenhuma", oculos: "nenhum", pet: "nenhum", acessorio: "nenhum", capa: false,
 };
 
 const ids = (lista) => lista.map((x) => x.id);
@@ -74,6 +80,7 @@ export function normalizarPersonagem(entrada) {
     boca: de("boca", ids(BOCAS)), cabelo: de("cabelo", ids(CABELOS)), corCabelo: cor("corCabelo"), roupa: cor("roupa"),
     detalhe: cor("detalhe"), chapeu: sim("chapeu"), sardas: sim("sardas"), bochechas: sim("bochechas"),
     orelhas: de("orelhas", ids(ORELHAS)), barba: de("barba", ids(BARBAS)), oculos: de("oculos", ids(OCULOS)), pet: de("pet", ids(PETS)),
+    acessorio: de("acessorio", ids(ACESSORIOS)), capa: sim("capa"),
   };
 }
 
@@ -84,6 +91,15 @@ function CabeloAtras({ estilo, cor }) {
     case "longo": return <path d="M35 44 C31 70 37 84 44 86 L76 86 C83 84 89 70 85 44 Z" {...c} />;
     case "chanel": return <path d="M33 46 C31 60 34 70 40 72 L80 72 C86 70 89 60 87 46 Z" {...c} />;
     case "afro": return <circle cx="60" cy="40" r="33" {...c} />;
+    case "ondulado": return <path d="M35 44 C30 58 37 68 32 80 C38 86 44 82 48 88 L72 88 C76 82 82 86 88 80 C83 68 90 58 85 44 Z" {...c} />;
+    case "chiquinhas":
+      return (
+        <>
+          <circle cx="31" cy="36" r="10" {...c} /><circle cx="89" cy="36" r="10" {...c} />
+          <circle cx="38" cy="38" r="3.5" fill="#ff6fb0" stroke={L} strokeWidth="2" />
+          <circle cx="82" cy="38" r="3.5" fill="#ff6fb0" stroke={L} strokeWidth="2" />
+        </>
+      );
     case "coque": return <circle cx="60" cy="19" r="10" {...c} />;
     case "rabo":
       return (
@@ -121,6 +137,7 @@ const FRANJAS = {
   chanel: "M36 45 C35 24 85 24 84 45 C84 41 80 38 74 38 L46 38 C40 38 36 41 36 45 Z",
 };
 function CabeloFrente({ estilo, cor }) {
+  if (estilo === "careca") return null;
   if (estilo === "raspado") return <path d="M38 40 C40 26 80 26 82 40 C74 32 46 32 38 40 Z" fill={cor} opacity=".55" />;
   if (estilo === "moicano") {
     return (
@@ -138,6 +155,17 @@ function CabeloFrente({ estilo, cor }) {
 function Olhos({ estilo, cor, corCabelo }) {
   if (estilo === "felizes") {
     return <path d="M46.5 51 Q51 45.5 55.5 51 M64.5 51 Q69 45.5 73.5 51" fill="none" stroke={L} strokeWidth="2.8" strokeLinecap="round" />;
+  }
+  if (estilo === "piscando") {
+    return (
+      <>
+        <g className="mo-olho">
+          <ellipse cx="51" cy="50" rx="3.4" ry="4.4" fill={tom(cor, -0.35)} />
+          <circle cx="50" cy="48.6" r="1.3" fill="#fff" />
+        </g>
+        <path d="M64.5 50.5 Q69 54 73.5 50.5" fill="none" stroke={L} strokeWidth="2.8" strokeLinecap="round" />
+      </>
+    );
   }
   if (estilo === "grandes") {
     return (
@@ -181,6 +209,7 @@ function Boca({ estilo }) {
         </>
       );
     case "timido": return <path d="M57 60.5 Q60 62.5 63 60.5" fill="none" stroke={L} strokeWidth="2.4" strokeLinecap="round" />;
+    case "serio": return <path d="M55.5 60.5 L64.5 60.5" fill="none" stroke={L} strokeWidth="2.6" strokeLinecap="round" />;
     case "surpreso": return <ellipse cx="60" cy="60.5" rx="2.6" ry="3.2" fill="#5a1d3a" stroke={L} strokeWidth="2" />;
     case "lingua":
       return (
@@ -225,6 +254,24 @@ function Oculos({ estilo }) {
       </g>
     );
   }
+  if (estilo === "escuros") {
+    return (
+      <g stroke={L} strokeWidth="2.2">
+        <rect x="43.5" y="45" width="15" height="10" rx="4" fill="#1f1a33" /><rect x="61.5" y="45" width="15" height="10" rx="4" fill="#1f1a33" />
+        <path d="M58.5 49 L61.5 49 M43.5 47 L37 45 M76.5 47 L83 45" fill="none" />
+        <path d="M46 48 l4 0 M64 48 l4 0" stroke="#fff" strokeWidth="1.4" strokeLinecap="round" opacity=".7" />
+      </g>
+    );
+  }
+  if (estilo === "coracao") {
+    const coracao = (x, y) => `M${x} ${y + 6} C${x - 9} ${y} ${x - 5} ${y - 7} ${x} ${y - 3} C${x + 5} ${y - 7} ${x + 9} ${y} ${x} ${y + 6} Z`;
+    return (
+      <g fill="rgba(255,111,176,.55)" stroke={L} strokeWidth="2">
+        <path d={coracao(51, 50)} /><path d={coracao(69, 50)} />
+        <path d="M57 48.5 Q60 47 63 48.5" fill="none" />
+      </g>
+    );
+  }
   if (estilo === "tapa") {
     return (
       <>
@@ -234,6 +281,44 @@ function Oculos({ estilo }) {
     );
   }
   return null;
+}
+
+// ---------- Acessórios na cabeça (aparecem quando o chapéu/elmo está desligado) ----------
+function Acessorio({ estilo, detalhe }) {
+  switch (estilo) {
+    case "coroa":
+      return (
+        <>
+          <path d="M46 30 L44 16 L52 23 L60 12 L68 23 L76 16 L74 30 Z" fill="#ffd23f" {...contorno} strokeWidth="2.4" />
+          <circle cx="60" cy="25" r="2.4" fill="#e05f5f" stroke={L} strokeWidth="1.2" />
+          <circle cx="51" cy="26.5" r="1.6" fill="#4a7cff" /><circle cx="69" cy="26.5" r="1.6" fill="#3aa860" />
+        </>
+      );
+    case "laco":
+      return (
+        <g fill={detalhe} stroke={L} strokeWidth="2" strokeLinejoin="round">
+          <path d="M74 28 L64 21 L65 35 Z" /><path d="M74 28 L84 21 L83 35 Z" />
+          <circle cx="74" cy="28" r="3.2" />
+        </g>
+      );
+    case "flor":
+      return (
+        <g stroke={L} strokeWidth="1.5">
+          {[[0, -5], [4.8, -1.5], [3, 4], [-3, 4], [-4.8, -1.5]].map(([dx, dy]) => (
+            <circle key={dx + "-" + dy} cx={41 + dx} cy={33 + dy} r="3.6" fill="#ff8fc0" />
+          ))}
+          <circle cx="41" cy="33" r="2.6" fill="#ffd23f" />
+        </g>
+      );
+    case "faixa":
+      return (
+        <g fill={detalhe} stroke={L} strokeWidth="2" strokeLinejoin="round">
+          <path d="M84 40 L94 36 L92 44 Z M84 41 L93 47 L88 49 Z" />
+          <path d="M36.5 39 Q60 29 83.5 39 L84 44 Q60 34 36 44 Z" />
+        </g>
+      );
+    default: return null;
+  }
 }
 
 function Orelhas({ estilo, pele }) {
@@ -323,6 +408,30 @@ const PETS_DESENHO = {
     </>
   ),
 };
+
+PETS_DESENHO.coelho = (
+  <>
+    <ellipse cx="6.5" cy="2.5" rx="2" ry="5.5" fill="#f4f1f8" {...contorno} strokeWidth="1.6" />
+    <ellipse cx="11.5" cy="2.5" rx="2" ry="5.5" fill="#f4f1f8" {...contorno} strokeWidth="1.6" />
+    <ellipse cx="6.5" cy="3" rx=".8" ry="3.4" fill="#ffb3c7" /><ellipse cx="11.5" cy="3" rx=".8" ry="3.4" fill="#ffb3c7" />
+    <circle cx="22" cy="18" r="2.8" fill="#fff" {...contorno} strokeWidth="1.6" />
+    <ellipse cx="15" cy="19" rx="8" ry="6" fill="#f4f1f8" {...contorno} strokeWidth="2" />
+    <circle cx="9" cy="12" r="6.2" fill="#f4f1f8" {...contorno} strokeWidth="2" />
+    <circle cx="6.8" cy="11.3" r="1.1" fill={L} /><circle cx="11.2" cy="11.3" r="1.1" fill={L} />
+    <path d="M8.2 13.6 L9.8 13.6 L9 14.6 Z" fill="#ff8fb0" />
+  </>
+);
+PETS_DESENHO.sapo = (
+  <>
+    <ellipse cx="14" cy="18" rx="11" ry="7" fill="#5cc25c" {...contorno} strokeWidth="2" />
+    <ellipse cx="14" cy="20.5" rx="6" ry="3.4" fill="#c9f2a6" />
+    <circle cx="8" cy="10.5" r="4" fill="#5cc25c" {...contorno} strokeWidth="2" />
+    <circle cx="20" cy="10.5" r="4" fill="#5cc25c" {...contorno} strokeWidth="2" />
+    <circle cx="8" cy="10.5" r="2.3" fill="#fff" /><circle cx="20" cy="10.5" r="2.3" fill="#fff" />
+    <circle cx="8.3" cy="10.8" r="1.2" fill={L} /><circle cx="20.3" cy="10.8" r="1.2" fill={L} />
+    <path d="M9 16.5 Q14 20 19 16.5" fill="none" stroke={L} strokeWidth="1.3" strokeLinecap="round" />
+  </>
+);
 
 // ---------- Equipamento de cada classe ----------
 const EQUIPAMENTO = {
@@ -447,6 +556,7 @@ export default function Heroi({ personagem = PERSONAGEM_PADRAO, tamanho = "1.45e
 
       {eq.costas && eq.costas(p)}
       {h.classe === "arqueiro" && <path d="M40 72 C30 92 32 108 38 112 L82 112 C88 108 90 92 80 72 Z" fill={p.roupaEscura} {...contorno} />}
+      {h.capa && <path d="M43 74 C30 90 29 108 33 115 L87 115 C91 108 90 90 77 74 Z" fill={tom(h.detalhe, -0.15)} {...contorno} />}
       <CabeloAtras estilo={h.cabelo} cor={h.corCabelo} />
 
       {/* Pernas e botas (o sábio usa túnica até os pés) */}
@@ -497,7 +607,7 @@ export default function Heroi({ personagem = PERSONAGEM_PADRAO, tamanho = "1.45e
       <Oculos estilo={h.oculos} />
       <CabeloFrente estilo={h.cabelo} cor={h.corCabelo} />
       <Brilho x={46} y={36} rx={5} ry={3} />
-      {h.chapeu && eq.cabeca(p)}
+      {h.chapeu ? eq.cabeca(p) : <Acessorio estilo={h.acessorio} detalhe={h.detalhe} />}
 
       {eq.maoEsquerda(p)}
       {eq.maoDireita(p)}
