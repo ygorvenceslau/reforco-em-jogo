@@ -117,8 +117,14 @@ export default function Painel({ sessao }) {
       .single();
     setCriando(false);
     if (error) return setErro("Não deu para criar a sala. Tente de novo.");
-    setNova({ ...data, link: location.origin + "/jogar?codigo=" + data.codigo });
+    mostrarSala(data, true);
     carregarSalas();
+  }
+
+  // Mostra o quadro da sala (código, QR Code e botões): ao criar ou ao clicar em "QR Code" numa sala aberta.
+  function mostrarSala(sala, criada = false) {
+    setCopiado(false);
+    setNova({ id: sala.id, codigo: sala.codigo, modo: sala.modo, criada, link: location.origin + "/jogar?codigo=" + sala.codigo });
   }
 
   // QR Code com o link da sala (nos dois modos): o aluno aponta a câmera e só digita o apelido.
@@ -145,6 +151,7 @@ export default function Painel({ sessao }) {
   async function alternar(sala) {
     const { error } = await sb.from("sessao").update({ ativa: !sala.ativa }).eq("id", sala.id);
     if (error) return setErro("Não deu para mudar a sala.");
+    if (sala.ativa && nova && nova.id === sala.id) setNova(null); // sala encerrada: esconde o QR Code
     carregarSalas();
   }
 
@@ -255,7 +262,7 @@ export default function Painel({ sessao }) {
       {nova && (
         <div className="card sala-criada" ref={refNova}>
           <div className="linha">
-            <h2>Sala criada!</h2>
+            <h2>{nova.criada ? "Sala criada!" : "Sala " + nova.codigo}</h2>
             <button className="btn pequeno outline" type="button" onClick={() => setNova(null)}>Fechar</button>
           </div>
           <div className="sala-criada-grade">
@@ -300,6 +307,9 @@ export default function Painel({ sessao }) {
               <span style={{ display: "flex", gap: 8 }}>
                 <Link className="btn pequeno" to={"/mestre/sessao/" + s.id}>{s.ativa ? <><Icone nome="ao-vivo" /> Ao vivo</> : "Relatório"}</Link>
                 {s.modo === "turma" && <Link className="btn pequeno" to={"/mestre/sessao/" + s.id + "/lousa"}>Lousa</Link>}
+                {s.ativa && (
+                  <button className="btn pequeno outline" type="button" onClick={() => mostrarSala(s)}>QR Code</button>
+                )}
               </span>
               <span style={{ display: "flex", gap: 8 }}>
                 <button className="btn pequeno outline" type="button" onClick={() => alternar(s)}>
