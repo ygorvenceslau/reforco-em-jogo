@@ -1,6 +1,6 @@
 // Painel do Mestre: criar salas (sessões), ver o código/link e gerenciar as salas anteriores.
 // O Mestre só enxerga as próprias salas: quem garante isso é o RLS do banco.
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import QRCode from "qrcode";
 import { sb } from "../lib/supabase.js";
@@ -27,6 +27,7 @@ export default function Painel({ sessao }) {
   const [salas, setSalas] = useState(null);
   const [nova, setNova] = useState(null);
   const [qr, setQr] = useState(""); // QR Code da sala recém-criada
+  const refNova = useRef(null); // quadro "Sala criada!", para rolar até ele no celular
   const [erro, setErro] = useState("");
   const [criando, setCriando] = useState(false);
   const [copiado, setCopiado] = useState(false);
@@ -126,6 +127,8 @@ export default function Painel({ sessao }) {
     QRCode.toString(nova.link, { type: "svg", margin: 1 })
       .then((svg) => setQr("data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg)))
       .catch(() => setQr(""));
+    // No celular o quadro fica abaixo do formulário: rola até ele. No computador ele já aparece ao lado.
+    setTimeout(() => refNova.current?.scrollIntoView({ behavior: "smooth", block: "nearest" }), 50);
   }, [nova?.link]);
 
   async function copiarLink() {
@@ -246,31 +249,43 @@ export default function Painel({ sessao }) {
         </button>
         {erro && <p className="erro" role="alert">{erro}</p>}
 
-        {nova && (
-          <div>
-            <p className="muted">Código para os aprendizes:</p>
-            <p className="codigo">{nova.codigo}</p>
+      </div>
+
+      <div className="coluna-painel">
+      {nova && (
+        <div className="card sala-criada" ref={refNova}>
+          <div className="linha">
+            <h2>Sala criada!</h2>
+            <button className="btn pequeno outline" type="button" onClick={() => setNova(null)}>Fechar</button>
+          </div>
+          <div className="sala-criada-grade">
+            <div>
+              <p className="muted">Código para os aprendizes:</p>
+              <p className="codigo">{nova.codigo}</p>
+              <p className="muted">{nova.modo === "turma" ? "Modo turma contra o chefão" : "Modo masmorra solo"}</p>
+            </div>
             {qr && (
               <div className="qr-painel">
                 <img src={qr} alt={"QR Code para entrar na sala " + nova.codigo} />
-                <p className="muted">Aponte a câmera do celular para entrar na sala.</p>
+                <p className="muted">Aponte a câmera do celular: o aluno só digita o nome.</p>
               </div>
             )}
-            <p className="muted">Link direto:</p>
-            <p><a className="quebra" href={nova.link} target="_blank" rel="noopener">{nova.link}</a></p>
+          </div>
+          <p className="muted">Link direto: <a className="quebra" href={nova.link} target="_blank" rel="noopener">{nova.link}</a></p>
+          <div className="botoes-sala-criada">
             <button className="btn outline" type="button" onClick={copiarLink}>{copiado ? "Link copiado!" : "Copiar link"}</button>
             {nova.modo === "turma" && (
-              <Link className="btn" style={{ marginTop: 10 }} to={"/mestre/sessao/" + nova.id + "/lousa"}><Icone nome="dragao" /> Abrir a lousa</Link>
+              <Link className="btn" to={"/mestre/sessao/" + nova.id + "/lousa"}><Icone nome="dragao" /> Abrir a lousa</Link>
             )}
-            <Link className="btn outline" style={{ marginTop: 10 }} to={"/mestre/sessao/" + nova.id}><Icone nome="ao-vivo" /> Acompanhar ao vivo</Link>
+            <Link className="btn outline" to={"/mestre/sessao/" + nova.id}><Icone nome="ao-vivo" /> Acompanhar ao vivo</Link>
           </div>
-        )}
-      </div>
+        </div>
+      )}
 
       <div className="card">
         <h2>Minhas salas</h2>
         {salas === null && <p className="muted">Carregando...</p>}
-        {salas && salas.length === 0 && <p className="muted">Nenhuma sala ainda. Crie a primeira acima.</p>}
+        {salas && salas.length === 0 && <p className="muted">Nenhuma sala ainda. Crie a primeira em "Criar sala".</p>}
         {salas && salas.map((s) => (
           <div className="sessao-item" key={s.id}>
             <div className="linha">
@@ -295,6 +310,7 @@ export default function Painel({ sessao }) {
             </div>
           </div>
         ))}
+      </div>
       </div>
       </div>
 

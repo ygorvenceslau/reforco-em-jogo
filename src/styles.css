@@ -177,10 +177,18 @@ th { color: var(--muted); font-size: 14px; text-transform: uppercase; letter-spa
 .previa-lista small { color: var(--muted); display: block; }
 
 /* Painel do Mestre: duas colunas no computador (criar sala | minhas salas) */
-main.painel { max-width: 1120px; }
+main.painel { max-width: 1280px; }
+.coluna-painel { display: grid; gap: 14px; }
+.sala-criada { border: 2px solid var(--ouro, #e9b949); }
+.sala-criada .linha h2 { margin: 0; }
+.sala-criada-grade { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-around; }
+.sala-criada-grade .qr-painel { margin: 0; max-width: 240px; }
+.botoes-sala-criada { display: flex; flex-wrap: wrap; gap: 10px; }
+.botoes-sala-criada .btn { flex: 1 1 180px; width: auto; }
 .painel-grade { display: grid; gap: 14px; }
 @media (min-width: 980px) {
-  .painel-grade { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+  .painel-grade { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: start; }
+  .coluna-painel { position: sticky; top: 14px; }
   .painel .botao-questoes, .painel .botao-sair { max-width: 420px; }
 }
 
