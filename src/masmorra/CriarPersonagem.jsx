@@ -4,7 +4,7 @@
 // O do Mestre é salvo no banco pelo painel (Painel.jsx), para aparecer para a turma.
 import { useState } from "react";
 import Heroi, {
-  PELES, CORES_CABELO, CORES_OLHOS, CORES_ROUPA, CORES_DETALHE, CABELOS, OLHOS, BOCAS, BARBAS, OCULOS, ORELHAS, PETS, ACESSORIOS,
+  PELES, CORES_CABELO, CORES_OLHOS, CORES_ROUPA, CORES_DETALHE, CABELOS, OLHOS, BOCAS, BARBAS, OCULOS, ORELHAS, PETS, ACESSORIOS, ESTAMPAS, CORES_CALCA, MARCAS,
   normalizarPersonagem,
 } from "./Heroi.jsx";
 import { CLASSES } from "./dados.js";
@@ -19,6 +19,7 @@ const VISUAIS_MESTRE = [
   { id: "mago", nome: "Mago(a)", icone: "cristal", descricao: "Chapéu pontudo e cajado de cristal." },
   { id: "guerreiro", nome: "Guerreiro(a)", icone: "escudo", descricao: "Elmo, escudo e espada." },
   { id: "arqueiro", nome: "Arqueiro(a)", icone: "arco", descricao: "Capuz, arco e aljava." },
+  { id: "curandeiro", nome: "Curandeiro(a)", icone: "pocao", descricao: "Coroa de folhas, poção e cajado de coração." },
 ];
 
 export function lerPersonagem(chave = "personagem") {
@@ -38,11 +39,12 @@ function visualAleatorio() {
     pele: sortear(PELES.slice(0, 8)), olhos: sortear(OLHOS).id, corOlhos: sortear(CORES_OLHOS), boca: sortear(BOCAS).id,
     cabelo: sortear(CABELOS).id, corCabelo: sortear(CORES_CABELO), roupa: sortear(CORES_ROUPA), detalhe: sortear(CORES_DETALHE),
     sardas: Math.random() < 0.25, orelhas: Math.random() < 0.15 ? "elfica" : "humana",
+    estampa: Math.random() < 0.4 ? sortear(ESTAMPAS).id : "lisa", corCalca: sortear(CORES_CALCA),
   };
 }
 
 // Hook com o personagem do aprendiz: começa com o salvo no aparelho (ou um sorteado) e salva a cada mudança.
-// A classe precisa ser uma do jogo (guerreiro, mago ou arqueiro), porque ela muda as regras da batalha.
+// A classe precisa ser uma do jogo (guerreiro, mago, arqueiro ou curandeiro), porque ela muda as regras da batalha.
 export function usePersonagem() {
   const [personagem, setPersonagem] = useState(() => {
     const salvo = lerPersonagem();
@@ -100,7 +102,7 @@ const ABAS = [
   { id: "bichinho", nome: "Bichinho" },
 ];
 
-const NOME_CHAPEU = { guerreiro: "Usar elmo", arqueiro: "Usar capuz", mago: "Usar chapéu", sabio: "Usar chapéu" };
+const NOME_CHAPEU = { guerreiro: "Usar elmo", arqueiro: "Usar capuz", mago: "Usar chapéu", sabio: "Usar chapéu", curandeiro: "Usar coroa de folhas" };
 
 export default function CriarPersonagem({ personagem, onMudar, nome, modo = "aprendiz", className = "" }) {
   const [aba, setAba] = useState("classe");
@@ -157,6 +159,7 @@ export default function CriarPersonagem({ personagem, onMudar, nome, modo = "apr
                 <SimNao rotulo="Sardas" valor={p.sardas} onEscolher={mudar("sardas")} />
                 <SimNao rotulo="Bochechas rosadas" valor={p.bochechas} onEscolher={mudar("bochechas")} />
               </fieldset>
+              <Opcoes rotulo="Marca no rosto" opcoes={MARCAS} valor={p.marca} onEscolher={mudar("marca")} />
             </>
           )}
 
@@ -171,6 +174,8 @@ export default function CriarPersonagem({ personagem, onMudar, nome, modo = "apr
           {aba === "roupa" && (
             <>
               <Cores rotulo="Cor da roupa" cores={CORES_ROUPA} valor={p.roupa} onEscolher={mudar("roupa")} />
+              <Opcoes rotulo="Estampa" opcoes={ESTAMPAS} valor={p.estampa} onEscolher={mudar("estampa")} />
+              {p.classe !== "sabio" && <Cores rotulo="Cor da calça" cores={CORES_CALCA} valor={p.corCalca} onEscolher={mudar("corCalca")} />}
               <Cores rotulo="Cor dos detalhes (e da capa)" cores={CORES_DETALHE} valor={p.detalhe} onEscolher={mudar("detalhe")} />
               <fieldset className="escolha-opcoes">
                 <legend>Extras</legend>
@@ -186,7 +191,7 @@ export default function CriarPersonagem({ personagem, onMudar, nome, modo = "apr
                 <SimNao rotulo={NOME_CHAPEU[p.classe]} valor={p.chapeu} onEscolher={mudar("chapeu")} />
               </fieldset>
               {p.chapeu
-                ? <p className="dica-heroi">Desligue o chapéu para usar coroa, laço, flor ou faixa.</p>
+                ? <p className="dica-heroi">Desligue o chapéu para usar coroa, laço, flor, faixa, fones, chifrinhos ou auréola.</p>
                 : <Opcoes rotulo="Enfeite" opcoes={ACESSORIOS} valor={p.acessorio} onEscolher={mudar("acessorio")} />}
               <Opcoes rotulo="Óculos" opcoes={OCULOS} valor={p.oculos} onEscolher={mudar("oculos")} />
             </>

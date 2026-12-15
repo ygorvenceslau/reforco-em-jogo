@@ -21,7 +21,9 @@ export const CORES_OLHOS = ["#3b2a1a", "#6b4226", "#2f6fd1", "#2e9a5c", "#8a5cff
 export const CORES_ROUPA = [
   "#3f7fd9", "#d9483f", "#3aa860", "#8a5cff", "#e0a020", "#2bb5b5",
   "#e05fa8", "#5d6470", "#1f2a44", "#f2f0e6", "#7a3b1f", "#ff8a3d",
+  "#9fd0ff", "#a8e6a1", "#c9b2ff", "#ffd27a", "#8b1e3f", "#0f6b5c",
 ];
+export const CORES_CALCA = ["#4a3a5c", "#1f2a44", "#5c3a21", "#3d4a3a", "#5d6470", "#2b2340", "#7a3b1f", "#f2f0e6"];
 export const CORES_DETALHE = ["#e9b949", "#cfd6e0", "#b5653a", "#2b2340", "#ff6fb0", "#7be0a0", "#d9483f", "#3f7fd9", "#8a5cff", "#f2f0e6"];
 
 export const CABELOS = [
@@ -47,23 +49,33 @@ export const OCULOS = [
   { id: "nenhum", nome: "Sem óculos" }, { id: "redondos", nome: "Redondos" }, { id: "quadrados", nome: "Quadrados" },
   { id: "tapa", nome: "Tapa-olho" }, { id: "escuros", nome: "Escuros" }, { id: "coracao", nome: "Coração" },
 ];
+export const ESTAMPAS = [
+  { id: "lisa", nome: "Lisa" }, { id: "listras", nome: "Listrada" }, { id: "bolinhas", nome: "Bolinhas" },
+  { id: "estrelas", nome: "Estrelas" }, { id: "coracao", nome: "Coração" }, { id: "colete", nome: "Colete" },
+];
+export const MARCAS = [
+  { id: "nenhuma", nome: "Nenhuma" }, { id: "estrela", nome: "Estrelinha" }, { id: "pintura", nome: "Pintura de guerra" },
+  { id: "curativo", nome: "Curativo" }, { id: "pinta", nome: "Pinta" },
+];
 export const ACESSORIOS = [
   { id: "nenhum", nome: "Nenhum" }, { id: "coroa", nome: "Coroa" }, { id: "laco", nome: "Laço" },
-  { id: "flor", nome: "Flor" }, { id: "faixa", nome: "Faixa na testa" },
+  { id: "flor", nome: "Flor" }, { id: "faixa", nome: "Faixa na testa" }, { id: "fones", nome: "Fones" },
+  { id: "chifres", nome: "Chifrinhos" }, { id: "aureola", nome: "Auréola" },
 ];
 export const ORELHAS = [{ id: "humana", nome: "Humanas" }, { id: "elfica", nome: "De elfo" }];
 export const PETS = [
   { id: "nenhum", nome: "Nenhum" }, { id: "gato", nome: "Gato" }, { id: "cachorro", nome: "Cachorro" },
   { id: "raposa", nome: "Raposa" }, { id: "coruja", nome: "Coruja" }, { id: "dragao", nome: "Dragãozinho" },
   { id: "slime", nome: "Geleca" }, { id: "coelho", nome: "Coelho" }, { id: "sapo", nome: "Sapo" },
+  { id: "pinguim", nome: "Pinguim" }, { id: "fada", nome: "Fadinha" },
 ];
 // Visuais de classe: os três do jogo e o Sábio, que é o visual do Mestre.
-export const VISUAIS = ["guerreiro", "mago", "arqueiro", "sabio"];
+export const VISUAIS = ["guerreiro", "mago", "arqueiro", "curandeiro", "sabio"];
 
 export const PERSONAGEM_PADRAO = {
   classe: "guerreiro", pele: PELES[2], olhos: "redondos", corOlhos: CORES_OLHOS[0], boca: "sorriso",
   cabelo: "curto", corCabelo: CORES_CABELO[2], roupa: CORES_ROUPA[0], detalhe: CORES_DETALHE[0],
-  chapeu: true, sardas: false, bochechas: true, orelhas: "humana", barba: "nenhuma", oculos: "nenhum", pet: "nenhum", acessorio: "nenhum", capa: false,
+  chapeu: true, sardas: false, bochechas: true, orelhas: "humana", barba: "nenhuma", oculos: "nenhum", pet: "nenhum", acessorio: "nenhum", capa: false, estampa: "lisa", corCalca: CORES_CALCA[0], marca: "nenhuma",
 };
 
 const ids = (lista) => lista.map((x) => x.id);
@@ -81,6 +93,7 @@ export function normalizarPersonagem(entrada) {
     detalhe: cor("detalhe"), chapeu: sim("chapeu"), sardas: sim("sardas"), bochechas: sim("bochechas"),
     orelhas: de("orelhas", ids(ORELHAS)), barba: de("barba", ids(BARBAS)), oculos: de("oculos", ids(OCULOS)), pet: de("pet", ids(PETS)),
     acessorio: de("acessorio", ids(ACESSORIOS)), capa: sim("capa"),
+    estampa: de("estampa", ids(ESTAMPAS)), corCalca: cor("corCalca"), marca: de("marca", ids(MARCAS)),
   };
 }
 
@@ -130,24 +143,27 @@ function CabeloAtras({ estilo, cor }) {
 }
 
 const FRANJAS = {
-  padrao: "M36 46 C35 24 85 24 84 46 C78 36 68 33 60 40 C53 33 42 36 36 46 Z",
-  cacheado: "M36 46 C34 26 86 26 84 46 C80 38 76 40 72 36 C68 41 64 37 60 40 C56 37 52 41 48 36 C44 40 40 38 36 46 Z",
+  padrao: "M36 46 C34 14 86 14 84 46 C78 36 68 33 60 40 C53 33 42 36 36 46 Z",
+  cacheado: "M36 46 C33 13 87 13 84 46 C80 38 76 40 72 36 C68 41 64 37 60 40 C56 37 52 41 48 36 C44 40 40 38 36 46 Z",
   espetado: "M36 46 L33 30 L42 35 L43 21 L52 31 L58 16 L64 31 L73 21 L75 35 L86 30 L84 46 C76 36 66 34 60 38 C54 34 42 36 36 46 Z",
-  lateral: "M36 46 C35 24 85 24 84 46 C83 40 79 35 73 33 C63 38 47 44 36 46 Z",
-  chanel: "M36 45 C35 24 85 24 84 45 C84 41 80 38 74 38 L46 38 C40 38 36 41 36 45 Z",
+  lateral: "M36 46 C34 14 86 14 84 46 C83 40 79 35 73 33 C63 38 47 44 36 46 Z",
+  chanel: "M36 45 C34 14 86 14 84 45 C84 41 80 38 74 38 L46 38 C40 38 36 41 36 45 Z",
 };
 function CabeloFrente({ estilo, cor }) {
   if (estilo === "careca") return null;
-  if (estilo === "raspado") return <path d="M38 40 C40 26 80 26 82 40 C74 32 46 32 38 40 Z" fill={cor} opacity=".55" />;
+  const raspado = "M37 43 C35 17 85 17 83 43 C74 33 46 33 37 43 Z";
+  if (estilo === "raspado") return <path d={raspado} fill={cor} opacity=".55" />;
   if (estilo === "moicano") {
     return (
       <>
-        <path d="M38 40 C40 26 80 26 82 40 C74 32 46 32 38 40 Z" fill={cor} opacity=".45" />
+        <path d={raspado} fill={cor} opacity=".45" />
         <path d="M52 30 L54 12 L58 22 L60 6 L62 22 L66 12 L68 30 C64 27 56 27 52 30 Z" fill={cor} {...contorno} />
       </>
     );
   }
   const d = estilo === "cacheado" || estilo === "afro" ? FRANJAS.cacheado : FRANJAS[estilo] || FRANJAS.padrao;
+  // Espetado: uma touca de cabelo por baixo das pontas, para o topo da cabeça não aparecer entre elas.
+  if (estilo === "espetado") return <><path d={FRANJAS.padrao} fill={cor} {...contorno} /><path d={d} fill={cor} {...contorno} /></>;
   return <path d={d} fill={cor} {...contorno} />;
 }
 
@@ -283,6 +299,42 @@ function Oculos({ estilo }) {
   return null;
 }
 
+// ---------- Marca no rosto ----------
+function Marca({ estilo, pele }) {
+  switch (estilo) {
+    case "estrela": return <path d="M76 55 l1.3 2.6 2.9 .4 -2.1 2 .5 2.9 -2.6 -1.4 -2.6 1.4 .5 -2.9 -2.1 -2 2.9 -.4 Z" fill="#ffd23f" stroke={L} strokeWidth=".8" />;
+    case "pintura": return <path d="M42 53 L49 54 M42 57 L49 57.5 M78 53 L71 54 M78 57 L71 57.5" stroke="#d9483f" strokeWidth="2.2" strokeLinecap="round" />;
+    case "curativo":
+      return (
+        <g transform="rotate(-25 74 44)">
+          <rect x="68" y="41.5" width="12" height="5" rx="2" fill="#f6d3a8" stroke={L} strokeWidth="1.2" />
+          <path d="M72.5 42.5 v3 M75.5 42.5 v3" stroke={tom(pele, -0.3)} strokeWidth=".8" />
+        </g>
+      );
+    case "pinta": return <circle cx="71" cy="60" r="1.2" fill={tom(pele, -0.5)} />;
+    default: return null;
+  }
+}
+
+// ---------- Estampa da roupa (recortada no formato do corpo) ----------
+function Estampa({ estilo, corpo, id, detalhe, roupa }) {
+  if (estilo === "lisa") return null;
+  const claro = tom(roupa, 0.4);
+  let conteudo = null;
+  if (estilo === "listras") conteudo = [74, 80, 86, 100, 106].map((y) => <rect key={y} x="30" y={y} width="60" height="3" fill={claro} opacity=".8" />);
+  if (estilo === "bolinhas") conteudo = [[50, 78], [66, 76], [58, 84], [46, 100], [72, 100], [62, 104]].map(([x, y]) => <circle key={x + "-" + y} cx={x} cy={y} r="2.2" fill={claro} />);
+  if (estilo === "estrelas") conteudo = [[50, 80], [69, 78], [47, 101], [72, 103]].map(([x, y]) => <path key={x} d={`M${x} ${y - 3} l1 2 2.2 .3 -1.6 1.5 .4 2.2 -2 -1.1 -2 1.1 .4 -2.2 -1.6 -1.5 2.2 -.3 Z`} fill="#ffe26b" />);
+  if (estilo === "coracao") conteudo = <path d="M60 87 C52 82 54 75 60 79 C66 75 68 82 60 87 Z" fill={detalhe} stroke={L} strokeWidth="1.5" />;
+  if (estilo === "colete") conteudo = <path d="M40 72 L54 72 L60 90 L66 72 L80 72 L82 112 L38 112 Z" fill={detalhe} opacity=".9" />;
+  return (
+    <g>
+      <clipPath id={id + "-corpo"}><path d={corpo} /></clipPath>
+      <g clipPath={`url(#${id}-corpo)`}>{conteudo}</g>
+      <path d={corpo} fill="none" {...contorno} />
+    </g>
+  );
+}
+
 // ---------- Acessórios na cabeça (aparecem quando o chapéu/elmo está desligado) ----------
 function Acessorio({ estilo, detalhe }) {
   switch (estilo) {
@@ -310,6 +362,23 @@ function Acessorio({ estilo, detalhe }) {
           <circle cx="41" cy="33" r="2.6" fill="#ffd23f" />
         </g>
       );
+    case "fones":
+      return (
+        <g stroke={L} strokeWidth="2.2">
+          <path d="M34 48 C30 14 90 14 86 48" fill="none" stroke={L} strokeWidth="6" strokeLinecap="round" />
+          <path d="M34 48 C30 14 90 14 86 48" fill="none" stroke={detalhe} strokeWidth="3" strokeLinecap="round" />
+          <rect x="29" y="42" width="9" height="14" rx="4" fill={detalhe} />
+          <rect x="82" y="42" width="9" height="14" rx="4" fill={detalhe} />
+        </g>
+      );
+    case "chifres":
+      return (
+        <g fill="#f6e7c8" stroke={L} strokeWidth="2" strokeLinejoin="round">
+          <path d="M44 31 C40 24 40 18 43 13 C46 19 50 23 51 28 Z" /><path d="M76 31 C80 24 80 18 77 13 C74 19 70 23 69 28 Z" />
+        </g>
+      );
+    case "aureola":
+      return <ellipse cx="60" cy="14" rx="15" ry="4.5" fill="none" stroke="#ffd23f" strokeWidth="3.5" />;
     case "faixa":
       return (
         <g fill={detalhe} stroke={L} strokeWidth="2" strokeLinejoin="round">
@@ -433,6 +502,26 @@ PETS_DESENHO.sapo = (
   </>
 );
 
+PETS_DESENHO.pinguim = (
+  <>
+    <ellipse cx="13" cy="15" rx="9" ry="10.5" fill="#2b2340" {...contorno} strokeWidth="2" />
+    <ellipse cx="13" cy="17" rx="6" ry="7.5" fill="#fff" />
+    <circle cx="10.5" cy="11" r="1.2" fill={L} /><circle cx="15.5" cy="11" r="1.2" fill={L} />
+    <path d="M11 13.5 L15 13.5 L13 16 Z" fill="#ffb347" stroke={L} strokeWidth=".8" strokeLinejoin="round" />
+    <ellipse cx="9" cy="25.5" rx="3" ry="1.5" fill="#ffb347" /><ellipse cx="17" cy="25.5" rx="3" ry="1.5" fill="#ffb347" />
+  </>
+);
+PETS_DESENHO.fada = (
+  <>
+    <ellipse cx="7" cy="10" rx="6" ry="4" fill="#c9f0ff" opacity=".85" stroke={L} strokeWidth="1.2" transform="rotate(-25 7 10)" />
+    <ellipse cx="21" cy="10" rx="6" ry="4" fill="#c9f0ff" opacity=".85" stroke={L} strokeWidth="1.2" transform="rotate(25 21 10)" />
+    <path d="M10 26 L14 14 L18 26 Z" fill="#ff8fc0" stroke={L} strokeWidth="1.5" strokeLinejoin="round" />
+    <circle cx="14" cy="10" r="4.6" fill="#ffd9b8" stroke={L} strokeWidth="1.5" />
+    <circle cx="12.5" cy="10" r=".9" fill={L} /><circle cx="15.5" cy="10" r=".9" fill={L} />
+    <circle cx="14" cy="3" r="1.6" fill="#ffe26b"><animate attributeName="opacity" values="1;.3;1" dur="1.4s" repeatCount="indefinite" /></circle>
+  </>
+);
+
 // ---------- Equipamento de cada classe ----------
 const EQUIPAMENTO = {
   guerreiro: {
@@ -497,6 +586,34 @@ const EQUIPAMENTO = {
       </g>
     ),
   },
+  // Curandeiro(a): coroa de folhas, poção de cura numa mão e cajado com coração na outra.
+  curandeiro: {
+    cabeca: () => (
+      <g stroke={L} strokeWidth="1.6" strokeLinejoin="round">
+        <path d="M36 38 Q60 24 84 38" fill="none" stroke="#3f8f4f" strokeWidth="3.5" strokeLinecap="round" />
+        {[[40, 34, -40], [48, 29, -25], [56, 27, -8], [64, 27, 8], [72, 29, 25], [80, 34, 40]].map(([x, y, a]) => (
+          <ellipse key={x} cx={x} cy={y} rx="2.8" ry="5" fill="#5cc25c" transform={`rotate(${a} ${x} ${y})`} />
+        ))}
+        <circle cx="60" cy="27" r="2.6" fill="#ff8fc0" />
+      </g>
+    ),
+    maoEsquerda: () => (
+      <g>
+        <rect x="31" y="84" width="6" height="5" rx="1" fill="#9a6a3a" stroke={L} strokeWidth="1.8" />
+        <path d="M29 92 C27 98 29 104 34 104 C39 104 41 98 39 92 L36.5 89 L31.5 89 Z" fill="#ff6b8a" stroke={L} strokeWidth="2.2" strokeLinejoin="round" />
+        <path d="M34 99 C31.5 97 32 94.5 34 96 C36 94.5 36.5 97 34 99 Z" fill="#fff" />
+      </g>
+    ),
+    maoDireita: (p) => (
+      <>
+        <path d="M86 114 L91 62" stroke={L} strokeWidth="7" strokeLinecap="round" />
+        <path d="M86 114 L91 62" stroke="#b5874f" strokeWidth="4" strokeLinecap="round" />
+        <path d="M91.5 62 C82 55 84 46 91.5 51 C99 46 101 55 91.5 62 Z" fill={p.detalhe === "#ff6fb0" ? "#ff6b8a" : "#ff6fb0"} {...contorno} strokeWidth="2.2">
+          <animate attributeName="opacity" values="1;.7;1" dur="1.8s" repeatCount="indefinite" />
+        </path>
+      </>
+    ),
+  },
   // Visual do Mestre: chapéu alto com estrelas, livro numa mão e cajado com uma gema na outra.
   sabio: {
     cabeca: (p) => (
@@ -527,6 +644,9 @@ const EQUIPAMENTO = {
     ),
   },
 };
+
+const CORPO = "M41 102 C40 82 47 70 60 70 C73 70 80 82 79 102 Z";
+const CORPO_SABIO = "M38 110 C37 84 46 70 60 70 C74 70 83 84 82 110 Z";
 
 // tamanho em "em": acompanha o font-size do lugar onde o herói aparece.
 export default function Heroi({ personagem = PERSONAGEM_PADRAO, tamanho = "1.45em", nome = "Seu personagem", className = "" }) {
@@ -562,8 +682,8 @@ export default function Heroi({ personagem = PERSONAGEM_PADRAO, tamanho = "1.45e
       {/* Pernas e botas (o sábio usa túnica até os pés) */}
       {!sabio && (
         <>
-          <rect x="47" y="98" width="10" height="12" rx="3" fill="#4a3a5c" {...contorno} strokeWidth="2.5" />
-          <rect x="63" y="98" width="10" height="12" rx="3" fill="#4a3a5c" {...contorno} strokeWidth="2.5" />
+          <rect x="47" y="98" width="10" height="12" rx="3" fill={h.corCalca} {...contorno} strokeWidth="2.5" />
+          <rect x="63" y="98" width="10" height="12" rx="3" fill={h.corCalca} {...contorno} strokeWidth="2.5" />
         </>
       )}
       <ellipse cx="51" cy="111" rx="8" ry="4" fill="#5a3a22" {...contorno} strokeWidth="2.5" />
@@ -578,13 +698,15 @@ export default function Heroi({ personagem = PERSONAGEM_PADRAO, tamanho = "1.45e
       {/* Corpo */}
       {sabio ? (
         <>
-          <path d="M38 110 C37 84 46 70 60 70 C74 70 83 84 82 110 Z" fill={`url(#${id}-roupa)`} {...contorno} />
+          <path d={CORPO_SABIO} fill={`url(#${id}-roupa)`} {...contorno} />
+          <Estampa estilo={h.estampa} corpo={CORPO_SABIO} id={id} detalhe={h.detalhe} roupa={h.roupa} />
           <path d="M60 72 L60 109 M39 106 Q60 110 81 106" fill="none" stroke={h.detalhe} strokeWidth="3" strokeLinecap="round" />
           <path d="M48 88 l1 2 2 .3 -1.5 1.4 .4 2 -1.9 -1 -1.9 1 .4 -2 -1.5 -1.4 2 -.3 Z M71 96 l1 2 2 .3 -1.5 1.4 .4 2 -1.9 -1 -1.9 1 .4 -2 -1.5 -1.4 2 -.3 Z" fill="#ffe26b" opacity=".9" />
         </>
       ) : (
         <>
-          <path d="M41 102 C40 82 47 70 60 70 C73 70 80 82 79 102 Z" fill={`url(#${id}-roupa)`} {...contorno} />
+          <path d={CORPO} fill={`url(#${id}-roupa)`} {...contorno} />
+          <Estampa estilo={h.estampa} corpo={CORPO} id={id} detalhe={h.detalhe} roupa={h.roupa} />
           <rect x="42" y="90" width="36" height="6" fill={p.roupaEscura} stroke={L} strokeWidth="2" />
           <rect x="56.5" y="89" width="7" height="8" rx="1.5" fill={h.detalhe} stroke={L} strokeWidth="2" />
           {h.classe === "mago" && <path d="M60 72 L60 89" stroke={h.detalhe} strokeWidth="3" strokeLinecap="round" />}
@@ -601,6 +723,7 @@ export default function Heroi({ personagem = PERSONAGEM_PADRAO, tamanho = "1.45e
         </g>
       )}
       {h.bochechas && <Bochechas x1={45} x2={75} y={57} />}
+      <Marca estilo={h.marca} pele={pele} />
       <Barba estilo={h.barba} cor={h.corCabelo} parte="corpo" />
       <Boca estilo={h.boca} />
       <Barba estilo={h.barba} cor={h.corCabelo} parte="bigode" />
