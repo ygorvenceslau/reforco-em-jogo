@@ -2,6 +2,7 @@
 // O Mestre só enxerga as próprias salas: quem garante isso é o RLS do banco.
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import QRCode from "qrcode";
 import { sb } from "../lib/supabase.js";
 import { formatarData, ordenarAnos } from "../lib/util.js";
 import Chips from "../components/Chips.jsx";
@@ -25,6 +26,7 @@ export default function Painel({ sessao }) {
   const [modo, setModo] = useState("solo"); // masmorra solo ou turma contra o chefão
   const [salas, setSalas] = useState(null);
   const [nova, setNova] = useState(null);
+  const [qr, setQr] = useState(""); // QR Code da sala recém-criada
   const [erro, setErro] = useState("");
   const [criando, setCriando] = useState(false);
   const [copiado, setCopiado] = useState(false);
@@ -117,6 +119,14 @@ export default function Painel({ sessao }) {
     setNova({ ...data, link: location.origin + "/jogar?codigo=" + data.codigo });
     carregarSalas();
   }
+
+  // QR Code com o link da sala (nos dois modos): o aluno aponta a câmera e só digita o apelido.
+  useEffect(() => {
+    if (!nova) return setQr("");
+    QRCode.toString(nova.link, { type: "svg", margin: 1 })
+      .then((svg) => setQr("data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg)))
+      .catch(() => setQr(""));
+  }, [nova?.link]);
 
   async function copiarLink() {
     try {
@@ -240,6 +250,12 @@ export default function Painel({ sessao }) {
           <div>
             <p className="muted">Código para os aprendizes:</p>
             <p className="codigo">{nova.codigo}</p>
+            {qr && (
+              <div className="qr-painel">
+                <img src={qr} alt={"QR Code para entrar na sala " + nova.codigo} />
+                <p className="muted">Aponte a câmera do celular para entrar na sala.</p>
+              </div>
+            )}
             <p className="muted">Link direto:</p>
             <p><a className="quebra" href={nova.link} target="_blank" rel="noopener">{nova.link}</a></p>
             <button className="btn outline" type="button" onClick={copiarLink}>{copiado ? "Link copiado!" : "Copiar link"}</button>

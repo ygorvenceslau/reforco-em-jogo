@@ -23,13 +23,14 @@ Cada tela tem 3 pedacinhos curtos de código, um de cada tipo, e uma frase para 
 ---
 
 ## 1. Tela inicial
-**Arquivos:** `src/pages/Inicio.jsx` (linha 53) e `src/masmorra/masmorra.css` (linha 303)
+**Arquivos:** `src/pages/Inicio.jsx` (linha 53) e `src/masmorra/masmorra.css` (linhas 303 e 600)
 
 **Estrutura (JSX):**
 ```jsx
 <div className="inicio-grade">
   <section className="inicio-hero">
-    <h1 className="titulo-inicio">Aprenda jogando</h1>
+    <p className="marca-inicio">Quizzes &amp; Masmorras</p>   {/* o nome do projeto, em destaque */}
+    <h1 className="titulo-inicio">Aprenda jogando</h1>        {/* o slogan, como subtítulo */}
     <Pergaminho><p>O reforço escolar vira uma aventura...</p></Pergaminho>
   </section>
   <section className="inicio-acesso">...</section>
@@ -42,10 +43,11 @@ Cada tela tem 3 pedacinhos curtos de código, um de cada tipo, e uma frase para 
 @media (max-width: 860px) {                                               /* tela pequena (celular) */
   .inicio-grade { grid-template-columns: 1fr; }                           /* uma coluna só */
 }
-.titulo-inicio { background: var(--titulo); background-clip: text; color: transparent; }   /* letra dourada em degradê */
+.marca-inicio { font-size: 46px; background: var(--titulo); background-clip: text; color: transparent; }  /* nome dourado em degradê */
+.inicio .titulo-inicio { font-size: 30px; color: var(--m-texto-suave); }                                   /* slogan menor, em lilás */
 ```
 
-> **Para dizer:** "A tela usa CSS Grid com duas colunas. Com o media query, no celular ela vira uma coluna só: isso é design responsivo. O título dourado é um degradê recortado no formato das letras."
+> **Para dizer:** "A tela usa CSS Grid com duas colunas. Com o media query, no celular ela vira uma coluna só: isso é design responsivo. O nome do projeto é o destaque: um degradê dourado recortado no formato das letras. O slogan vem menor, como subtítulo, para criar hierarquia visual."
 
 ---
 

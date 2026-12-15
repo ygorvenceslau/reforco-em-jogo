@@ -115,6 +115,8 @@ th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--lin
 th { color: var(--muted); font-size: 14px; text-transform: uppercase; letter-spacing: .5px; }
 @media (max-width: 520px) { th, td { padding: 8px 4px; font-size: 15px; } .codigo { font-size: 32px; } }
 
+.qr-painel { text-align: center; margin: 12px 0; }
+.qr-painel img { width: 200px; height: 200px; background: #fff; padding: 10px; border-radius: 12px; image-rendering: pixelated; }
 .codigo { font-size: 40px; font-weight: 800; letter-spacing: 6px; color: var(--teal); margin: 0; text-align: center; }
 .sessao-item { border-top: 1px solid var(--line); padding: 12px 0; }
 .sessao-item:first-child { border-top: 0; }
