@@ -4,7 +4,7 @@
 // O do Mestre é salvo no banco pelo painel (Painel.jsx), para aparecer para a turma.
 import { useState } from "react";
 import Heroi, {
-  PELES, CORES_CABELO, CORES_OLHOS, CORES_ROUPA, CORES_DETALHE, CABELOS, OLHOS, BOCAS, BARBAS, OCULOS, ORELHAS, PETS, ACESSORIOS, ESTAMPAS, CORES_CALCA, MARCAS,
+  PELES, CORES_CABELO, CORES_OLHOS, CORES_ROUPA, CORES_DETALHE, CABELOS, OLHOS, BOCAS, BARBAS, OCULOS, ORELHAS, PETS, ACESSORIOS, ESTAMPAS, CORES_CALCA, MARCAS, ARMAS, CORES_ARMA,
   normalizarPersonagem,
 } from "./Heroi.jsx";
 import { CLASSES } from "./dados.js";
@@ -134,6 +134,7 @@ export default function CriarPersonagem({ personagem, onMudar, nome, modo = "apr
 
         <div className="painel-heroi" role="tabpanel">
           {aba === "classe" && (
+            <>
             <fieldset className="escolha-classe">
               <legend>{modo === "mestre" ? "Visual do Mestre" : "Classe"}</legend>
               {classes.map((c) => (
@@ -145,6 +146,18 @@ export default function CriarPersonagem({ personagem, onMudar, nome, modo = "apr
                 </button>
               ))}
             </fieldset>
+            {ARMAS[p.classe] && (
+              <Opcoes rotulo="Arma" opcoes={ARMAS[p.classe]} valor={ARMAS[p.classe].some((a) => a.id === p.arma) ? p.arma : ARMAS[p.classe][0].id} onEscolher={mudar("arma")} />
+            )}
+            <fieldset className="escolha-cores">
+              <legend>Cor da arma</legend>
+              <button type="button" className={"chip-heroi" + (!p.corArma ? " escolhida" : "")} aria-pressed={!p.corArma} onClick={() => mudar("corArma")("")}>Original</button>
+              {CORES_ARMA.map((c) => (
+                <button key={c} type="button" className={"amostra" + (c === p.corArma ? " escolhida" : "")} style={{ background: c }}
+                  aria-label={"Cor da arma " + c} aria-pressed={c === p.corArma} onClick={() => mudar("corArma")(c)} />
+              ))}
+            </fieldset>
+            </>
           )}
 
           {aba === "rosto" && (

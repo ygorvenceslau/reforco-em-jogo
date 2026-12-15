@@ -57,6 +57,16 @@ export const MARCAS = [
   { id: "nenhuma", nome: "Nenhuma" }, { id: "estrela", nome: "Estrelinha" }, { id: "pintura", nome: "Pintura de guerra" },
   { id: "curativo", nome: "Curativo" }, { id: "pinta", nome: "Pinta" },
 ];
+// Armas: cada classe tem as suas. A cor vazia ("") usa a cor original de cada arma.
+export const ARMAS = {
+  guerreiro: [{ id: "espada", nome: "Espada" }, { id: "machado", nome: "Machado" }, { id: "martelo", nome: "Martelo" }],
+  mago: [{ id: "cristal", nome: "Cajado de cristal" }, { id: "varinha", nome: "Varinha" }, { id: "lua", nome: "Cajado da lua" }],
+  arqueiro: [{ id: "arco", nome: "Arco de madeira" }, { id: "arco-magico", nome: "Arco mágico" }],
+  curandeiro: [{ id: "cajado-coracao", nome: "Cajado de coração" }, { id: "cajado-estrela", nome: "Cajado de estrela" }],
+  sabio: [{ id: "gema", nome: "Cajado de gema" }, { id: "estrela", nome: "Cajado de estrela" }],
+};
+export const CORES_ARMA = ["#dfe7f2", "#ffd23f", "#9fe8ff", "#c49bff", "#ff8fb0", "#7be0a0", "#ff6b4a", "#2b2340"];
+
 export const ACESSORIOS = [
   { id: "nenhum", nome: "Nenhum" }, { id: "coroa", nome: "Coroa" }, { id: "laco", nome: "Laço" },
   { id: "flor", nome: "Flor" }, { id: "faixa", nome: "Faixa na testa" }, { id: "fones", nome: "Fones" },
@@ -75,7 +85,7 @@ export const VISUAIS = ["guerreiro", "mago", "arqueiro", "curandeiro", "sabio"];
 export const PERSONAGEM_PADRAO = {
   classe: "guerreiro", pele: PELES[2], olhos: "redondos", corOlhos: CORES_OLHOS[0], boca: "sorriso",
   cabelo: "curto", corCabelo: CORES_CABELO[2], roupa: CORES_ROUPA[0], detalhe: CORES_DETALHE[0],
-  chapeu: true, sardas: false, bochechas: true, orelhas: "humana", barba: "nenhuma", oculos: "nenhum", pet: "nenhum", acessorio: "nenhum", capa: false, estampa: "lisa", corCalca: CORES_CALCA[0], marca: "nenhuma",
+  chapeu: true, sardas: false, bochechas: true, orelhas: "humana", barba: "nenhuma", oculos: "nenhum", pet: "nenhum", acessorio: "nenhum", capa: false, estampa: "lisa", corCalca: CORES_CALCA[0], marca: "nenhuma", arma: "", corArma: "",
 };
 
 const ids = (lista) => lista.map((x) => x.id);
@@ -94,6 +104,7 @@ export function normalizarPersonagem(entrada) {
     orelhas: de("orelhas", ids(ORELHAS)), barba: de("barba", ids(BARBAS)), oculos: de("oculos", ids(OCULOS)), pet: de("pet", ids(PETS)),
     acessorio: de("acessorio", ids(ACESSORIOS)), capa: sim("capa"),
     estampa: de("estampa", ids(ESTAMPAS)), corCalca: cor("corCalca"), marca: de("marca", ids(MARCAS)),
+    arma: de("arma", Object.values(ARMAS).flat().map((a) => a.id)), corArma: cor("corArma"),
   };
 }
 
@@ -540,10 +551,22 @@ const EQUIPAMENTO = {
     ),
     maoDireita: (p) => (
       <Balanca cx={86} cy={96} de={-4} ate={4} dur="1.6s">
-        <path d="M88 96 L98 58" stroke={L} strokeWidth="8" strokeLinecap="round" />
-        <path d="M88 96 L98 58" stroke="#dfe7f2" strokeWidth="4.5" strokeLinecap="round" />
-        <path d="M80 92 L96 97" stroke={L} strokeWidth="6" strokeLinecap="round" />
-        <path d="M80 92 L96 97" stroke={p.detalhe} strokeWidth="3" strokeLinecap="round" />
+        {p.arma === "machado" || p.arma === "martelo" ? (
+          <>
+            <path d="M88 98 L98 56" stroke={L} strokeWidth="7" strokeLinecap="round" />
+            <path d="M88 98 L98 56" stroke="#9a6a3a" strokeWidth="4" strokeLinecap="round" />
+            {p.arma === "machado"
+              ? <path d="M96 60 C106 54 112 68 103 75 L96 67 Z" fill={p.corArma || "#dfe7f2"} {...contorno} strokeWidth="2.5" />
+              : <rect x="89" y="50" width="18" height="11" rx="2.5" fill={p.corArma || "#9aa0aa"} {...contorno} strokeWidth="2.5" transform="rotate(14 98 55)" />}
+          </>
+        ) : (
+          <>
+            <path d="M88 96 L98 58" stroke={L} strokeWidth="8" strokeLinecap="round" />
+            <path d="M88 96 L98 58" stroke={p.corArma || "#dfe7f2"} strokeWidth="4.5" strokeLinecap="round" />
+            <path d="M80 92 L96 97" stroke={L} strokeWidth="6" strokeLinecap="round" />
+            <path d="M80 92 L96 97" stroke={p.detalhe} strokeWidth="3" strokeLinecap="round" />
+          </>
+        )}
       </Balanca>
     ),
   },
@@ -556,26 +579,47 @@ const EQUIPAMENTO = {
       </>
     ),
     maoEsquerda: () => null,
-    maoDireita: () => (
-      <>
-        <path d="M86 112 L92 60" stroke={L} strokeWidth="7" strokeLinecap="round" />
-        <path d="M86 112 L92 60" stroke="#9a6a3a" strokeWidth="4" strokeLinecap="round" />
-        <circle cx="92.5" cy="55" r="7" fill="#9fe8ff" {...contorno} strokeWidth="2.5">
-          <animate attributeName="fill" values="#9fe8ff;#e3c7ff;#9fe8ff" dur="2s" repeatCount="indefinite" />
-        </circle>
-        <circle cx="90.5" cy="53" r="2" fill="#fff" />
-      </>
-    ),
+    maoDireita: (p) => {
+      if (p.arma === "varinha") {
+        return (
+          <>
+            <path d="M84 100 L95 74" stroke={L} strokeWidth="5.5" strokeLinecap="round" />
+            <path d="M84 100 L95 74" stroke="#3b2a4a" strokeWidth="3" strokeLinecap="round" />
+            <path d="M96 64 l2.2 4.5 5 .7 -3.6 3.5 .9 5 -4.5 -2.4 -4.5 2.4 .9 -5 -3.6 -3.5 5 -.7 Z" fill={p.corArma || "#ffe26b"} stroke={L} strokeWidth="1.6" strokeLinejoin="round">
+              <animate attributeName="opacity" values="1;.6;1" dur="1.6s" repeatCount="indefinite" />
+            </path>
+          </>
+        );
+      }
+      const cor = p.corArma || "#9fe8ff";
+      return (
+        <>
+          <path d="M86 112 L92 60" stroke={L} strokeWidth="7" strokeLinecap="round" />
+          <path d="M86 112 L92 60" stroke="#9a6a3a" strokeWidth="4" strokeLinecap="round" />
+          {p.arma === "lua" ? (
+            <path d="M97 42 C80 42 80 64 97 64 C88 60 88 46 97 42 Z" fill={p.corArma || "#ffe26b"} {...contorno} strokeWidth="2.2" />
+          ) : (
+            <>
+              <circle cx="92.5" cy="55" r="7" fill={cor} {...contorno} strokeWidth="2.5">
+                <animate attributeName="fill" values={`${cor};#e3c7ff;${cor}`} dur="2s" repeatCount="indefinite" />
+              </circle>
+              <circle cx="90.5" cy="53" r="2" fill="#fff" />
+            </>
+          )}
+        </>
+      );
+    },
   },
   arqueiro: {
     cabeca: (p) => (
       <path d="M31 52 C27 18 93 18 89 52 C87 40 80 30 60 30 C40 30 33 40 31 52 Z" fill={p.roupaEscura} {...contorno} />
     ),
-    maoEsquerda: () => (
+    maoEsquerda: (p) => (
       <Balanca cx={30} cy={92} de={-3} ate={3} dur="1.8s">
         <path d="M34 64 Q12 92 34 120" fill="none" stroke={L} strokeWidth="7" strokeLinecap="round" />
-        <path d="M34 64 Q12 92 34 120" fill="none" stroke="#9a6a3a" strokeWidth="4" strokeLinecap="round" />
-        <path d="M34 64 L34 120" stroke="#f4ead5" strokeWidth="1.5" />
+        <path d="M34 64 Q12 92 34 120" fill="none" stroke={p.arma === "arco-magico" ? p.corArma || "#c49bff" : p.corArma || "#9a6a3a"} strokeWidth="4" strokeLinecap="round" />
+        <path d="M34 64 L34 120" stroke={p.arma === "arco-magico" ? "#fff" : "#f4ead5"} strokeWidth="1.5" />
+        {p.arma === "arco-magico" && <path d="M22 92 l2 -4 2 4 -2 4 Z" fill="#fff" stroke={L} strokeWidth="1.2" />}
       </Balanca>
     ),
     maoDireita: () => null,
@@ -606,9 +650,15 @@ const EQUIPAMENTO = {
       <>
         <path d="M86 114 L91 62" stroke={L} strokeWidth="7" strokeLinecap="round" />
         <path d="M86 114 L91 62" stroke="#b5874f" strokeWidth="4" strokeLinecap="round" />
-        <path d="M91.5 62 C82 55 84 46 91.5 51 C99 46 101 55 91.5 62 Z" fill={p.detalhe === "#ff6fb0" ? "#ff6b8a" : "#ff6fb0"} {...contorno} strokeWidth="2.2">
-          <animate attributeName="opacity" values="1;.7;1" dur="1.8s" repeatCount="indefinite" />
-        </path>
+        {p.arma === "cajado-estrela" ? (
+          <path d="M91.5 44 l2.6 5.3 5.9 .9 -4.2 4.1 1 5.8 -5.3 -2.8 -5.3 2.8 1 -5.8 -4.2 -4.1 5.9 -.9 Z" fill={p.corArma || "#ffe26b"} {...contorno} strokeWidth="2">
+            <animate attributeName="opacity" values="1;.7;1" dur="1.8s" repeatCount="indefinite" />
+          </path>
+        ) : (
+          <path d="M91.5 62 C82 55 84 46 91.5 51 C99 46 101 55 91.5 62 Z" fill={p.corArma || (p.detalhe === "#ff6fb0" ? "#ff6b8a" : "#ff6fb0")} {...contorno} strokeWidth="2.2">
+            <animate attributeName="opacity" values="1;.7;1" dur="1.8s" repeatCount="indefinite" />
+          </path>
+        )}
       </>
     ),
   },
@@ -634,7 +684,7 @@ const EQUIPAMENTO = {
       <>
         <path d="M88 116 C84 92 96 74 89 54" fill="none" stroke={L} strokeWidth="7" strokeLinecap="round" />
         <path d="M88 116 C84 92 96 74 89 54" fill="none" stroke="#8a5a2b" strokeWidth="4" strokeLinecap="round" />
-        <path d="M89 42 L95 50 L89 58 L83 50 Z" fill={p.detalhe === "#2b2340" ? "#c49bff" : "#9fe8ff"} {...contorno} strokeWidth="2.2">
+        <path d={p.arma === "estrela" ? "M89 40 l2.6 5.3 5.9 .9 -4.2 4.1 1 5.8 -5.3 -2.8 -5.3 2.8 1 -5.8 -4.2 -4.1 5.9 -.9 Z" : "M89 42 L95 50 L89 58 L83 50 Z"} fill={p.corArma || (p.arma === "estrela" ? "#ffe26b" : p.detalhe === "#2b2340" ? "#c49bff" : "#9fe8ff")} {...contorno} strokeWidth="2.2">
           <animate attributeName="opacity" values="1;.65;1" dur="2.2s" repeatCount="indefinite" />
         </path>
         <circle cx="87.5" cy="47.5" r="1.4" fill="#fff" />
@@ -651,7 +701,7 @@ export default function Heroi({ personagem = PERSONAGEM_PADRAO, tamanho = "1.45e
   const id = "he" + useId().replace(/[^a-zA-Z0-9]/g, "");
   const h = normalizarPersonagem(personagem);
   const eq = EQUIPAMENTO[h.classe] || EQUIPAMENTO.guerreiro;
-  const p = { id, roupa: h.roupa, roupaEscura: tom(h.roupa, -0.3), detalhe: h.detalhe };
+  const p = { id, roupa: h.roupa, roupaEscura: tom(h.roupa, -0.3), detalhe: h.detalhe, arma: h.arma, corArma: h.corArma };
   const pele = h.pele;
   const sabio = h.classe === "sabio";
   return (
